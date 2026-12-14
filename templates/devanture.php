@@ -1,6 +1,4 @@
 <?php // Vue : devanture ?>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="../public/assets/css/devanture.css">
 <main class="devanture theme-sombre">
 
     <h1 class="enseigne">
