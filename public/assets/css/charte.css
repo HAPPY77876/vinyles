@@ -124,3 +124,123 @@ dialog {
   --couleur-salle-texte: var(--couleur-salle);
 }
 
+/* --------------------------------------------------------------------------
+   2. Styles de base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  line-height: var(--interligne);
+  font-synthesis: none; /* pas de faux gras : Hammersmith One n'existe qu'en normal */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--espace-m);
+  font-family: var(--police-titre);
+  font-weight: 800;
+  line-height: 1.15;
+  color: inherit;
+}
+
+:where(* + h2, * + h3) {
+  margin-top: var(--espace-l);
+}
+
+h1 { font-size: var(--taille-xl); }       /* 36 px sur mobile… */
+h2 { font-size: var(--taille-l); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: var(--taille-m); }
+
+@media (min-width: 768px) {
+  h1 { font-size: var(--taille-xxl); }    /* …56 px sur ordinateur */
+  h2 { font-size: var(--taille-xl); }
+  h3 { font-size: var(--taille-l); }
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 var(--espace-m);
+}
+
+small,
+.texte-petit {
+  font-size: var(--taille-s); /* 14 px minimum */
+}
+
+.sous-titre {
+  color: var(--couleur-sous-titre);
+  font-size: var(--taille-l);
+}
+
+a {
+  color: var(--couleur-lien);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--couleur-lien-survol);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+}
+
+/* Focus clavier bien visible sur tout ce qui est cliquable (anneau de 3 px) */
+:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+/* Textes réservés aux lecteurs d'écran (.visuellement-cache est déjà utilisé dans layout.php) */
+.sr-only,
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
