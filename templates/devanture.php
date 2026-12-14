@@ -6,11 +6,13 @@
         <span class="visuellement-cache">Vinyland</span>
     </h1>
 
+
     <section class="accueil panneau" aria-labelledby="titre-accueil">
         <h2 id="titre-accueil">Bienvenue chez Vinyland</h2>
         <p class="accroche">Un disquaire où l'on fouille les bacs comme avant.<br>Clique sur la porte pour entrer.</p>
         <a class="lien-maison" href="hall.php">Je connais la maison → aller au hall</a>
     </section>
+
 
     <section class="vitrine panneau" id="panneau-vitrine" aria-labelledby="titre-vitrine">
         <h2 id="titre-vitrine"> En vitrine</h2>
@@ -39,5 +41,15 @@
         </ul>
         <p id="vitrine-vide" hidden>La vitrine se remplit avec vos notes. Entrez découvrir les bacs !</p>
     </section>
+
+
+<div class="points">
+    <a class="btn bouton-entrer" href="comptoir.php">Entrer</a>
+    <a class="btn-secondaire lien-vitrine" href="#panneau-vitrine">La vitrine</a>
+</div>
+
+<a class="lien-discret" href="compte.php">Se connecter</a>
+
+<p class="aide-360">Glisse pour regarder autour de toi</p>
 
 </main>
