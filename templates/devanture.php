@@ -1,4 +1,6 @@
 <?php // Vue : devanture ?>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../public/assets/css/devanture.css">
 <main class="devanture theme-sombre">
 
     <h1 class="enseigne">
@@ -19,7 +21,7 @@
         <p class="sous-titre">Les albums les plus aimés</p>
         <ul id="vitrine" tabindex="0" aria-labelledby="titre-vitrine">
             <li class="carte-album" data-album-id="1">
-                <img src="asset/img/pochettes/text.webp" alt="Pochette de Album test 1" width="300" height="300">
+                <img src="asset/img/pochettes/test.webp" alt="Pochette de Album test 1" width="300" height="300">
                 <h3>Album test 1</h3>
                 <p> Artiste 1 · ♥ 12 </p>
             </li>
