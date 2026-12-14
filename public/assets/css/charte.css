@@ -534,3 +534,88 @@ dialog::backdrop {
   box-shadow: var(--ombre);
 }
 
+/* 4.3 Formulaires */
+label {
+  display: block;
+  margin-bottom: var(--espace-xs);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--couleur-texte-doux);
+  border-radius: var(--arrondi-s);
+  background: var(--couleur-fond-carte);
+  color: var(--couleur-texte);
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--couleur-texte-doux);
+  opacity: 1;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--couleur-focus);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--couleur-accent);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--couleur-erreur) !important;
+}
+
+.champ {
+  margin-bottom: var(--espace-m);
+}
+
+.aide {
+  margin-top: var(--espace-xs);
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+}
+
+/* Messages : une icône et un mot, jamais la couleur seule */
+.message-erreur,
+.message-succes {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  margin: var(--espace-s) 0;
+  font-size: var(--taille-s);
+}
+
+.message-erreur {
+  color: var(--couleur-erreur);
+}
+
+.message-erreur::before {
+  content: "⚠";
+  flex: none;
+}
+
+.message-succes {
+  color: var(--couleur-succes);
+}
+
+.message-succes::before {
+  content: "✓";
+  flex: none;
+}
+
