@@ -732,3 +732,116 @@ input[type="radio"] {
   background: radial-gradient(circle, var(--brun-nuit) 14%, var(--couleur-salle) 15%, var(--couleur-salle) 58%, rgb(241 140 37 / 0.35) 59%);
 }
 
+/* --------------------------------------------------------------------------
+   5. Utilitaires
+   -------------------------------------------------------------------------- */
+.conteneur {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espace-l) var(--espace-m);
+}
+
+/* Pages de texte (mentions légales, RGPD) : lignes de 70 caractères au plus */
+.texte-long {
+  max-width: calc(72ch + 2rem);
+}
+
+.texte-long h2 {
+  margin-top: var(--espace-l);
+}
+
+address {
+  font-style: normal;
+}
+
+/* Grille de cartes album (bacs, Mon bac, résultats de recherche) */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--espace-m);
+  margin: 0 0 var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+.pile > * + * {
+  margin-top: var(--espace-m);
+}
+
+/* --------------------------------------------------------------------------
+   6. Couleurs des pièces
+   Posez data-porte="pop|rock|electro|rap" sur un élément (body, li…) :
+   ses enfants récupèrent la couleur de la salle et celles du décor SVG.
+   -------------------------------------------------------------------------- */
+[data-porte] {
+  --couleur-salle-texte: var(--couleur-salle);
+}
+
+[data-porte="pop"] {
+  --couleur-salle: var(--porte-pop);
+  --couleur-salle-texte: var(--porte-pop-texte);
+  --couleur-sur-salle: #140A06;          /* 4,6:1 sur le rose */
+  --decor-mur: #3B1C6E;
+  --decor-ombre: #21103C;
+  --decor-sol: #2A1450;
+  --decor-bois: #2FBCB4;
+  --decor-accent: #EB1F72;
+  --decor-accent-2: #FFCC00;
+  --decor-lumiere: #80D4D6;
+}
+
+[data-porte="rock"] {
+  --couleur-salle: var(--porte-rock);
+  --couleur-sur-salle: var(--brun-nuit);
+  --decor-mur: #6A2A1C;
+  --decor-ombre: #0E0C00;
+  --decor-sol: #412718;
+  --decor-bois: #DAB892;
+  --decor-accent: #D8B42C;
+  --decor-accent-2: #C40001;
+  --decor-lumiere: #FF8E01;
+}
+
+[data-porte="electro"] {
+  --couleur-salle: var(--porte-electro);
+  --couleur-sur-salle: var(--brun-nuit);
+  --decor-mur: #13072E;
+  --decor-ombre: #0B0A0F;
+  --decor-sol: #0B0A0F;
+  --decor-bois: #2250FD;
+  --decor-accent: #21DBF4;
+  --decor-accent-2: #3FF598;
+  --decor-lumiere: #876AF3;
+}
+
+[data-porte="rap"] {
+  --couleur-salle: var(--porte-rap);
+  --couleur-sur-salle: var(--brun-nuit);
+  --decor-mur: #8B857E;
+  --decor-ombre: #4A4540;
+  --decor-sol: #5E5852;
+  --decor-bois: #885B2C;
+  --decor-accent: #F08A24;
+  --decor-accent-2: #2F4FD8;
+  --decor-lumiere: #FFD340;
+}
+
+[data-porte="surprise"] {
+  --couleur-salle: var(--porte-surprise);
+  --couleur-salle-texte: var(--porte-surprise-texte);
+  --couleur-sur-salle: var(--creme);     /* 4,8:1 sur le violet */
+}
+
+/* --------------------------------------------------------------------------
+   7. Mouvements réduits : on coupe animations et transitions
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
