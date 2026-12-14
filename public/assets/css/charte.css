@@ -461,3 +461,76 @@ dialog::backdrop {
   transform: none;
 }
 
+/* 4.2 Carte album : pochette, titre, artiste
+   <article class="carte-album">
+     <img class="carte-album__pochette" src="…" alt="Pochette de Billie Jean, Michael Jackson" width="300" height="300" loading="lazy">
+     <h3 class="carte-album__titre"><a href="…">Billie Jean</a></h3>
+     <p class="carte-album__artiste">Michael Jackson</p>
+   </article>
+   Le lien du titre rend toute la carte cliquable. */
+.carte-album {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  width: 100%;
+  max-width: 260px;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  background: var(--couleur-fond-carte);
+  color: var(--couleur-texte);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte-album__pochette {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: var(--espace-s);
+  border: 3px solid var(--couleur-salle);   /* cadre aux couleurs de la salle */
+  border-radius: 12px;
+  background: var(--brun-nuit);
+}
+
+.carte-album__titre {
+  margin: 0;
+  font-size: var(--taille-m);
+  line-height: 1.25;
+}
+
+.carte-album__titre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.carte-album__titre a::after {  /* toute la carte devient la zone de clic */
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--arrondi);
+}
+
+.carte-album__titre a:focus-visible {
+  outline: none;
+}
+
+.carte-album:focus-within {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+.carte-album__artiste {
+  margin: 0;
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+}
+
+.carte-album:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre);
+}
+
