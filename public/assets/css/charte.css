@@ -383,3 +383,81 @@ dialog::backdrop {
   background: rgb(27 16 10 / 0.6);
 }
 
+/* --------------------------------------------------------------------------
+   4. Composants partagés
+   -------------------------------------------------------------------------- */
+
+/* 4.1 Boutons : en pilule, au moins 44 px de haut */
+.btn,
+.btn-secondaire,
+.btn-spotify {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-l);
+  border: 2px solid transparent;
+  border-radius: var(--arrondi-pilule);
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+/* Principal : orange plein, texte brun nuit (5,9:1) */
+.btn {
+  background: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  color: var(--couleur-sur-accent);
+}
+
+.btn:hover {
+  background: #F5A24A; /* 7,1:1 avec le brun */
+  border-color: #F5A24A;
+  color: var(--couleur-sur-accent);
+}
+
+/* Secondaire : contour de la couleur du texte (brun sur crème, crème sur fond sombre) */
+.btn-secondaire {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--couleur-texte);
+}
+
+.btn-secondaire:hover {
+  background: var(--couleur-survol);
+  color: var(--couleur-texte);
+}
+
+/* Spotify : réservé à « Écouter en entier » */
+.btn-spotify {
+  background: var(--vert-spotify);
+  border-color: var(--vert-spotify);
+  color: #0B2A16; /* 8:1 */
+}
+
+.btn-spotify:hover {
+  background: #3BE477;
+  color: #0B2A16;
+}
+
+.btn:active,
+.btn-secondaire:active,
+.btn-spotify:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn-secondaire:disabled,
+.btn-spotify:disabled,
+.btn[aria-disabled="true"],
+.btn-secondaire[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
