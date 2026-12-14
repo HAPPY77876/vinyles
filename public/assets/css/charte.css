@@ -26,3 +26,81 @@
   font-display: swap;
 }
 
+/* --------------------------------------------------------------------------
+   1. Variables
+   Contrastes vérifiés (WCAG 2.1, AA : 4,5:1 pour le texte, 3:1 pour le reste) :
+   brun sur crème 13,1 · brun sur orange 5,9 · crème sur terre cuite 5,5 ·
+   vert sur crème 6,7 · cuivre sur crème 6,6 · orange sur brun 5,9
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette du magasin */
+  --brun-nuit: #3A2317;
+  --creme: #FCF1DE;
+  --orange-vinyle: #F18C25;
+  --terre-cuite: #A5432F;
+  --vert-sapin: #315D50;
+  --cuivre: #804822;
+  --noisette: #885B2C;   /* décor seulement */
+  --or: #C8A44E;         /* décor seulement */
+  --vert-spotify: #1ED760;
+
+  /* Rôles (thème clair, celui des pages de texte) */
+  --couleur-fond: var(--creme);
+  --couleur-fond-carte: #FFF8EC;
+  --couleur-texte: var(--brun-nuit);
+  --couleur-texte-doux: #6B5543;          /* 6,3:1 sur crème */
+  --couleur-sous-titre: var(--cuivre);
+  --couleur-accent: var(--orange-vinyle); /* actions principales */
+  --couleur-sur-accent: var(--brun-nuit); /* texte posé sur l'accent */
+  --couleur-lien: var(--vert-sapin);
+  --couleur-lien-survol: #244A3F;
+  --couleur-focus: var(--vert-sapin);     /* l'orange est trop clair sur la crème (2,2:1) */
+  --couleur-erreur: var(--terre-cuite);
+  --couleur-succes: var(--vert-sapin);
+  --couleur-bordure: #D9C6A8;
+  --couleur-panneau: rgb(58 35 23 / 0.92); /* brun nuit légèrement transparent */
+  --couleur-survol: rgb(58 35 23 / 0.08);
+
+  /* Une couleur d'ambiance par porte (décors, bordures, pastilles) */
+  --porte-pop: #EB1F72;
+  --porte-rock: #D8B42C;
+  --porte-electro: #21DBF4;
+  --porte-rap: #E9B44C;
+  --porte-surprise: #7B4FD6;
+  /* Variantes lisibles en texte sur fond sombre (contraste ≥ 4,5:1 sur le brun) */
+  --porte-pop-texte: #FF6FA6;
+  --porte-surprise-texte: #A98BF5;
+
+  /* Couleur de la salle en cours ; redéfinie par [data-porte] (voir section 6) */
+  --couleur-salle: var(--orange-vinyle);
+  --couleur-salle-texte: var(--orange-vinyle);
+  --couleur-sur-salle: var(--brun-nuit);
+
+  /* Typographies (2 polices au maximum) */
+  --police-titre: "Chunk Five", Rockwell, "Roboto Slab", Georgia, serif;
+  --police-texte: "Hammersmith One", "Trebuchet MS", system-ui, sans-serif;
+
+  /* Échelle de tailles : 14 / 16 / 24 / 36 / 56 px */
+  --taille-s: 0.875rem;
+  --taille-m: 1rem;
+  --taille-l: 1.5rem;
+  --taille-xl: 2.25rem;
+  --taille-xxl: 3.5rem;
+  --interligne: 1.5;
+
+  /* Espacements et arrondis */
+  --espace-xs: 0.25rem;
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+  --espace-l: 2rem;
+  --espace-xl: 4rem;
+  --arrondi: 16px;
+  --arrondi-s: 8px;
+  --arrondi-pilule: 999px;
+
+  /* Divers */
+  --hauteur-cible: 44px;                 /* taille minimale d'une cible tactile */
+  --ombre: 0 12px 32px rgb(27 16 10 / 0.35);
+  --transition: 0.2s ease;
+}
+
