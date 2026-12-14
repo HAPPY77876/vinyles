@@ -104,3 +104,23 @@
   --transition: 0.2s ease;
 }
 
+/* Thème sombre : pour les pièces, les panneaux posés sur le décor, la barre du haut */
+.theme-sombre,
+.panneau,
+.barre-haut,
+dialog {
+  --couleur-fond: var(--brun-nuit);
+  --couleur-fond-carte: #4A3022;
+  --couleur-texte: var(--creme);
+  --couleur-texte-doux: #E8D9BF;          /* 10,5:1 sur le brun */
+  --couleur-sous-titre: #E8D9BF;
+  --couleur-lien: var(--orange-vinyle);   /* 5,9:1 sur le brun */
+  --couleur-lien-survol: var(--creme);
+  --couleur-focus: var(--orange-vinyle);  /* le vert est trop sombre sur le brun (2:1) */
+  --couleur-erreur: #FF8A7A;              /* 6,4:1 */
+  --couleur-succes: #8FD3B8;              /* 8,5:1 */
+  --couleur-bordure: #6B4A36;
+  --couleur-survol: rgb(252 241 222 / 0.12);
+  --couleur-salle-texte: var(--couleur-salle);
+}
+
