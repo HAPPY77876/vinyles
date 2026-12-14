@@ -17,7 +17,9 @@ $scripts = $scripts ?? [];
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($titre) ?> &ndash; Vinyland</title>
   <link rel="stylesheet" href="/assets/css/charte.css">
+  <?php if (is_file(__DIR__ . '/../public/assets/css/' . $page . '.css')): ?>
   <link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($page) ?>.css">
+  <?php endif; ?>
   <script>
     // Mode Écoute : cache l'histoire des disques (Matéo)
     try {
@@ -75,6 +77,7 @@ $scripts = $scripts ?? [];
   <script type="module" src="/assets/js/recherche.js"></script>
   <script type="module" src="/assets/js/mon-bac.js"></script>
   <script type="module" src="/assets/js/spotify.js"></script>
+  <script type="module" src="/assets/js/compte.js"></script>
   <?php foreach ($scripts as $script): ?>
   <script type="module" src="/assets/js/<?= htmlspecialchars($script) ?>"></script>
   <?php endforeach; ?>
