@@ -244,3 +244,142 @@ textarea {
   border: 0;
 }
 
+/* --------------------------------------------------------------------------
+   3. Gabarit commun (classes de layout.php)
+   -------------------------------------------------------------------------- */
+.lien-evitement {
+  position: absolute;
+  top: var(--espace-s);
+  left: var(--espace-s);
+  z-index: 100;
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi-pilule);
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+  font-weight: 400;
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: none;
+}
+
+.barre-haut {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s) var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--couleur-panneau);
+  color: var(--couleur-texte);
+}
+
+.barre-haut .logo {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--arrondi-s);
+}
+
+.barre-haut .logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.pastille-reglages,
+.barre-actions button,
+.barre-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--creme);
+  border-radius: var(--arrondi-pilule);
+  background: transparent;
+  color: var(--creme);
+  font-size: var(--taille-s);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.pastille-reglages:hover,
+.barre-actions button:hover,
+.barre-actions a:hover {
+  background: rgb(252 241 222 / 0.12);
+}
+
+.pastille-action {
+  color: var(--orange-vinyle);
+}
+
+.barre-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-left: auto;
+}
+
+.recherche {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+
+.recherche input {
+  width: 100%;
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--creme);
+  border-radius: var(--arrondi-pilule);
+  background: rgb(27 16 10 / 0.5);
+  color: var(--creme);
+}
+
+.recherche input::placeholder {
+  color: #E8D9BF;
+  opacity: 1;
+}
+
+#resultats-recherche {
+  position: absolute;
+  top: calc(100% + var(--espace-xs));
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  background: var(--brun-nuit);
+  box-shadow: var(--ombre);
+}
+
+.pied-discret {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espace-s) var(--espace-l);
+  padding: var(--espace-m);
+  font-size: var(--taille-s);
+}
+
+/* Fenêtres (dialog) : brun nuit, coins doux, le décor reste visible derrière */
+dialog {
+  width: 92vw;
+  max-width: 560px;
+  max-height: calc(100vh - 4rem);
+  padding: var(--espace-l);
+  border: 0;
+  border-radius: var(--arrondi);
+  background: var(--couleur-panneau);
+  color: var(--couleur-texte);
+  box-shadow: var(--ombre);
+}
+
+dialog::backdrop {
+  background: rgb(27 16 10 / 0.6);
+}
+
