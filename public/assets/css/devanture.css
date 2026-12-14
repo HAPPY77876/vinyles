@@ -1,12 +1,13 @@
 /* .devanture.css – styles de la page devanture */
 .devanture {
-  display: grid;
-  gap: 1.5rem;
-  align-content: start;
-  min-height: 100vh;
-  padding: 1.5rem 1rem 2.5rem;
-  background-color: var(--brun-nuit, #1b100a);
-  color: var(--creme, #fcf1de);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-content: start;
+    min-height: 100vh;
+    padding: 1.5rem 1rem 2.5rem;
+    background-color: var(--brun-nuit, #1b100a);
+    color: var(--creme, #fcf1de);
 }
 
 .enseigne {
@@ -40,10 +41,10 @@
 }
 
 #vitrine img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
 }
 
 .lien-maison,
@@ -51,17 +52,17 @@
     color: var(--or, #c8a44e);
 }
 
-.points{
+.points {
     display: flex;
     justify-content: center;
     gap: 1rem;
 }
 
-.lien-vitrine{
+.lien-vitrine {
     display: none;
 }
 
-.lien-discret{
+.lien-discret {
     justify-self: center;
 }
 
@@ -69,4 +70,65 @@
     margin: 0;
     text-align: center;
     font-size: var(--taille-s, 0.875rem);
+}
+
+@media (min-width: 1024px) {
+    .devanture {
+        grid-template-columns: 1fr 1fr 360px;
+        grid-template-areas:
+            ".       enseigne vitrine"
+            ".       entrer   vitrine"
+            "accueil .        vitrine";
+        padding: 2rem 2.5rem;
+    }
+
+    .enseigne {
+        grid-area: enseigne;
+    }
+
+    .points {
+        grid-area: entrer;
+        align-self: center;
+    }
+
+    .accueil {
+        grid-area: accueil;
+        align-self: end;
+        max-width: 520px;
+    }
+
+    .vitrine {
+        grid-area: vitrine;
+        align-self: start;
+    }
+
+    #vitrine {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    #vitrine .carte-album {
+        flex-basis: auto;
+        display: grid;
+        grid-template-columns: 66px 1fr;
+        column-gap: 0.75rem;
+    }
+
+    #vitrine img {
+        grid-row: span 2;
+    }
+
+    #vitrine h3,
+    #vitrine p {
+        margin: 0;
+    }
+
+    .lien-vitrine {
+        display: inline-flex;
+    }
+
+    .lien-discret,
+    .aide-360 {
+        grid-column: 1 / -1;
+    }
 }
