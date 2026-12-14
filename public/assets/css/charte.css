@@ -619,3 +619,116 @@ input[type="radio"] {
   flex: none;
 }
 
+/* 4.4 Badge : « Conseillée », « En attente », « Validé »… */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: 2px var(--espace-s);
+  border-radius: var(--arrondi-pilule);
+  background: var(--brun-nuit);
+  color: var(--creme);
+  font-size: var(--taille-s);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge--conseillee {
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+}
+
+.badge--attente {
+  background: var(--or);
+  color: var(--brun-nuit);              /* 6,2:1 */
+}
+
+.badge--valide {
+  background: var(--vert-sapin);
+  color: var(--creme);
+}
+
+.badge--refuse {
+  background: var(--terre-cuite);
+  color: var(--creme);
+}
+
+/* 4.5 Panneau posé sur le décor (vitrine, bac, questions du vendeur) */
+.panneau {
+  padding: var(--espace-l);
+  border-radius: var(--arrondi);
+  background: var(--couleur-panneau);
+  color: var(--couleur-texte);
+  box-shadow: var(--ombre);
+}
+
+/* 4.6 Bulle du vendeur : le fil rouge de la visite */
+.bulle-vendeur {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  max-width: 40rem;
+}
+
+.bulle-vendeur__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--creme);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 38%, var(--creme) 21%, transparent 22%),
+    radial-gradient(circle at 50% 100%, var(--creme) 42%, transparent 43%),
+    var(--vert-sapin);
+}
+
+.bulle-vendeur__texte {
+  position: relative;
+  margin: 0;
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--arrondi);
+  background: var(--creme);
+  color: var(--brun-nuit);
+}
+
+.bulle-vendeur__texte::before { /* pointe de la bulle */
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -10px;
+  border: 10px solid transparent;
+  border-left: 0;
+  border-right-color: var(--creme);
+}
+
+/* 4.7 Point cliquable du décor : un petit vinyle crème avec son étiquette */
+.point {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--creme);
+  cursor: pointer;
+}
+
+.point::before {
+  content: "";
+  width: var(--hauteur-cible);
+  height: var(--hauteur-cible);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brun-nuit) 14%, var(--creme) 15%, var(--creme) 58%, rgb(252 241 222 / 0.35) 59%);
+  transition: transform var(--transition);
+}
+
+.point:hover::before,
+.point:focus-visible::before {
+  transform: scale(1.1);
+}
+
+.point--conseille::before {
+  background: radial-gradient(circle, var(--brun-nuit) 14%, var(--couleur-salle) 15%, var(--couleur-salle) 58%, rgb(241 140 37 / 0.35) 59%);
+}
+
