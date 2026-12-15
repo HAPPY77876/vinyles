@@ -32,7 +32,7 @@ $pages = [
     'piece'            => ['titre' => 'Les bacs',               'scripts' => ['bacs.js']],
     'musique'          => ['titre' => 'Fiche du disque',        'scripts' => ['contribution.js']],
     'mon-bac'          => ['titre' => 'Mon bac',                'scripts' => []],
-    'caisse'           => ['titre' => 'La caisse',              'scripts' => []],
+    'caisse'           => ['titre' => 'La caisse',              'scripts' => ['caisse.js']],
     'compte'           => ['titre' => 'Mon compte',             'scripts' => []],
     'mentions-legales' => ['titre' => 'Mentions légales',       'scripts' => []],
     'rgpd'             => ['titre' => 'Données personnelles',   'scripts' => []],
