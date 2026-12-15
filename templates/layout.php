@@ -5,10 +5,13 @@
  * @var string   $titre    titre de l'onglet
  * @var string   $page     nom de la page, déjà vérifié par index.php (devanture, hall, piece…)
  * @var string   $contenu  HTML de la page
- * @var string[] $scripts  scripts propres à la page, ex. ['bacs.js', 'lecteur.js']
+ * @var string[] $scripts  scripts propres à la page, ex. ['bacs.js']
  */
 $avecReglages = !in_array($page, ['devanture', 'comptoir'], true); // RG07
 $scripts = $scripts ?? [];
+// Feuilles chargées sur toutes les pages : la charte, la recherche et les fenêtres communes,
+// puis la feuille propre à la page (en dernier, pour pouvoir surcharger).
+$feuilles = array_unique(['charte', 'recherche', 'comptoir', 'mon-bac', 'compte', 'musique', $page]);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -16,10 +19,11 @@ $scripts = $scripts ?? [];
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($titre) ?> &ndash; Vinyland</title>
-  <link rel="stylesheet" href="/assets/css/charte.css">
-  <?php if (is_file(__DIR__ . '/../public/assets/css/' . $page . '.css')): ?>
-  <link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($page) ?>.css">
-  <?php endif; ?>
+  <?php foreach ($feuilles as $feuille): ?>
+    <?php if (is_file(__DIR__ . '/../public/assets/css/' . $feuille . '.css')): ?>
+  <link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($feuille) ?>.css">
+    <?php endif; ?>
+  <?php endforeach; ?>
   <script>
     // Mode Écoute : cache l'histoire des disques (Matéo)
     try {
@@ -74,10 +78,14 @@ $scripts = $scripts ?? [];
     <a href="/rgpd">Données personnelles</a>
   </footer>
 
+  <!-- Scripts communs : barre du haut et fenêtres, présents sur toutes les pages -->
   <script type="module" src="/assets/js/recherche.js"></script>
+  <script type="module" src="/assets/js/comptoir.js"></script>
   <script type="module" src="/assets/js/mon-bac.js"></script>
-  <script type="module" src="/assets/js/spotify.js"></script>
   <script type="module" src="/assets/js/compte.js"></script>
+  <script type="module" src="/assets/js/lecteur.js"></script>
+  <script type="module" src="/assets/js/spotify.js"></script>
+  <!-- Scripts propres à la page -->
   <?php foreach ($scripts as $script): ?>
   <script type="module" src="/assets/js/<?= htmlspecialchars($script) ?>"></script>
   <?php endforeach; ?>

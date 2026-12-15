@@ -1,15 +1,19 @@
 <?php
 declare(strict_types=1);
 
-// Serveur PHP intégré (en local) : laisse passer les vrais fichiers (CSS, JS, images, polices)
+// Adresse demandée, sans ce qui suit le « ? »
+$uri = strtok($_SERVER['REQUEST_URI'], '?');
+
+// Serveur PHP intégré (en local) : laisse passer les vrais fichiers (CSS, JS, images, polices),
+// uniquement s'ils sont dans public/
 if (PHP_SAPI === 'cli-server') {
-    $fichier = __DIR__ . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-    if (is_file($fichier)) {
+    $fichier = realpath(__DIR__ . $uri);
+    if ($fichier !== false && str_starts_with($fichier, __DIR__) && is_file($fichier)) {
         return false;
     }
 }
 
-$chemin = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '', '/');
+$chemin = trim($uri, '/');
 
 // L'API (/api/...) et l'admin (/admin/...) seront branchés avec feature/api et feature/admin
 if ($chemin === 'api' || str_starts_with($chemin, 'api/')) {
@@ -19,13 +23,14 @@ if ($chemin === 'api' || str_starts_with($chemin, 'api/')) {
     exit;
 }
 
-// Liste blanche des pages : seul ce qui est ici peut être affiché
+// Liste blanche des pages : seul ce qui est ici peut être affiché.
+// Les scripts de la barre du haut et des fenêtres sont chargés partout par layout.php.
 $pages = [
-    'devanture'        => ['titre' => 'Bienvenue',              'scripts' => []],
-    'comptoir'         => ['titre' => 'Le comptoir',            'scripts' => ['comptoir.js']],
-    'hall'             => ['titre' => 'Le hall',                'scripts' => ['vitrine.js']],
-    'piece'            => ['titre' => 'Les bacs',               'scripts' => ['bacs.js', 'lecteur.js']],
-    'musique'          => ['titre' => 'Fiche du disque',        'scripts' => ['lecteur.js', 'contribution.js']],
+    'devanture'        => ['titre' => 'Bienvenue',              'scripts' => ['vitrine.js']],
+    'comptoir'         => ['titre' => 'Le comptoir',            'scripts' => []],
+    'hall'             => ['titre' => 'Le hall',                'scripts' => []],
+    'piece'            => ['titre' => 'Les bacs',               'scripts' => ['bacs.js']],
+    'musique'          => ['titre' => 'Fiche du disque',        'scripts' => ['contribution.js']],
     'mon-bac'          => ['titre' => 'Mon bac',                'scripts' => []],
     'caisse'           => ['titre' => 'La caisse',              'scripts' => []],
     'compte'           => ['titre' => 'Mon compte',             'scripts' => []],
