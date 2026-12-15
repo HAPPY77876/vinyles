@@ -1,1 +1,117 @@
-/* caisse.css – styles de la page caisse */
+/* La caisse : ticket crème à droite, par-dessus le comptoir (maquette 09) */
+
+/* Le ticket */
+.ticket {
+    width: 100%;
+    max-width: 480px;
+    margin: var(--espace-l) var(--espace-m) var(--espace-l) auto;
+    padding: var(--espace-l);
+    border-radius: var(--arrondi-s);
+    background: var(--couleur-fond-carte);
+    box-shadow: var(--ombre);
+}
+
+/* Titre du ticket */
+.ticket h1 {
+    margin: 0;
+    padding-bottom: var(--espace-m);
+    font-size: 1.25rem;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Sous-titre : le conseil du vendeur */
+.ticket h2 {
+    margin: var(--espace-m) 0;
+    font-size: var(--taille-l);
+}
+
+/* les pointillés du ticket */
+.ticket h1,
+.ticket__lignes {
+    border-bottom: 2px dashed var(--couleur-bordure);
+}
+
+/* Liste des lignes du récap */
+.ticket__lignes {
+    margin: 0;
+    padding: var(--espace-s) 0;
+    font-size: var(--taille-s);
+}
+
+/* Une ligne : intitulé à gauche, valeur à droite */
+.ticket__lignes div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-m);
+    padding: var(--espace-s) 0;
+}
+
+/* Valeur de la ligne */
+.ticket__lignes dd {
+    margin: 0;
+    text-align: right;
+}
+
+/* Pièces visitées, sur une seule ligne */
+#recap-pieces {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Virgule entre les pièces */
+#recap-pieces li + li::before {
+    content: ",\00a0";
+}
+
+/* La carte de la charte est verticale, ici on la met en ligne */
+.ticket .carte-album {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--espace-m);
+    max-width: none;
+    padding: 0;
+}
+
+/* Pas d'effet au survol sur le ticket */
+.ticket .carte-album:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Pochette de l'album conseillé */
+.ticket .carte-album__pochette {
+    flex-shrink: 0;
+    width: 74px;
+    height: 74px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Phrase du vendeur */
+.ticket__phrase {
+    margin: var(--espace-m) 0 var(--espace-l);
+    font-size: var(--taille-s);
+}
+
+/* Boutons du bas */
+.ticket__boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espace-s);
+}
+
+/* Mobile : ticket centré, boutons en pleine largeur */
+@media (max-width: 600px) {
+    .ticket {
+        margin: var(--espace-m) auto;
+    }
+
+    .ticket__boutons a {
+        flex: 1 1 100%;
+    }
+}
