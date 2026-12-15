@@ -1,1 +1,847 @@
-/* charte.css – variables (couleurs, typos), composants communs, focus clavier */
+/* ==========================================================================
+   charte.css – Vinyland
+   Charte graphique traduite en CSS : variables (couleurs, typos, tailles,
+   espacements), styles de base, focus clavier et composants partagés.
+   Chargée en premier sur toutes les pages : utilisez ces variables et ces
+   classes plutôt que de réécrire des couleurs.
+   Auteur : Joris Maurin
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Polices (woff2 hébergées dans le dépôt, licence SIL OFL 1.1)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Chunk Five";
+  src: url("../fonts/chunk-five-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hammersmith One";
+  src: url("../fonts/hammersmith-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   1. Variables
+   Contrastes vérifiés (WCAG 2.1, AA : 4,5:1 pour le texte, 3:1 pour le reste) :
+   brun sur crème 13,1 · brun sur orange 5,9 · crème sur terre cuite 5,5 ·
+   vert sur crème 6,7 · cuivre sur crème 6,6 · orange sur brun 5,9
+   -------------------------------------------------------------------------- */
+:root {
+  /* Palette du magasin */
+  --brun-nuit: #3A2317;
+  --creme: #FCF1DE;
+  --orange-vinyle: #F18C25;
+  --terre-cuite: #A5432F;
+  --vert-sapin: #315D50;
+  --cuivre: #804822;
+  --noisette: #885B2C;   /* décor seulement */
+  --or: #C8A44E;         /* décor seulement */
+  --vert-spotify: #1ED760;
+
+  /* Rôles (thème clair, celui des pages de texte) */
+  --couleur-fond: var(--creme);
+  --couleur-fond-carte: #FFF8EC;
+  --couleur-texte: var(--brun-nuit);
+  --couleur-texte-doux: #6B5543;          /* 6,3:1 sur crème */
+  --couleur-sous-titre: var(--cuivre);
+  --couleur-accent: var(--orange-vinyle); /* actions principales */
+  --couleur-sur-accent: var(--brun-nuit); /* texte posé sur l'accent */
+  --couleur-lien: var(--vert-sapin);
+  --couleur-lien-survol: #244A3F;
+  --couleur-focus: var(--vert-sapin);     /* l'orange est trop clair sur la crème (2,2:1) */
+  --couleur-erreur: var(--terre-cuite);
+  --couleur-succes: var(--vert-sapin);
+  --couleur-bordure: #D9C6A8;
+  --couleur-panneau: rgb(58 35 23 / 0.92); /* brun nuit légèrement transparent */
+  --couleur-survol: rgb(58 35 23 / 0.08);
+
+  /* Une couleur d'ambiance par porte (décors, bordures, pastilles) */
+  --porte-pop: #EB1F72;
+  --porte-rock: #D8B42C;
+  --porte-electro: #21DBF4;
+  --porte-rap: #E9B44C;
+  --porte-surprise: #7B4FD6;
+  /* Variantes lisibles en texte sur fond sombre (contraste ≥ 4,5:1 sur le brun) */
+  --porte-pop-texte: #FF6FA6;
+  --porte-surprise-texte: #A98BF5;
+
+  /* Couleur de la salle en cours ; redéfinie par [data-porte] (voir section 6) */
+  --couleur-salle: var(--orange-vinyle);
+  --couleur-salle-texte: var(--orange-vinyle);
+  --couleur-sur-salle: var(--brun-nuit);
+
+  /* Typographies (2 polices au maximum) */
+  --police-titre: "Chunk Five", Rockwell, "Roboto Slab", Georgia, serif;
+  --police-texte: "Hammersmith One", "Trebuchet MS", system-ui, sans-serif;
+
+  /* Échelle de tailles : 14 / 16 / 24 / 36 / 56 px */
+  --taille-s: 0.875rem;
+  --taille-m: 1rem;
+  --taille-l: 1.5rem;
+  --taille-xl: 2.25rem;
+  --taille-xxl: 3.5rem;
+  --interligne: 1.5;
+
+  /* Espacements et arrondis */
+  --espace-xs: 0.25rem;
+  --espace-s: 0.5rem;
+  --espace-m: 1rem;
+  --espace-l: 2rem;
+  --espace-xl: 4rem;
+  --arrondi: 16px;
+  --arrondi-s: 8px;
+  --arrondi-pilule: 999px;
+
+  /* Divers */
+  --hauteur-cible: 44px;                 /* taille minimale d'une cible tactile */
+  --ombre: 0 12px 32px rgb(27 16 10 / 0.35);
+  --transition: 0.2s ease;
+}
+
+/* Thème sombre : pour les pièces, les panneaux posés sur le décor, la barre du haut */
+.theme-sombre,
+.panneau,
+.barre-haut,
+dialog {
+  --couleur-fond: var(--brun-nuit);
+  --couleur-fond-carte: #4A3022;
+  --couleur-texte: var(--creme);
+  --couleur-texte-doux: #E8D9BF;          /* 10,5:1 sur le brun */
+  --couleur-sous-titre: #E8D9BF;
+  --couleur-lien: var(--orange-vinyle);   /* 5,9:1 sur le brun */
+  --couleur-lien-survol: var(--creme);
+  --couleur-focus: var(--orange-vinyle);  /* le vert est trop sombre sur le brun (2:1) */
+  --couleur-erreur: #FF8A7A;              /* 6,4:1 */
+  --couleur-succes: #8FD3B8;              /* 8,5:1 */
+  --couleur-bordure: #6B4A36;
+  --couleur-survol: rgb(252 241 222 / 0.12);
+  --couleur-salle-texte: var(--couleur-salle);
+}
+
+/* --------------------------------------------------------------------------
+   2. Styles de base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  line-height: var(--interligne);
+  font-synthesis: none; /* pas de faux gras : Hammersmith One n'existe qu'en normal */
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--espace-m);
+  font-family: var(--police-titre);
+  font-weight: 800;
+  line-height: 1.15;
+  color: inherit;
+}
+
+:where(* + h2, * + h3) {
+  margin-top: var(--espace-l);
+}
+
+h1 { font-size: var(--taille-xl); }       /* 36 px sur mobile… */
+h2 { font-size: var(--taille-l); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: var(--taille-m); }
+
+@media (min-width: 768px) {
+  h1 { font-size: var(--taille-xxl); }    /* …56 px sur ordinateur */
+  h2 { font-size: var(--taille-xl); }
+  h3 { font-size: var(--taille-l); }
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 var(--espace-m);
+}
+
+small,
+.texte-petit {
+  font-size: var(--taille-s); /* 14 px minimum */
+}
+
+.sous-titre {
+  color: var(--couleur-sous-titre);
+  font-size: var(--taille-l);
+}
+
+a {
+  color: var(--couleur-lien);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--couleur-lien-survol);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+}
+
+/* Focus clavier bien visible sur tout ce qui est cliquable (anneau de 3 px) */
+:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+/* Textes réservés aux lecteurs d'écran (.visuellement-cache est déjà utilisé dans layout.php) */
+.sr-only,
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Gabarit commun (classes de layout.php)
+   -------------------------------------------------------------------------- */
+.lien-evitement {
+  position: absolute;
+  top: var(--espace-s);
+  left: var(--espace-s);
+  z-index: 100;
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi-pilule);
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+  font-weight: 400;
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: none;
+}
+
+.barre-haut {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s) var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+  background: var(--couleur-panneau);
+  color: var(--couleur-texte);
+}
+
+.barre-haut .logo {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--arrondi-s);
+}
+
+.barre-haut .logo img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.pastille-reglages,
+.barre-actions button,
+.barre-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-s);
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--creme);
+  border-radius: var(--arrondi-pilule);
+  background: transparent;
+  color: var(--creme);
+  font-size: var(--taille-s);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.pastille-reglages:hover,
+.barre-actions button:hover,
+.barre-actions a:hover {
+  background: rgb(252 241 222 / 0.12);
+}
+
+.pastille-action {
+  color: var(--orange-vinyle);
+}
+
+.barre-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-left: auto;
+}
+
+.recherche {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 360px;
+}
+
+.recherche input {
+  width: 100%;
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--creme);
+  border-radius: var(--arrondi-pilule);
+  background: rgb(27 16 10 / 0.5);
+  color: var(--creme);
+}
+
+.recherche input::placeholder {
+  color: #E8D9BF;
+  opacity: 1;
+}
+
+#resultats-recherche {
+  position: absolute;
+  top: calc(100% + var(--espace-xs));
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  background: var(--brun-nuit);
+  box-shadow: var(--ombre);
+}
+
+.pied-discret {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espace-s) var(--espace-l);
+  padding: var(--espace-m);
+  font-size: var(--taille-s);
+}
+
+/* Fenêtres (dialog) : brun nuit, coins doux, le décor reste visible derrière */
+dialog {
+  width: 92vw;
+  max-width: 560px;
+  max-height: calc(100vh - 4rem);
+  padding: var(--espace-l);
+  border: 0;
+  border-radius: var(--arrondi);
+  background: var(--couleur-panneau);
+  color: var(--couleur-texte);
+  box-shadow: var(--ombre);
+}
+
+dialog::backdrop {
+  background: rgb(27 16 10 / 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   4. Composants partagés
+   -------------------------------------------------------------------------- */
+
+/* 4.1 Boutons : en pilule, au moins 44 px de haut */
+.btn,
+.btn-secondaire,
+.btn-spotify {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-s);
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-l);
+  border: 2px solid transparent;
+  border-radius: var(--arrondi-pilule);
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+/* Principal : orange plein, texte brun nuit (5,9:1) */
+.btn {
+  background: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+  color: var(--couleur-sur-accent);
+}
+
+.btn:hover {
+  background: #F5A24A; /* 7,1:1 avec le brun */
+  border-color: #F5A24A;
+  color: var(--couleur-sur-accent);
+}
+
+/* Secondaire : contour de la couleur du texte (brun sur crème, crème sur fond sombre) */
+.btn-secondaire {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--couleur-texte);
+}
+
+.btn-secondaire:hover {
+  background: var(--couleur-survol);
+  color: var(--couleur-texte);
+}
+
+/* Spotify : réservé à « Écouter en entier » */
+.btn-spotify {
+  background: var(--vert-spotify);
+  border-color: var(--vert-spotify);
+  color: #0B2A16; /* 8:1 */
+}
+
+.btn-spotify:hover {
+  background: #3BE477;
+  color: #0B2A16;
+}
+
+.btn:active,
+.btn-secondaire:active,
+.btn-spotify:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn-secondaire:disabled,
+.btn-spotify:disabled,
+.btn[aria-disabled="true"],
+.btn-secondaire[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 4.2 Carte album : pochette, titre, artiste
+   <article class="carte-album">
+     <img class="carte-album__pochette" src="…" alt="Pochette de Billie Jean, Michael Jackson" width="300" height="300" loading="lazy">
+     <h3 class="carte-album__titre"><a href="…">Billie Jean</a></h3>
+     <p class="carte-album__artiste">Michael Jackson</p>
+   </article>
+   Le lien du titre rend toute la carte cliquable. */
+.carte-album {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  width: 100%;
+  max-width: 260px;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  background: var(--couleur-fond-carte);
+  color: var(--couleur-texte);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte-album__pochette {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: var(--espace-s);
+  border: 3px solid var(--couleur-salle);   /* cadre aux couleurs de la salle */
+  border-radius: 12px;
+  background: var(--brun-nuit);
+}
+
+.carte-album__titre {
+  margin: 0;
+  font-size: var(--taille-m);
+  line-height: 1.25;
+}
+
+.carte-album__titre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.carte-album__titre a::after {  /* toute la carte devient la zone de clic */
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--arrondi);
+}
+
+.carte-album__titre a:focus-visible {
+  outline: none;
+}
+
+.carte-album:focus-within {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 2px;
+}
+
+.carte-album__artiste {
+  margin: 0;
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+}
+
+.carte-album:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre);
+}
+
+/* 4.3 Formulaires */
+label {
+  display: block;
+  margin-bottom: var(--espace-xs);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-s) var(--espace-m);
+  border: 2px solid var(--couleur-texte-doux);
+  border-radius: var(--arrondi-s);
+  background: var(--couleur-fond-carte);
+  color: var(--couleur-texte);
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--couleur-texte-doux);
+  opacity: 1;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--couleur-focus);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--couleur-accent);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--couleur-erreur) !important;
+}
+
+.champ {
+  margin-bottom: var(--espace-m);
+}
+
+.aide {
+  margin-top: var(--espace-xs);
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+}
+
+/* Messages : une icône et un mot, jamais la couleur seule */
+.message-erreur,
+.message-succes {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  margin: var(--espace-s) 0;
+  font-size: var(--taille-s);
+}
+
+.message-erreur {
+  color: var(--couleur-erreur);
+}
+
+.message-erreur::before {
+  content: "⚠";
+  flex: none;
+}
+
+.message-succes {
+  color: var(--couleur-succes);
+}
+
+.message-succes::before {
+  content: "✓";
+  flex: none;
+}
+
+/* 4.4 Badge : « Conseillée », « En attente », « Validé »… */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: 2px var(--espace-s);
+  border-radius: var(--arrondi-pilule);
+  background: var(--brun-nuit);
+  color: var(--creme);
+  font-size: var(--taille-s);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge--conseillee {
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+}
+
+.badge--attente {
+  background: var(--or);
+  color: var(--brun-nuit);              /* 6,2:1 */
+}
+
+.badge--valide {
+  background: var(--vert-sapin);
+  color: var(--creme);
+}
+
+.badge--refuse {
+  background: var(--terre-cuite);
+  color: var(--creme);
+}
+
+/* 4.5 Panneau posé sur le décor (vitrine, bac, questions du vendeur) */
+.panneau {
+  padding: var(--espace-l);
+  border-radius: var(--arrondi);
+  background: var(--couleur-panneau);
+  color: var(--couleur-texte);
+  box-shadow: var(--ombre);
+}
+
+/* 4.6 Bulle du vendeur : le fil rouge de la visite */
+.bulle-vendeur {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  max-width: 40rem;
+}
+
+.bulle-vendeur__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--creme);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 38%, var(--creme) 21%, transparent 22%),
+    radial-gradient(circle at 50% 100%, var(--creme) 42%, transparent 43%),
+    var(--vert-sapin);
+}
+
+.bulle-vendeur__texte {
+  position: relative;
+  margin: 0;
+  padding: var(--espace-m) var(--espace-l);
+  border-radius: var(--arrondi);
+  background: var(--creme);
+  color: var(--brun-nuit);
+}
+
+.bulle-vendeur__texte::before { /* pointe de la bulle */
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: -10px;
+  border: 10px solid transparent;
+  border-left: 0;
+  border-right-color: var(--creme);
+}
+
+/* 4.7 Point cliquable du décor : un petit vinyle crème avec son étiquette */
+.point {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--creme);
+  cursor: pointer;
+}
+
+.point::before {
+  content: "";
+  width: var(--hauteur-cible);
+  height: var(--hauteur-cible);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brun-nuit) 14%, var(--creme) 15%, var(--creme) 58%, rgb(252 241 222 / 0.35) 59%);
+  transition: transform var(--transition);
+}
+
+.point:hover::before,
+.point:focus-visible::before {
+  transform: scale(1.1);
+}
+
+.point--conseille::before {
+  background: radial-gradient(circle, var(--brun-nuit) 14%, var(--couleur-salle) 15%, var(--couleur-salle) 58%, rgb(241 140 37 / 0.35) 59%);
+}
+
+/* --------------------------------------------------------------------------
+   5. Utilitaires
+   -------------------------------------------------------------------------- */
+.conteneur {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espace-l) var(--espace-m);
+}
+
+/* Pages de texte (mentions légales, RGPD) : lignes de 70 caractères au plus */
+.texte-long {
+  max-width: calc(72ch + 2rem);
+}
+
+.texte-long h2 {
+  margin-top: var(--espace-l);
+}
+
+address {
+  font-style: normal;
+}
+
+/* Grille de cartes album (bacs, Mon bac, résultats de recherche) */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--espace-m);
+  margin: 0 0 var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+.pile > * + * {
+  margin-top: var(--espace-m);
+}
+
+/* --------------------------------------------------------------------------
+   6. Couleurs des pièces
+   Posez data-porte="pop|rock|electro|rap" sur un élément (body, li…) :
+   ses enfants récupèrent la couleur de la salle et celles du décor SVG.
+   -------------------------------------------------------------------------- */
+[data-porte] {
+  --couleur-salle-texte: var(--couleur-salle);
+}
+
+[data-porte="pop"] {
+  --couleur-salle: var(--porte-pop);
+  --couleur-salle-texte: var(--porte-pop-texte);
+  --couleur-sur-salle: #140A06;          /* 4,6:1 sur le rose */
+  --decor-mur: #3B1C6E;
+  --decor-ombre: #21103C;
+  --decor-sol: #2A1450;
+  --decor-bois: #2FBCB4;
+  --decor-accent: #EB1F72;
+  --decor-accent-2: #FFCC00;
+  --decor-lumiere: #80D4D6;
+}
+
+[data-porte="rock"] {
+  --couleur-salle: var(--porte-rock);
+  --couleur-sur-salle: var(--brun-nuit);
+  --decor-mur: #6A2A1C;
+  --decor-ombre: #0E0C00;
+  --decor-sol: #412718;
+  --decor-bois: #DAB892;
+  --decor-accent: #D8B42C;
+  --decor-accent-2: #C40001;
+  --decor-lumiere: #FF8E01;
+}
+
+[data-porte="electro"] {
+  --couleur-salle: var(--porte-electro);
+  --couleur-sur-salle: var(--brun-nuit);
+  --decor-mur: #13072E;
+  --decor-ombre: #0B0A0F;
+  --decor-sol: #0B0A0F;
+  --decor-bois: #2250FD;
+  --decor-accent: #21DBF4;
+  --decor-accent-2: #3FF598;
+  --decor-lumiere: #876AF3;
+}
+
+[data-porte="rap"] {
+  --couleur-salle: var(--porte-rap);
+  --couleur-sur-salle: var(--brun-nuit);
+  --decor-mur: #8B857E;
+  --decor-ombre: #4A4540;
+  --decor-sol: #5E5852;
+  --decor-bois: #885B2C;
+  --decor-accent: #F08A24;
+  --decor-accent-2: #2F4FD8;
+  --decor-lumiere: #FFD340;
+}
+
+[data-porte="surprise"] {
+  --couleur-salle: var(--porte-surprise);
+  --couleur-salle-texte: var(--porte-surprise-texte);
+  --couleur-sur-salle: var(--creme);     /* 4,8:1 sur le violet */
+}
+
+/* --------------------------------------------------------------------------
+   7. Mouvements réduits : on coupe animations et transitions
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
