@@ -50,9 +50,9 @@ $nbAlbums = count($albums);
                      alt="Pochette de <?php echo $titre; ?>, <?php echo $artiste; ?>" width="64" height="64">
                 <?php // Titre, artiste et porte ?>
                 <div>
-                    <h3 class="carte-album__titre">
+                    <h2 class="carte-album__titre">
                         <a href="/musique?album=<?php echo $album['id']; ?>"><?php echo $titre; ?></a>
-                    </h3>
+                    </h2>
                     <p class="carte-album__artiste"><?php echo $artiste; ?> · porte <?php echo htmlspecialchars($album['porte']); ?></p>
                 </div>
                 <?php // Bouton pour retirer le titre du bac ?>

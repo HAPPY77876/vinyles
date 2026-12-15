@@ -1,4 +1,4 @@
-/* Mon bac : panneau à droite, par-dessus la visite */
+/* Mon bac : panneau à droite, par-dessus la visite. Tout commence par .mon-bac car ce fichier est chargé sur toutes les pages */
 
 .mon-bac {
     position: relative;
@@ -22,7 +22,7 @@
     font-size: var(--taille-s);
 }
 
-.btn-fermer {
+.mon-bac .btn-fermer {
     position: absolute;
     top: var(--espace-l);
     right: var(--espace-l);
@@ -38,8 +38,8 @@
     text-decoration: none;
 }
 
-#liste-bac,
-.mes-avis {
+.mon-bac #liste-bac,
+.mon-bac .mes-avis {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -76,6 +76,7 @@
 }
 
 .mon-bac .carte-album__titre {
+    margin: 0;
     font-size: 1.0625rem;
     white-space: nowrap;
     overflow: hidden;
@@ -83,7 +84,7 @@
 }
 
 /* au-dessus du lien qui couvre toute la carte */
-.btn-retirer {
+.mon-bac .btn-retirer {
     position: relative;
     z-index: 1;
     min-height: var(--hauteur-cible);
@@ -96,11 +97,11 @@
     cursor: pointer;
 }
 
-.btn-retirer:hover {
+.mon-bac .btn-retirer:hover {
     text-decoration: underline;
 }
 
-.mes-avis li {
+.mon-bac .mes-avis li {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -109,7 +110,7 @@
     font-size: var(--taille-s);
 }
 
-.avis-titre {
+.mon-bac .avis-titre {
     width: 120px;
 }
 
