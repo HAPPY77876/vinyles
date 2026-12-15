@@ -1,1 +1,64 @@
-/* album.css – styles de la page album */
+/* styles de la page album */
+
+/* Notation de l’album */
+.notation-disque {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-xs) 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--espace-xs) var(--espace-s);
+  color: var(--creme);
+  background: var(--brun-nuit);
+  border-radius: 0.75rem;
+}
+
+.note-disque {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.moyenne-disque {
+  margin: 0;
+  font-size: var(--taille-s);
+}
+
+.etoiles-disque {
+  display: flex;
+  position: relative;
+}
+
+.etoiles-disque label {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  min-height: 2.75rem;
+  font: var(--taille-l)/1 sans-serif;
+  color: var(--orange-vinyle);
+  cursor: pointer;
+}
+
+.etoiles-disque label::before {
+  content: "☆" / "";
+}
+
+/* Remplir la note choisie et les étoiles qui la précèdent */
+.etoiles-disque input:checked + label::before,
+.etoiles-disque label:has(~ input:checked)::before {
+  content: "★" / "";
+}
+
+.etoiles-disque input:focus-visible + label {
+  outline: 2px solid var(--creme);
+  outline-offset: -2px;
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .etoiles-disque label {
+    width: 2.75rem;
+  }
+}
