@@ -69,6 +69,7 @@
 }
 
 /* Fenêtre native, fermable avec Échap */
+#invitation-like,
 #fenetre-avis {
   box-sizing: border-box;
   width: min(38.75rem, 94vw);
@@ -82,10 +83,14 @@
   border-radius: 1.5rem;
 }
 
+#invitation-like::backdrop,
 #fenetre-avis::backdrop {
   background: rgb(0 0 0 / 55%);
 }
 
+#aide-like { margin-block: var(--espace-m); }
+
+#titre-like,
 #titre-avis {
   margin: 0 3rem var(--espace-m) 0;
   color: inherit;

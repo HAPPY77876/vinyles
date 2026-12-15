@@ -58,7 +58,7 @@ $pistes ??= [
 
             <!-- Actions de l'utilisateur -->
             <div class="actions-disque curieux-seulement">
-                <button type="button" class="btn-like btn-secondaire" aria-pressed="false">
+                <button type="button" class="btn-like btn-secondaire" popovertarget="invitation-like" aria-pressed="false">
                     ♡ J'aime
                 </button>
 
@@ -91,7 +91,7 @@ $pistes ??= [
                     <small><?= htmlspecialchars($piste['duree'], ENT_QUOTES, 'UTF-8') ?></small>
                     <button type="button" class="btn-like"
                             <?php if (isset($piste['id'])): ?>data-piste-id="<?= (int) $piste['id'] ?>"<?php endif; ?>
-                            aria-pressed="false" aria-label="J'aime <?= $titrePiste ?>">♡</button>
+                            popovertarget="invitation-like" aria-pressed="false" aria-label="J'aime <?= $titrePiste ?>">♡</button>
                 </li>
             <?php endforeach; ?>
         </ol>
@@ -164,4 +164,12 @@ $pistes ??= [
         </div>
     </section>
 
+    <!-- RG01 : tant que la connexion n’est pas branchée, la fiche est en mode visiteur. -->
+    <div id="invitation-like" popover role="dialog" aria-labelledby="titre-like" aria-describedby="aide-like">
+        <h2 id="titre-like">Tu aimes ce titre ?</h2>
+        <p id="aide-like">Pour aimer ce titre, connecte-toi ou crée un compte depuis « Se connecter » en haut de la page.</p>
+        <button type="button" class="btn" popovertarget="invitation-like" popovertargetaction="hide" autofocus>
+            Continuer ma visite
+        </button>
+    </div>
 </article>

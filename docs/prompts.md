@@ -155,3 +155,4 @@ ChatGPT a repris la mise en page de la fiche et ajouté des règles CSS pour les
 En regardant la première version, j’ai trouvé que les points entre le nom de l’artiste, l’année et le genre alourdissaient la fiche. Je l'ai retiré, y compris entre le pseudo et le type de contribution, et j'ai recentré les croix de fermeture. J’ai aussi fait quelques retouches dans le code pour ajuster le rendu à mon goût.
 
 Au départ, la fiche regroupait « One More Time » et « Veridis Quo ». Après avoir relu la règle RG03, j'ai gardé uniquement « One More Time » puisque chaque 45 tours correspond à un seul morceau. j'ai retiré le bouton de lecture en double et conservé la zone `#lecteur` pour la branche `feature/lecteur`.
+Après les tests au clavier, j’ai également corrigé avec ChatGPT le comportement des boutons cœur en réutilisant le principe du popover pour les visiteurs non connectés.
