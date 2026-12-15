@@ -39,14 +39,6 @@ annonce.className = 'visuellement-cache';
 annonce.setAttribute('aria-live', 'polite');
 champ.parentElement.appendChild(annonce);
 
-// Le style de la liste est dans recherche.css, chargé ici en attendant qu'il soit dans layout.php
-if (!document.querySelector('link[href="/assets/css/recherche.css"]')) {
-    const style = document.createElement('link');
-    style.rel = 'stylesheet';
-    style.href = '/assets/css/recherche.css';
-    document.head.appendChild(style);
-}
-
 // Pour que « electro » trouve aussi « Électro »
 function simplifier(texte) {
     return texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
