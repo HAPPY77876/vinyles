@@ -1,6 +1,6 @@
 <?php
 // Mon bac : faux contenu en attendant la base
-// Les albums mis de côté
+// Les titres mis de côté
 $albums = [
     ['id' => 1, 'titre' => 'One More Time', 'artiste' => 'Daft Punk', 'porte' => 'Électro', 'fond' => '21DBF4', 'rond' => '3FF598'],
     ['id' => 2, 'titre' => 'Billie Jean', 'artiste' => 'Michael Jackson', 'porte' => 'Pop', 'fond' => 'EB1F72', 'rond' => 'FFCC00'],
@@ -15,7 +15,7 @@ $avis = [
     ['titre' => 'Billie Jean', 'statut' => 'refuse', 'motif' => 'hors sujet'],
 ];
 
-// Visiteur connecté ou non et nombre d'albums dans le bac
+// Visiteur connecté ou non et nombre de titres dans le bac
 $estConnecte = true;
 $nbAlbums = count($albums);
 ?>
@@ -25,14 +25,14 @@ $nbAlbums = count($albums);
     <?php // Bouton pour fermer et revenir au hall ?>
     <a class="btn-fermer" href="/hall" aria-label="Fermer Mon bac">×</a>
 
-    <?php // Titre et compteur d'albums ?>
+    <?php // Titre et compteur de titres ?>
     <h1 id="titre-mon-bac">Mon bac</h1>
     <p class="sous-titre">
         <span id="nb-albums"><?php echo $nbAlbums; ?></span>
-        <?php if ($nbAlbums > 1) { echo 'albums mis de côté'; } else { echo 'album mis de côté'; } ?>
+        <?php if ($nbAlbums > 1) { echo 'titres mis de côté'; } else { echo 'titre mis de côté'; } ?>
     </p>
 
-    <?php // Liste des albums mis de côté ?>
+    <?php // Liste des titres mis de côté ?>
     <ul id="liste-bac">
         <?php foreach ($albums as $album) {
             $titre = htmlspecialchars($album['titre']);
@@ -43,7 +43,7 @@ $nbAlbums = count($albums);
                 . "%3Ccircle cx='42' cy='22' r='18' fill='%23161210'/%3E"
                 . "%3Ccircle cx='42' cy='22' r='5' fill='%23" . $album['rond'] . "'/%3E%3C/svg%3E";
         ?>
-            <?php // Carte d'un album ?>
+            <?php // Carte d'un titre ?>
             <li class="carte-album" data-album-id="<?php echo $album['id']; ?>">
                 <?php // Pochette ?>
                 <img class="carte-album__pochette" src="<?php echo $pochette; ?>"
@@ -55,7 +55,7 @@ $nbAlbums = count($albums);
                     </h3>
                     <p class="carte-album__artiste"><?php echo $artiste; ?> · porte <?php echo htmlspecialchars($album['porte']); ?></p>
                 </div>
-                <?php // Bouton pour retirer l'album du bac ?>
+                <?php // Bouton pour retirer le titre du bac ?>
                 <button type="button" class="btn-retirer" data-album-id="<?php echo $album['id']; ?>">
                     Retirer<span class="visuellement-cache"> <?php echo $titre; ?></span>
                 </button>
