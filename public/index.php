@@ -1,2 +1,58 @@
 <?php
-// Point d'entrée unique du site : charge la configuration, l'autoloader, puis le Router.
+declare(strict_types=1);
+
+// Adresse demandée, sans ce qui suit le « ? »
+$uri = strtok($_SERVER['REQUEST_URI'], '?');
+
+// Serveur PHP intégré (en local) : laisse passer les vrais fichiers (CSS, JS, images, polices),
+// uniquement s'ils sont dans public/
+if (PHP_SAPI === 'cli-server') {
+    $fichier = realpath(__DIR__ . $uri);
+    if ($fichier !== false && str_starts_with($fichier, __DIR__) && is_file($fichier)) {
+        return false;
+    }
+}
+
+$chemin = trim($uri, '/');
+
+// L'API (/api/...) et l'admin (/admin/...) seront branchés avec feature/api et feature/admin
+if ($chemin === 'api' || str_starts_with($chemin, 'api/')) {
+    http_response_code(404);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['erreur' => 'Route inconnue']);
+    exit;
+}
+
+// Liste blanche des pages : seul ce qui est ici peut être affiché.
+// Les scripts de la barre du haut et des fenêtres sont chargés partout par layout.php.
+$pages = [
+    'devanture'        => ['titre' => 'Bienvenue',              'scripts' => ['vitrine.js']],
+    'comptoir'         => ['titre' => 'Le comptoir',            'scripts' => []],
+    'hall'             => ['titre' => 'Le hall',                'scripts' => []],
+    'piece'            => ['titre' => 'Les bacs',               'scripts' => ['bacs.js']],
+    'musique'          => ['titre' => 'Fiche du disque',        'scripts' => ['contribution.js']],
+    'mon-bac'          => ['titre' => 'Mon bac',                'scripts' => []],
+    'caisse'           => ['titre' => 'La caisse',              'scripts' => ['caisse.js']],
+    'compte'           => ['titre' => 'Mon compte',             'scripts' => []],
+    'mentions-legales' => ['titre' => 'Mentions légales',       'scripts' => []],
+    'rgpd'             => ['titre' => 'Données personnelles',   'scripts' => []],
+];
+
+$page = $chemin === '' ? 'devanture' : $chemin;
+$fichierPage = __DIR__ . '/../templates/' . $page . '.php';
+
+if (isset($pages[$page]) && is_file($fichierPage)) {
+    $titre   = $pages[$page]['titre'];
+    $scripts = $pages[$page]['scripts'];
+    ob_start();
+    require $fichierPage;
+    $contenu = ob_get_clean();
+} else {
+    http_response_code(404);
+    $page    = 'erreur';
+    $titre   = 'Page introuvable';
+    $scripts = [];
+    $contenu = '<h1>Cette pièce n\'existe pas</h1><p><a href="/hall">Retour au hall</a></p>';
+}
+
+require __DIR__ . '/../templates/layout.php';
