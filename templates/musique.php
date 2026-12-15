@@ -93,4 +93,70 @@
         </ol>
     </section>
 
+    <!-- Histoire de l'artiste et de l'album -->
+    <section class="histoire-disque curieux-seulement">
+
+        <h2>À propos de l'artiste</h2>
+        <p>Biographie de Daft Punk</p>
+
+        <h2>L'histoire de l'album</h2>
+        <p>Histoire de Discovery</p>
+
+    </section>
+
+    <!-- Avis et souvenirs des utilisateurs -->
+    <section class="avis-disque">
+
+        <h2>Avis et souvenirs</h2>
+
+        <ul id="avis-publies">
+
+            <li class="avis">
+                <h3>Lucas</h3>
+                <p>Un album que je pourrais écouter en boucle.</p>
+            </li>
+
+            <li class="souvenir">
+                <h3>Emma</h3>
+                <p>Mon premier vinyle, offert pour mes 18 ans.</p>
+            </li>
+
+        </ul>
+
+        <!-- Avec popover, je peux ouvrir le formulaire et le fermer avec Échap sans JavaScript. -->
+        <button type="button" class="btn" popovertarget="fenetre-avis">Laisser un avis</button>
+
+        <div id="fenetre-avis" popover role="dialog" aria-labelledby="titre-avis">
+            <button type="button" class="fermer-avis" popovertarget="fenetre-avis"
+                    popovertargetaction="hide" aria-label="Fermer">×</button>
+            <h2 id="titre-avis">Laisser un avis</h2>
+            <!-- Le traitement de l’envoi sera ajouté dans contribution.js -->
+            <form id="form-contribution" method="post">
+                <fieldset>
+                    <legend class="sr-only">Que veux-tu partager ?</legend>
+                    <div class="choix-contribution">
+                        <label>
+                            <input class="sr-only" type="radio" name="type" value="avis" required>
+                            <span>Avis</span>
+                        </label>
+                        <label>
+                            <input class="sr-only" type="radio" name="type" value="souvenir" required>
+                            <span>Souvenir</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="champ">
+                    <label class="sr-only" for="texte-contribution">Ton message</label>
+                    <textarea id="texte-contribution" name="texte" rows="7" placeholder="Écris ton avis ou ton souvenir…"
+                              required minlength="10" maxlength="500"
+                              aria-describedby="aide-contribution"></textarea>
+                    <p class="aide" id="aide-contribution">De 10 à 500 caractères.</p>
+                </div>
+
+                <button type="submit" class="btn">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
 </article>

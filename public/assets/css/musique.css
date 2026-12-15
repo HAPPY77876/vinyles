@@ -62,3 +62,91 @@
     width: 2.75rem;
   }
 }
+
+/* Masquer l'histoire en mode écoute */
+.mode-ecoute .curieux-seulement {
+  display: none;
+}
+
+/* Fenêtre native, fermable avec Échap */
+#fenetre-avis {
+  box-sizing: border-box;
+  width: min(38.75rem, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #1c100b;
+  color: var(--creme);
+  border: 1px solid var(--cuivre);
+  border-radius: 1.5rem;
+}
+
+#fenetre-avis::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#titre-avis {
+  margin: 0 3rem var(--espace-m) 0;
+  color: inherit;
+}
+
+.fermer-avis {
+  float: right;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  border: 1px solid;
+  border-radius: 50%;
+  color: inherit;
+  font-size: var(--taille-l);
+  cursor: pointer;
+}
+
+#form-contribution fieldset {
+  margin: 0 0 var(--espace-m);
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.choix-contribution {
+  display: flex;
+  gap: var(--espace-s);
+  flex-wrap: wrap;
+}
+
+/* Les radios restent accessibles au clavier derrière les libellés. */
+.choix-contribution span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-cible);
+  padding: 0 var(--espace-m);
+  border: 1px solid;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+.choix-contribution input:checked + span {
+  background: var(--orange-vinyle);
+  color: #1c100b;
+  border-color: var(--orange-vinyle);
+  font-weight: bold;
+}
+
+#fenetre-avis :focus-visible,
+.choix-contribution input:focus-visible + span {
+  outline: 3px solid var(--creme);
+  outline-offset: 3px;
+}
+
+#texte-contribution {
+  background: #2a1e18;
+  border: 1px solid var(--creme);
+  color: var(--creme);
+}
+
+#texte-contribution::placeholder,
+#aide-contribution {
+  color: var(--creme);
+}

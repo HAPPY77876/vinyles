@@ -64,3 +64,60 @@ Les cinq boutons radio partagent le même nom. Le CSS remplit les étoiles jusqu
 ### Ce qu'on a modifié
 
 Après récupération de dev, j'ai appliqué avec l'aide de ChatGPT une adaptation utilisant les variables communes et la classe sr-only. Une condition PHP charge les styles uniquement pour l'aperçu direct sous XAMPP, puisque le gabarit commun les charge déjà.
+
+## Matéo Sabadel : Prompt n°2 "Formulaire de contribution"
+
+**Date** 15 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Permettre de choisir entre un avis et un souvenir sur la fiche d’un album et de saisir un message de 10 à 500 caractères.
+
+### Texte du prompt
+
+On continue sur la fiche de l'album. J'ai maintenant ajouté la partie concernant l'histoire de l'artiste et de l'album ainsi que la liste des avis et souvenirs des utilisateurs.
+
+Je voudrais que tu m'aides à réaliser le formulaire de contribution en gardant les mêmes méthodes de développement que pour le système de notation.
+
+D'après les consignes données par Happy, le formulaire doit contenir :
+
+- Un choix entre « Avis » et « Souvenir » avec deux boutons radio.
+- Une zone de texte permettant de saisir entre 10 et 500 caractères.
+- Un bouton « Envoyer ».
+- L'identifiant `form-contribution` sur le formulaire.
+- Une navigation accessible au clavier avec un focus visible.
+- Une mise en forme respectant la charte graphique officielle et la maquette Figma.
+
+Par exemple, si un utilisateur souhaite partager un souvenir lié à un album, il doit pouvoir sélectionner « Souvenir », écrire son texte et cliquer sur « Envoyer ».
+
+Pour l'instant, je voudrais uniquement réaliser la structure HTML et la mise en forme CSS du formulaire. Utilise les attributs HTML natifs comme `required`, `minlength` et `maxlength` pour gérer les contraintes de saisie.
+
+Ne réalise pas encore le compteur dynamique de caractères ni le comportement JavaScript du formulaire, puisque je dois m'en occuper plus tard dans le fichier `contribution.js` sur la branche `feature/contribution`. Ne réalise pas non plus le traitement côté serveur.
+
+Avant de commencer, analyse mon code actuel et le fichier `charte.css` pour réutiliser les variables et les composants déjà définis dans le projet.
+
+Respecte les contraintes suivantes :
+
+- Modifie uniquement `templates/musique.php` et `public/assets/css/musique.css`.
+- Conserve le code et les commentaires déjà présents.
+- Utilise uniquement du HTML et du CSS natifs.
+- Utilise les balises `form`, `fieldset`, `legend`, `label` et `textarea` de manière appropriée.
+- Adapte le formulaire aux ordinateurs et aux mobiles.
+- Respecte les conventions de nommage du projet.
+- Ajoute quelques commentaires utiles en français.
+- Ne modifie pas les fichiers des autres membres du groupe.
+- Ne réalise aucun commit ni push.
+
+Comme pour la fonctionnalité précédente, privilégie les méthodes étudiées en cours et un code simple que je puisse comprendre et reproduire.
+
+Une fois terminé, explique-moi les modifications réalisées, les nouvelles notions utilisées et leur correspondance avec mes supports de cours lorsque tu peux les vérifier.
+
+Indique-moi également comment tester le formulaire, notamment avec un texte trop court, un texte trop long, une zone vide et une navigation uniquement au clavier. Précise les tests que tu as réellement effectués.
+
+### Résultat obtenu
+
+Le formulaire propose deux choix exclusifs et un champ obligatoire. En prévisualisation, le navigateur refuse un champ vide ou 9 caractères, accepte 10 caractères et limite la frappe à 500. Le compteur, la publication et la confirmation restent à développer.
+
+### Ce qu'on a modifié
+
+La première version était sous les avis. Après comparaison avec Figma, j’ai demandé une vérification du rendu. ChatGPT a adapté le formulaire en fenêtre sombre avec des choix arrondis et un état sélectionné orange. Le changement de choix avec les flèches et la fermeture avec Échap ont été vérifiés en prévisualisation.
