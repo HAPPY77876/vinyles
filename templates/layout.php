@@ -11,7 +11,7 @@ $avecReglages = !in_array($page, ['devanture', 'comptoir'], true); // RG07
 $scripts = $scripts ?? [];
 // Feuilles chargées sur toutes les pages : la charte, la recherche et les fenêtres communes,
 // puis la feuille propre à la page (en dernier, pour pouvoir surcharger).
-$feuilles = array_unique(['charte', 'recherche', 'comptoir', 'mon-bac', 'compte', 'musique', $page]);
+$feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac', 'compte', 'musique', $page]);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
