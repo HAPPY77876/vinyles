@@ -1,0 +1,71 @@
+/* Fenêtre Spotify, sur le modèle de la fenêtre Se connecter (maquette 20) */
+
+/* la fenêtre reste en place même si on scrolle */
+#fenetre-spotify {
+    position: fixed;
+}
+
+/* titre avec de la place à droite pour la croix */
+/* titre orange avec le rond vert, comme dans la page Composants de la charte */
+#fenetre-spotify h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-s);
+    margin: 0 var(--espace-xl) var(--espace-s) 0;
+    color: var(--orange-vinyle);
+    font-size: var(--taille-xl);
+}
+
+#fenetre-spotify h2::before {
+    content: "";
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--vert-spotify);
+}
+
+/* la croix ronde en haut à droite */
+.btn-fermer-spotify {
+    position: absolute;
+    top: var(--espace-m);
+    right: var(--espace-m);
+    width: var(--hauteur-cible);
+    height: var(--hauteur-cible);
+    border: 1px solid var(--creme);
+    border-radius: 50%;
+    background: none;
+    color: var(--creme);
+    font-size: var(--taille-l);
+    cursor: pointer;
+}
+
+/* les deux boutons côte à côte, l'un sous l'autre sur mobile */
+.boutons-spotify {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-s);
+    margin: var(--espace-l) 0;
+}
+
+/* même largeur pour les deux */
+.boutons-spotify a,
+.boutons-spotify button {
+    flex: 1 1 200px;
+}
+
+/* l'encart vert du bas */
+.note-spotify {
+    margin: 0;
+    padding: var(--espace-m);
+    border-radius: var(--arrondi-s);
+    background: var(--vert-sapin);
+}
+
+/* le bouton et son message sur la fiche du disque */
+.bloc-spotify {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-s);
+}
