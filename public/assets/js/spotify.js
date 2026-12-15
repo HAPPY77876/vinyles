@@ -9,14 +9,6 @@ const boutonPlusTard = document.getElementById('plus-tard');
 const boutonBarre = document.getElementById('bouton-spotify');
 const message = document.getElementById('message-spotify');
 
-// Le style de la fenêtre est dans spotify.css, chargé ici en attendant qu'il soit dans layout.php
-if (fenetre && !document.querySelector('link[href="/assets/css/spotify.css"]')) {
-    const style = document.createElement('link');
-    style.rel = 'stylesheet';
-    style.href = '/assets/css/spotify.css';
-    document.head.appendChild(style);
-}
-
 // data-spotify-connecte="1" sur la page quand le visiteur est connecté
 const connecte = document.querySelector('[data-spotify-connecte="1"]') !== null;
 
