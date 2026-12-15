@@ -37,7 +37,7 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
 
   <header class="barre-haut">
     <a href="/hall" class="logo">
-      <img src="/assets/img/logo.svg" alt="Vinyland, retour au hall">
+      <img src="/assets/img/logo.webp" alt="Vinyland, retour au hall">
     </a>
 
     <?php if ($avecReglages): ?>
