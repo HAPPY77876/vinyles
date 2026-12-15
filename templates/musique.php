@@ -1,4 +1,10 @@
-<?php // Vue : fiche du disque ?>
+<?php
+// Vue : fiche du disque
+// Données du catalogue pour l’aperçu, en attendant les pistes fournies par le serveur.
+$pistes ??= [
+    ['titre' => 'One More Time', 'duree' => '5:20', 'spotify_id' => '0DiWol3AO6WpXZgp0goxAV'],
+];
+?>
 <?php if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__): ?>
     <!-- Aperçu direct dans XAMPP. Le gabarit commun charge déjà ces styles. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -6,20 +12,31 @@
     <link rel="stylesheet" href="../public/assets/css/musique.css">
 <?php endif; ?>
 
-<article class="fiche-disque">
+<!-- Identifiants de démonstration en attendant les données de l’album. -->
+<article class="fiche-disque theme-sombre" data-album-id="1">
+    <a class="retour-disque" href="/hall" aria-label="Retour au hall"><span class="croix-disque" aria-hidden="true"></span></a>
+    <form method="dialog" class="fermeture-disque">
+        <button type="submit" aria-label="Fermer la fiche"><span class="croix-disque" aria-hidden="true"></span></button>
+    </form>
 
     <!-- Présentation de l'album -->
     <div class="presentation-disque">
 
-        <div class="pochette-disque">
+        <div class="visuel-disque">
+            <!-- Pochette provisoire inspirée de la maquette -->
+            <div class="pochette-disque" role="img" aria-label="Pochette de One More Time, Daft Punk">
+                <span aria-hidden="true">One More Time</span>
+            </div>
+            <!-- Identifiant Spotify du 45 tours à fournir par le serveur pour lecteur.js -->
+            <div id="lecteur" data-album-id="1" data-spotify-id=""></div>
         </div>
 
         <div class="informations-disque">
-            <h1>Discovery</h1>
-            <p>Daft Punk 2001</p>
+            <h1>One More Time</h1>
+            <p class="infos-album curieux-seulement"><strong>Daft Punk</strong> <span>2000</span> <span>Électro</span></p>
 
             <!-- Une seule note par sélection, modifiable au clavier -->
-            <div class="notation-disque">
+            <div class="notation-disque curieux-seulement">
                 <fieldset class="note-disque">
                     <legend class="sr-only">Ta note</legend>
                     <div class="etoiles-disque">
@@ -40,84 +57,72 @@
             </div>
 
             <!-- Actions de l'utilisateur -->
-            <div class="actions-disque">
-             <button type="button" class="btn-like" aria-pressed="false">
-                 ♡ J'aime
-             </button>
+            <div class="actions-disque curieux-seulement">
+                <button type="button" class="btn-like btn-secondaire" aria-pressed="false">
+                    ♡ J'aime
+                </button>
 
-             <button type="button" class="btn-bac">
-                 + Mon bac
-             </button>
-               
-             <?php include 'partials/bouton-spotify.php'; ?>
+                <button type="button" class="btn-bac btn" data-album-id="1" aria-label="Ajouter à Mon bac">
+                    + Mon bac
+                </button>
+
+                <?php include 'partials/bouton-spotify.php'; ?>
             </div>
         </div>
 
     </div>
 
-    <!-- Emplacement du lecteur Spotify -->
-    <div id="lecteur"></div>
+    <!-- Les liens fonctionnent aussi au clavier et sans JavaScript. -->
+    <nav class="rubriques-disque curieux-seulement" aria-label="Dans cet album">
+        <a href="#titres">Titre</a>
+        <a href="#artiste" class="curieux-seulement">L’artiste</a>
+        <a href="#album" class="curieux-seulement">L’album</a>
+        <a href="#avis">Avis (2)</a>
+    </nav>
 
-    <!-- Liste des morceaux -->
-    <section class="liste-titres">
-        <h2>Liste des titres</h2>
-
+    <!-- Un seul morceau par 45 tours (RG03) -->
+    <section class="liste-titres curieux-seulement" id="titres" tabindex="-1">
+        <h2>Le titre</h2>
         <ol>
-            <li>
-                <span>One More Time</span>
-                <button type="button" class="btn-like"
-                        aria-pressed="false"
-                        aria-label="J'aime One More Time">
-                    ♡
-                </button>
-            </li>
-
-            <li>
-                <span>Aerodynamic</span>
-                <button type="button" class="btn-like"
-                        aria-pressed="false"
-                        aria-label="J'aime Aerodynamic">
-                    ♡
-                </button>
-            </li>
-
-            <li>
-                <span>Digital Love</span>
-                <button type="button" class="btn-like"
-                        aria-pressed="false"
-                        aria-label="J'aime Digital Love">
-                    ♡
-                </button>
-            </li>
-
+            <?php foreach ($pistes as $piste): ?>
+                <?php $titrePiste = htmlspecialchars($piste['titre'], ENT_QUOTES, 'UTF-8'); ?>
+                <li data-spotify-id="<?= htmlspecialchars($piste['spotify_id'], ENT_QUOTES, 'UTF-8') ?>">
+                    <span><?= $titrePiste ?></span>
+                    <small><?= htmlspecialchars($piste['duree'], ENT_QUOTES, 'UTF-8') ?></small>
+                    <button type="button" class="btn-like"
+                            <?php if (isset($piste['id'])): ?>data-piste-id="<?= (int) $piste['id'] ?>"<?php endif; ?>
+                            aria-pressed="false" aria-label="J'aime <?= $titrePiste ?>">♡</button>
+                </li>
+            <?php endforeach; ?>
         </ol>
     </section>
 
     <!-- Histoire de l'artiste et de l'album -->
-    <section class="histoire-disque curieux-seulement">
-
-        <h2>À propos de l'artiste</h2>
-        <p>Biographie de Daft Punk</p>
-
-        <h2>L'histoire de l'album</h2>
-        <p>Histoire de Discovery</p>
-
-    </section>
+    <div class="histoire-disque curieux-seulement">
+        <section id="artiste" tabindex="-1">
+            <h2>Daft Punk</h2>
+            <p>Thomas Bangalter et Guy-Manuel de Homem-Christo forment Daft Punk à Paris. Les casques de robots deviennent leur signe distinctif à l’époque de Discovery. Le duo se sépare en 2021.</p>
+        </section>
+        <section id="album" tabindex="-1">
+            <h2>L’histoire de l’album</h2>
+            <p>Sorti en 2000, One More Time annonce Discovery, qui paraît l’année suivante. La voix de Romanthony, transformée par les effets, donne au refrain son timbre si particulier.</p>
+        </section>
+    </div>
 
     <!-- Avis et souvenirs des utilisateurs -->
-    <section class="avis-disque">
+    <section class="avis-disque curieux-seulement" id="avis" tabindex="-1">
 
         <h2>Avis et souvenirs</h2>
 
         <ul id="avis-publies">
 
             <li class="avis">
-                <h3>Lucas</h3>
+                <h3>Lucas <span>Avis</span></h3>
                 <p>Un album que je pourrais écouter en boucle.</p>
             </li>
 
             <li class="souvenir">
-                <h3>Emma</h3>
+                <h3>Emma <span>Souvenir</span></h3>
                 <p>Mon premier vinyle, offert pour mes 18 ans.</p>
             </li>
 
@@ -128,10 +133,10 @@
 
         <div id="fenetre-avis" popover role="dialog" aria-labelledby="titre-avis">
             <button type="button" class="fermer-avis" popovertarget="fenetre-avis"
-                    popovertargetaction="hide" aria-label="Fermer">×</button>
+                    popovertargetaction="hide" aria-label="Fermer"><span class="croix-disque" aria-hidden="true"></span></button>
             <h2 id="titre-avis">Laisser un avis</h2>
             <!-- Le traitement de l’envoi sera ajouté dans contribution.js -->
-            <form id="form-contribution" method="post">
+            <form id="form-contribution" data-album-id="1" method="post">
                 <fieldset>
                     <legend class="sr-only">Que veux-tu partager ?</legend>
                     <div class="choix-contribution">

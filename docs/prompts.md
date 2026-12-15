@@ -121,3 +121,37 @@ Le formulaire propose deux choix exclusifs et un champ obligatoire. En prévisua
 ### Ce qu'on a modifié
 
 La première version était sous les avis. Après comparaison avec Figma, j’ai demandé une vérification du rendu. ChatGPT a adapté le formulaire en fenêtre sombre avec des choix arrondis et un état sélectionné orange. Le changement de choix avec les flèches et la fermeture avec Échap ont été vérifiés en prévisualisation.
+
+## Matéo Sabadel : Prompt n°3 "Mise en forme de la fiche disque"
+
+**Date** 15 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Intégrer la fiche disque de Vinyland sur ordinateur et mobile et adapter son contenu aux modes Écoute et Curieux (F06, RG03 et RG06).
+
+### Texte du prompt
+
+On continue sur la branche `feature/musique`. J’ai déjà la structure de ma fiche, les étoiles, les avis et le formulaire de contribution. Maintenant, j’aimerais que la page ressemble à ce qu’on a prévu sur Figma et qu’elle s’intègre bien au travail du reste du groupe.
+
+Avant de modifier le code, compare ma fiche avec les maquettes ordinateur et mobile. Regarde aussi la charte CSS sur GitHub et relis le cahier des charges et l’onglet « Matéo \_ dev ». Happy a apporté quelques modifications et je veux éviter de refaire quelque chose qui est déjà prévu ailleurs.
+
+Sur ordinateur, je voudrais avoir la pochette et l’emplacement du lecteur à gauche, avec les informations du disque à droite. Sur téléphone, vérifie surtout que le titre reste lisible et qu’on puisse noter le disque et écrire un avis sans avoir à faire défiler la page horizontalement.
+
+Pour les morceaux, je ne comprends pas pourquoi on affiche plusieurs titres alors qu’on en a sélectionné beaucoup moins. Vérifie le catalogue et montre-moi comment utiliser PHP pour afficher le morceau du disque choisi sans devoir réécrire la fiche à chaque fois. Tu peux prendre « One More Time » de Daft Punk pour l’exemple.
+
+Vérifie aussi ce qui doit rester visible quand on passe du mode Curieux au mode Écoute. Pour le bouton de lecture, explique-moi ce qui sera directement fourni par Spotify et ce que je dois prévoir dans ma page.
+
+Travaille uniquement dans `templates/musique.php` et `public/assets/css/musique.css`. Réutilise les variables de `charte.css`, conserve les identifiants dont le groupe aura besoin pour le JavaScript et garde la navigation accessible au clavier. On s’occupera du lecteur et du branchement aux données plus tard.
+
+Garde un code simple, en reprenant les méthodes vues en cours. Explique-moi comment fonctionne la boucle PHP et comment la mise en page s’adapte à la taille de l’écran. Précise ce que tu as pu tester.
+
+### Résultat obtenu
+
+ChatGPT a repris la mise en page de la fiche et ajouté des règles CSS pour les petits écrans. La classe `curieux-seulement` sert à masquer les sections supplémentaires en mode Écoute (RG06). Dans l’aperçu, la boucle `foreach` parcourt un tableau provisoire qui contient un seul morceau. Les données du serveur et le lecteur Spotify restent à intégrer.
+
+### Ce qu'on a modifié
+
+En regardant la première version, j’ai trouvé que les points entre le nom de l’artiste, l’année et le genre alourdissaient la fiche. Je l'ai retiré, y compris entre le pseudo et le type de contribution, et j'ai recentré les croix de fermeture. J’ai aussi fait quelques retouches dans le code pour ajuster le rendu à mon goût.
+
+Au départ, la fiche regroupait « One More Time » et « Veridis Quo ». Après avoir relu la règle RG03, j'ai gardé uniquement « One More Time » puisque chaque 45 tours correspond à un seul morceau. j'ai retiré le bouton de lecture en double et conservé la zone `#lecteur` pour la branche `feature/lecteur`.
