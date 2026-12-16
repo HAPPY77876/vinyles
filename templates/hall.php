@@ -1,9 +1,11 @@
 <?php
 /**
- * Vue : hall (F03, F04, RG05) – Joris Maurin
+ * Vue : hall (F03, F04, RG05, RG08) – Joris Maurin
  *
  * Le visiteur choisit sa porte. La porte conseillée selon son humeur est mise en avant
  * (classe .porte--conseillee + badge), sans bloquer les autres portes (RG05).
+ * La porte Surprise mène vers un album au hasard dans une autre porte (RG08) :
+ * son lien sera branché sur GET /api/surprise.
  *
  * Contenu d'exemple : $portes et $conseil seront remplacés par les vraies données (porte, humeur).
  *
@@ -45,5 +47,18 @@ $conseil ??= 'electro'; // exemple : humeur « se poser »
     </li>
     <?php endforeach; ?>
 
+    <li class="porte-surprise" data-porte="surprise">
+      <a id="porte-surprise" class="porte__lien" href="#">
+        <span class="porte__pastille" aria-hidden="true"></span>
+        <span class="porte__cadre" aria-hidden="true">
+          <span class="porte__piece"></span>
+          <span class="porte__battant"><span class="porte__point-interrogation">?</span><span class="porte__poignee"></span></span>
+        </span>
+        <span class="porte__texte">
+          <span class="porte__nom"><span class="sr-only">Porte </span>Surprise</span>
+          <span class="porte__accroche">Un disque au hasard, dans une autre porte</span>
+        </span>
+      </a>
+    </li>
   </ul>
 </section>

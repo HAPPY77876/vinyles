@@ -226,3 +226,34 @@
     transform-origin: bottom center;
   }
 }
+
+/* --------------------------------------------------------------------------
+   La porte Surprise : violette, avec un point d'interrogation
+   -------------------------------------------------------------------------- */
+.porte-surprise .porte__cadre {
+  background: #2A1A4A;
+  box-shadow: inset 0 0 0 4px #1A0F30, 0 10px 24px rgb(0 0 0 / 0.4);
+}
+
+.porte-surprise .porte__piece {
+  background:
+    radial-gradient(circle at 30% 30%, var(--porte-pop) 8%, transparent 9%),
+    radial-gradient(circle at 70% 45%, var(--porte-electro) 7%, transparent 8%),
+    radial-gradient(circle at 40% 72%, var(--porte-rap) 9%, transparent 10%),
+    radial-gradient(circle at 68% 80%, var(--porte-rock) 6%, transparent 7%),
+    #120A06;
+}
+
+.porte-surprise .porte__battant {
+  display: grid;
+  place-items: center;
+  background: var(--porte-surprise);
+  box-shadow: inset 0 0 0 3px #5A35B0;
+}
+
+.porte__point-interrogation {
+  font-family: var(--police-titre);
+  font-size: clamp(3rem, 10vw, 5rem);
+  line-height: 1;
+  color: var(--creme);
+}
