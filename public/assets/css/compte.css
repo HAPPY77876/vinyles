@@ -1,1 +1,212 @@
 /* compte.css – styles de la page compte */
+
+/* Le panneau peut défiler si le formulaire dépasse la hauteur disponible. */
+#fenetre-compte,
+#confirmation-suppression {
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--couleur-bordure);
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+#fenetre-compte {
+  max-width: 32rem;
+}
+
+#fenetre-compte:has(#espace-perso:not([hidden])) {
+  max-width: 52rem;
+}
+
+.compte {
+  overflow-wrap: anywhere;
+}
+
+main > .compte {
+  max-width: 52rem;
+  margin: auto;
+  padding: var(--espace-m);
+}
+
+/* La croix garde le nom accessible « Fermer » du bouton. */
+#fermer-compte {
+  float: right;
+  position: relative;
+  width: var(--hauteur-cible);
+  height: var(--hauteur-cible);
+  margin-left: var(--espace-s);
+  font-size: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+#fermer-compte::before,
+#fermer-compte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+#fermer-compte::after {
+  transform: rotate(-45deg);
+}
+
+.compte > p:first-of-type,
+.compte small {
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+}
+
+.compte h1 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+}
+
+.compte p:empty {
+  margin: 0;
+}
+
+/* Le bouton actif suit le formulaire choisi en JavaScript. */
+.choix-compte:not([hidden]) {
+  display: flex;
+  gap: var(--espace-m);
+  margin-bottom: var(--espace-m);
+  border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.choix-compte button {
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-xs);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.choix-compte button[aria-pressed="true"] {
+  color: var(--couleur-lien);
+  border-color: currentColor;
+}
+
+.choix-compte button:hover,
+#fermer-compte:hover,
+#supprimer-compte:hover {
+  background: var(--couleur-survol);
+}
+
+.compte label,
+.compte small {
+  display: block;
+}
+
+.compte label {
+  margin: var(--espace-m) 0 var(--espace-xs);
+}
+
+.compte small {
+  margin-top: var(--espace-xs);
+}
+
+.compte form .btn {
+  margin-top: var(--espace-l);
+}
+
+#erreur-confirmation,
+#supprimer-compte {
+  color: var(--couleur-erreur);
+}
+
+/* Le statut reste lisible même sans distinguer les couleurs. */
+#mes-contributions {
+  list-style: none;
+  padding: 0;
+}
+
+#mes-contributions li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--espace-xs) var(--espace-m);
+  padding: var(--espace-m);
+  margin-bottom: var(--espace-s);
+  border-radius: var(--arrondi-s);
+  background: var(--couleur-fond-carte);
+}
+
+#mes-contributions h4,
+#mes-contributions p {
+  grid-column: 1;
+  margin: 0;
+}
+
+#mes-contributions p {
+  color: var(--couleur-texte-doux);
+}
+
+#mes-contributions span {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: start;
+  padding: var(--espace-xs) var(--espace-m);
+  border-radius: var(--arrondi-pilule);
+  color: var(--creme);
+  font-size: var(--taille-s);
+}
+
+#mes-contributions .statut-valide { background: var(--vert-sapin); }
+#mes-contributions .statut-refuse { background: var(--terre-cuite); }
+#mes-contributions .statut-attente {
+  background: var(--creme);
+  color: var(--brun-nuit);
+}
+
+#supprimer-compte {
+  min-height: var(--hauteur-cible);
+  border: 2px solid currentColor;
+  background: transparent;
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi-pilule);
+  cursor: pointer;
+}
+
+#confirmation-suppression {
+  background: var(--couleur-fond);
+}
+
+#confirmer-suppression {
+  background: var(--couleur-erreur);
+  border-color: var(--couleur-erreur);
+}
+
+#confirmer-suppression:hover {
+  text-decoration: underline;
+}
+
+#espace-perso button {
+  margin-top: var(--espace-s);
+}
+
+/* Sur mobile, le statut passe sous le texte et les actions s'empilent. */
+@media (max-width: 38rem) {
+  #mes-contributions li {
+    display: block;
+  }
+
+  #mes-contributions span {
+    display: inline-block;
+    margin-block: var(--espace-s);
+  }
+
+  #espace-perso button,
+  .compte form .btn {
+    width: 100%;
+    padding-inline: var(--espace-s);
+  }
+}
