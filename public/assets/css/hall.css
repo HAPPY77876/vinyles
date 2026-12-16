@@ -257,3 +257,18 @@
   line-height: 1;
   color: var(--creme);
 }
+
+/* --------------------------------------------------------------------------
+   Mouvements réduits : la porte ne pivote pas, elle s'éclaire
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .porte__lien:hover .porte__battant,
+  .porte__lien:focus-visible .porte__battant {
+    transform: none;
+    filter: brightness(1.25);
+  }
+
+  .porte--conseillee .porte__lien {
+    transform: none;
+  }
+}
