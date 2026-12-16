@@ -52,4 +52,48 @@ $csrf ??= '';
         <button type="submit" class="btn">Créer mon compte</button>
     </form>
 
+    <!-- Espace personnel de l'utilisateur connecté -->
+    <div id="espace-perso" hidden>
+
+        <h2>Mon espace personnel</h2>
+
+        <p>Bonjour <strong id="pseudo-utilisateur">Matéo</strong></p>
+
+        <h3>Mes avis et souvenirs</h3>
+
+        <ul id="mes-contributions">
+            <li>
+                <h4>Avis sur One More Time</h4>
+                <p>Un morceau que je pourrais écouter en boucle.</p>
+                <span class="statut-valide">Validé</span>
+            </li>
+
+            <li>
+                <h4>Souvenir de Veridis Quo</h4>
+                <p>Ce morceau me rappelle les trajets en voiture avec mon père.</p>
+                <span class="statut-attente">En attente</span>
+            </li>
+
+            <li>
+                <h4>Avis sur One More Time</h4>
+                <p>Une musique incroyable.</p>
+                <span class="statut-refuse">Refusé</span>
+                <p>Motif du refus : avis en double.</p>
+            </li>
+        </ul>
+
+        <button type="button" class="btn-secondaire" id="deconnexion">Se déconnecter</button>
+        <button type="button" id="supprimer-compte" aria-haspopup="dialog"
+                aria-controls="confirmation-suppression">Supprimer mon compte</button>
+
+        <!-- La confirmation s'ouvre avant toute demande de suppression. -->
+        <dialog id="confirmation-suppression" aria-labelledby="titre-suppression"
+                aria-describedby="aide-suppression">
+            <h2 id="titre-suppression">Supprimer ton compte ?</h2>
+            <p id="aide-suppression">Cette action est définitive.</p>
+            <button type="button" class="btn-secondaire" id="annuler-suppression" autofocus>Annuler</button>
+            <button type="button" class="btn" id="confirmer-suppression">Confirmer la suppression</button>
+        </dialog>
+    </div>
+
 </section>
