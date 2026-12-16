@@ -99,6 +99,7 @@
 
 /* Boutons du bas */
 .ticket__boutons {
+    margin-top: var(--espace-l);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
