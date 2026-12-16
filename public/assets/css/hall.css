@@ -205,3 +205,24 @@
   white-space: normal;
   margin-top: var(--espace-xs);
 }
+
+/* --------------------------------------------------------------------------
+   La porte conseillée : plus grande et éclairée, et repérable sans la couleur grâce au badge
+   -------------------------------------------------------------------------- */
+.porte--conseillee .porte__badge {
+  display: inline-flex;
+}
+
+.porte--conseillee .porte__cadre {
+  box-shadow:
+    inset 0 0 0 4px #24160F,
+    0 0 0 4px var(--orange-vinyle),
+    0 0 40px 8px var(--couleur-salle);
+}
+
+@media (min-width: 900px) {
+  .porte--conseillee .porte__lien {
+    transform: scale(1.08);
+    transform-origin: bottom center;
+  }
+}
