@@ -115,3 +115,42 @@
         flex: 1 1 100%;
     }
 }
+
+/* Animation lancée par caisse.js : sans JS, le ticket s'affiche normalement */
+.ticket--impression {
+    animation: impression 0.6s steps(8) both;
+}
+
+.ticket__morceau {
+    animation: apparition 0.3s ease-out both;
+}
+
+/* le ticket se découvre de haut en bas*/
+@keyframes impression {
+    from {
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(-24px);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticket--impression,
+    .ticket__morceau {
+        animation: none;
+    }
+}
