@@ -8,12 +8,12 @@ $csrf ??= '';
 
     <!-- Choix entre la connexion et l'inscription -->
     <div class="choix-compte">
-        <button type="button">Se connecter</button>
-        <button type="button">Créer un compte</button>
+        <button type="button" aria-controls="form-connexion">Se connecter</button>
+        <button type="button" aria-controls="form-inscription">Créer un compte</button>
     </div>
 
     <!-- Formulaire de connexion -->
-    <form method="post" action="/compte/connexion">
+    <form id="form-connexion" method="post" action="/compte/connexion">
         <?= $csrf ?>
 
         <label for="email-connexion">E-mail</label>
@@ -27,7 +27,7 @@ $csrf ??= '';
     </form>
 
     <!-- Formulaire d'inscription -->
-    <form method="post" action="/compte/inscription">
+    <form id="form-inscription" method="post" action="/compte/inscription">
         <?= $csrf ?>
 
         <label for="pseudo">Pseudo</label>
@@ -45,7 +45,9 @@ $csrf ??= '';
 
         <label for="confirmation">Confirmer le mot de passe</label>
         <input type="password" id="confirmation" name="confirmation"
-               minlength="8" required autocomplete="new-password" aria-describedby="aide-inscription">
+               minlength="8" required autocomplete="new-password"
+               aria-describedby="aide-inscription erreur-confirmation">
+        <p id="erreur-confirmation" role="status"></p>
 
         <button type="submit" class="btn">Créer mon compte</button>
     </form>
