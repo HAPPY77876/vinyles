@@ -3,8 +3,11 @@ $csrf ??= '';
 ?>
 
 <section class="compte">
+    <button type="button" id="fermer-compte" hidden>Fermer</button>
+    <p>Mode démo. Utilise des données fictives.</p>
+    <p id="message-compte" role="status"></p>
 
-    <h1>Mon compte</h1>
+    <h1 tabindex="-1">Mon compte</h1>
 
     <!-- Choix entre la connexion et l'inscription -->
     <div class="choix-compte">
@@ -19,7 +22,7 @@ $csrf ??= '';
         <label for="email-connexion">E-mail</label>
         <input type="email" id="email-connexion" name="email" required>
         <label for="mdp-connexion">Mot de passe</label>
-        <input type="password" id="mdp-connexion" name="mot_de_passe" minlength="8" pattern=".*[0-9].*" required aria-describedby="aide-connexion">
+        <input type="password" autocomplete="off" id="mdp-connexion" name="mot_de_passe" minlength="8" pattern=".*[0-9].*" required aria-describedby="aide-connexion">
         <small id="aide-connexion">
             8 caractères minimum, dont 1 chiffre
         </small>
@@ -39,13 +42,13 @@ $csrf ??= '';
 
         <label for="mdp-inscription">Mot de passe</label>
         <input type="password" id="mdp-inscription" name="mot_de_passe"
-               minlength="8" pattern=".*[0-9].*" required autocomplete="new-password"
+               minlength="8" pattern=".*[0-9].*" required autocomplete="off"
                aria-describedby="aide-inscription">
         <small id="aide-inscription">8 caractères minimum, dont 1 chiffre</small>
 
         <label for="confirmation">Confirmer le mot de passe</label>
         <input type="password" id="confirmation" name="confirmation"
-               minlength="8" required autocomplete="new-password"
+               minlength="8" required autocomplete="off"
                aria-describedby="aide-inscription erreur-confirmation">
         <p id="erreur-confirmation" role="status"></p>
 

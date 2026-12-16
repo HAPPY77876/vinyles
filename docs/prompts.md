@@ -58,3 +58,76 @@ ChatGPT a proposé deux fonctions. La première masque le formulaire inactif ave
 J’ai corrigé la conexion pour relier chaque bouton à son formulaire avec `aria-controls` et la confirmation à son message avec `aria-describedby`. Le script vérifie que la section du compte existe, car le site charge `compte.js` sur toutes les pages.
 
 La syntaxe PHP et JavaScript a été vérifiée. La bascule et la correction des mots de passe ont été testées en simulation.
+
+## Matéo Sabadel : Ouverture du compte et espace personnel
+
+**Date** 16 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Tester le parcours du compte depuis le bandeau du site avant le branchement au serveur.
+
+### Texte du prompt
+
+On continue sur la partie compte de Vinyland.
+
+J'ai maintenant intégré la structure HTML de l'espace personnel
+avec le pseudo de l'utilisateur, ses avis et souvenirs, leurs
+différents statuts ainsi que les boutons de déconnexion et de
+suppression du compte.
+
+J'aimerais maintenant rendre cette partie interactive en
+JavaScript, en respectant les consignes présentes dans notre
+document de répartition du travail et les règles de gestion
+RG01, RG13 ainsi que la contrainte CF5.
+
+Happy a déjà prévu dans layout.php une fenêtre avec
+l'identifiant fenetre-compte et un bouton avec l'identifiant
+bouton-compte.
+
+Je voudrais que lorsqu'un utilisateur clique sur « Se connecter »
+dans le bandeau, la fenêtre du compte s'ouvre sans qu'il ait
+besoin de quitter la page sur laquelle il se trouve.
+
+Une fois connecté, son pseudo doit remplacer le bouton
+« Se connecter » et son espace personnel doit devenir accessible.
+
+Il doit également pouvoir se déconnecter et demander la
+suppression de son compte avec une fenêtre de confirmation
+pour éviter les suppressions accidentelles.
+
+Pour l'instant, utilise des données fictives afin de pouvoir
+tester les différentes interactions en attendant le branchement
+avec le serveur par Happy.
+
+Analyse les fichiers existants avant de commencer et conserve
+le fonctionnement des formulaires que nous avons déjà réalisé.
+
+Respecte les contraintes suivantes :
+
+- Travaille uniquement dans compte.php et compte.js.
+- Ne modifie pas layout.php ni api.js.
+- Utilise uniquement du JavaScript natif.
+- Respecte la navigation au clavier et la gestion du focus.
+- Permets de fermer les fenêtres avec la touche Échap.
+- Ne conserve aucun mot de passe dans le navigateur.
+- Ne réalise pas encore la mise en forme CSS.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, appuie-toi sur les méthodes étudiées
+en cours de BUT MMI et privilégie un code simple, organisé
+et facile à comprendre.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+les nouvelles notions utilisées ainsi que les tests à effectuer
+pour vérifier le fonctionnement de chaque interaction.
+
+### Résultat obtenu
+
+Au premier clic, le script récupère la page avec `fetch('/compte')` et extrait la section `.compte` avec `DOMParser`. Il l’affiche dans une fenêtre `dialog`. La connexion, l’inscription et la suppression sont simulées. Recharger la page réinitialise la démo.
+
+### Ce qu'on a modifié
+
+j'ai adapté le HTML pour réutiliser la même section dans la fenêtre et ajouté la gestion du focus dans compte.js. À la fermeture, le clavier revient au bouton du bandeau. Les formulaires sont vidés pour éviter de laisser les mots de passe dans les champs.
+
+Sur la démo, j'ai testé l’ouverture au clavier, l’inscription, l’affichage du pseudo et des statuts, l’annulation puis la confirmation de la suppression, la connexion et la déconnexion.
