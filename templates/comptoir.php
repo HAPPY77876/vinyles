@@ -1,7 +1,8 @@
 <?php // Vue : comptoir ?>
 <div class="comptoir theme-sombre">
     <h1 class="visuellement-cache">Le comptoir</h1>
-    <section class="panneau comptoir-panneau">
+
+    <div class="panneau comptoir-panneau">
         <p class="vendeur-nom">Le vendeur</p>
         <p class="bulle-vendeur">« Bienvenue ! Je vais te guider. »</p>
         <form id="form-comptoir">
@@ -21,7 +22,7 @@
                 <input type="radio" name="humeur" value="bosser" id="humeur-bosser">
                 <label for="humeur-bosser">Bosser</label>
                 <input type="radio" name="humeur" value="faire-la-fete" id="humeur-faire-la-fete">
-                <label for="humeur-faire-la-fete">Faire la fete</label>
+                <label for="humeur-faire-la-fete">Faire la fête</label>
                 <input type="radio" name="humeur" value="nostalgie" id="humeur-nostalgie">
                 <label for="humeur-nostalgie">Nostalgie</label>
             </fieldset>
@@ -41,5 +42,5 @@
                 <p class="aide-reglages">Tes réponses restent modifiables dans la barre du haut.</p>
             </div>
         </form>
-    </section>
+    </div>
 </div>
