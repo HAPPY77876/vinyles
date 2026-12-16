@@ -4,3 +4,4 @@ vendor/
 Thumbs.db
 .idea/
 .vscode/
+*.lo1

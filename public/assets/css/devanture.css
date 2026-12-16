@@ -1,1 +1,118 @@
-/* devanture.css – styles de la page devanture */
+/* .devanture.css – styles de la page devanture */
+.devanture {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-content: start;
+    min-height: 100vh;
+    padding: 1.5rem 1rem 2.5rem;
+    background-color: var(--brun-nuit, #1b100a);
+    color: var(--creme, #fcf1de);
+}
+
+.enseigne {
+    margin: 0;
+    text-align: center;
+}
+
+.enseigne img {
+    width: min(70vw, 420px);
+    height: auto;
+}
+
+.panneau h2 {
+    margin-top: 0;
+    font-family: var(--police-titre, "Chunk Five", Georgia, serif);
+}
+
+#vitrine {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0.5rem;
+}
+
+#vitrine .carte-album {
+    flex: 0 0 140px;
+    scroll-snap-align: start;
+}
+
+#vitrine .carte-album__pochette {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+}
+
+.lien-maison {
+    color: var(--or, #c8a44e);
+}
+
+.points {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.lien-vitrine {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .devanture {
+        grid-template-columns: 1fr 1fr 360px;
+        grid-template-areas:
+            ".       enseigne vitrine"
+            ".       entrer   vitrine"
+            "accueil .        vitrine";
+        padding: 2rem 2.5rem;
+    }
+
+    .enseigne {
+        grid-area: enseigne;
+    }
+
+    .points {
+        grid-area: entrer;
+        align-self: center;
+    }
+
+    .accueil {
+        grid-area: accueil;
+        align-self: end;
+        max-width: 520px;
+    }
+
+    .vitrine {
+        grid-area: vitrine;
+        align-self: start;
+    }
+
+    #vitrine {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    #vitrine .carte-album {
+        flex-basis: auto;
+        display: grid;
+        grid-template-columns: 66px 1fr;
+        column-gap: 0.75rem;
+    }
+
+    #vitrine .carte-album__pochette {
+        grid-row: span 2;
+    }
+
+    #vitrine .carte-album__titre,
+    #vitrine .carte-album__artiste {
+        margin: 0;
+    }
+
+    .lien-vitrine {
+        display: inline-flex;
+    }
+}
