@@ -40,15 +40,14 @@
     scroll-snap-align: start;
 }
 
-#vitrine img {
+#vitrine .carte-album__pochette {
     width: 100%;
     height: auto;
     aspect-ratio: 1 / 1;
     display: block;
 }
 
-.lien-maison,
-.lien-discret {
+.lien-maison {
     color: var(--or, #c8a44e);
 }
 
@@ -60,16 +59,6 @@
 
 .lien-vitrine {
     display: none;
-}
-
-.lien-discret {
-    justify-self: center;
-}
-
-.aide-360 {
-    margin: 0;
-    text-align: center;
-    font-size: var(--taille-s, 0.875rem);
 }
 
 @media (min-width: 1024px) {
@@ -114,21 +103,16 @@
         column-gap: 0.75rem;
     }
 
-    #vitrine img {
+    #vitrine .carte-album__pochette {
         grid-row: span 2;
     }
 
-    #vitrine h3,
-    #vitrine p {
+    #vitrine .carte-album__titre,
+    #vitrine .carte-album__artiste {
         margin: 0;
     }
 
     .lien-vitrine {
         display: inline-flex;
-    }
-
-    .lien-discret,
-    .aide-360 {
-        grid-column: 1 / -1;
     }
 }
