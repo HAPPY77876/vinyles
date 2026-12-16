@@ -81,3 +81,127 @@
     width: 100%;
   }
 }
+
+/* Une porte = un lien qui contient le dessin de la porte et son nom en texte */
+.porte__lien {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-s);
+  height: 100%;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  color: var(--couleur-texte);
+  text-align: center;
+  text-decoration: none;
+}
+
+.porte__lien:hover {
+  color: var(--couleur-texte);
+}
+
+/* Pastille de couleur au-dessus de la porte, comme dans les maquettes */
+.porte__pastille {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--or);
+  border-radius: 50%;
+  background: var(--couleur-salle);
+  box-shadow: 0 0 14px 3px var(--couleur-salle);
+}
+
+/* Le cadre en arche, la pièce qu'on aperçoit derrière, et le battant qui s'ouvre */
+.porte__cadre {
+  position: relative;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 3 / 4;
+  padding: 10px 10px 0;
+  border-radius: 999px 999px var(--arrondi-s) var(--arrondi-s);
+  background: var(--brun-nuit);
+  box-shadow: inset 0 0 0 4px #24160F, 0 10px 24px rgb(0 0 0 / 0.4);
+  perspective: 900px;
+}
+
+.porte__piece {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(ellipse at 50% 70%, var(--couleur-salle) 0%, rgb(0 0 0 / 0) 70%),
+    #120A06;
+}
+
+.porte__battant {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  border-radius: 999px 999px 0 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 12%, transparent 88%, rgb(0 0 0 / 0.18)),
+    linear-gradient(#7A4A26, #7A4A26) 50% 22% / 58% 30% no-repeat,
+    linear-gradient(#4A2A12, #4A2A12) 50% 22% / 64% 33% no-repeat,
+    linear-gradient(#7A4A26, #7A4A26) 50% 82% / 58% 30% no-repeat,
+    linear-gradient(#4A2A12, #4A2A12) 50% 82% / 64% 33% no-repeat,
+    #6A3E1E;
+  box-shadow: inset 0 0 0 3px #4A2A12;
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  backface-visibility: hidden;
+}
+
+.porte__poignee {
+  position: absolute;
+  right: 12%;
+  top: 56%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+/* Ouverture au survol et au focus clavier */
+.porte__lien:hover .porte__battant,
+.porte__lien:focus-visible .porte__battant {
+  transform: rotateY(-72deg);
+}
+
+.porte__lien:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 4px;
+}
+
+/* Le nom du genre, en texte, dans la couleur de la salle */
+.porte__texte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi-s);
+  background: var(--couleur-panneau);
+}
+
+.porte__nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+  line-height: 1.1;
+  color: var(--couleur-salle-texte);
+}
+
+.porte__accroche {
+  font-size: var(--taille-s);
+  color: var(--couleur-texte-doux);
+}
+
+/* Le badge n'apparaît que sur la porte conseillée (classe posée selon l'humeur) */
+.porte__badge {
+  display: none;
+  white-space: normal;
+  margin-top: var(--espace-xs);
+}
