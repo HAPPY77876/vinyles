@@ -1,19 +1,10 @@
 <?php
-// Mon bac : faux contenu en attendant la base
+// Mon bac : les listes seront remplies par le serveur, vides en attendant
 // Les titres mis de côté
-$albums = [
-    ['id' => 1, 'titre' => 'One More Time', 'artiste' => 'Daft Punk', 'porte' => 'Électro', 'fond' => '21DBF4', 'rond' => '3FF598'],
-    ['id' => 2, 'titre' => 'Billie Jean', 'artiste' => 'Michael Jackson', 'porte' => 'Pop', 'fond' => 'EB1F72', 'rond' => 'FFCC00'],
-    ['id' => 3, 'titre' => 'Another One Bites the Dust', 'artiste' => 'Queen', 'porte' => 'Rock', 'fond' => 'D8B42C', 'rond' => 'C0262D'],
-    ['id' => 4, 'titre' => 'Hallucinate', 'artiste' => 'Dua Lipa', 'porte' => 'Pop', 'fond' => '7FD3D0', 'rond' => 'F05A28'],
-    ['id' => 5, 'titre' => 'Lose Yourself', 'artiste' => 'Eminem', 'porte' => 'Rap', 'fond' => 'F0B44C', 'rond' => 'C0262D'],
-];
+$albums = [];
 
 // Les avis écrits par le visiteur
-$avis = [
-    ['titre' => 'One More Time', 'statut' => 'attente', 'motif' => ''],
-    ['titre' => 'Billie Jean', 'statut' => 'refuse', 'motif' => 'hors sujet'],
-];
+$avis = [];
 
 // Visiteur connecté ou non et nombre de titres dans le bac
 $estConnecte = true;
@@ -63,14 +54,15 @@ $nbAlbums = count($albums);
         <?php } ?>
     </ul>
 
-    <?php // Message affiché quand le bac est vide (caché par défaut) ?>
-    <div id="bac-vide" hidden>
+    <?php // Message affiché quand le bac est vide ?>
+    <div id="bac-vide"<?php if ($nbAlbums > 0) { echo ' hidden'; } ?>>
         <p>Ton bac est vide. Va fouiller dans les bacs du magasin !</p>
         <a href="/hall">Retourner au hall</a>
     </div>
 
     <?php // Mes avis si connecté, sinon invitation à créer un compte ?>
     <?php if ($estConnecte) { ?>
+        <?php if (count($avis) > 0) { ?>
         <h2>Mes avis</h2>
         <ul class="mes-avis">
             <?php foreach ($avis as $unAvis) { ?>
@@ -88,8 +80,9 @@ $nbAlbums = count($albums);
                 </li>
             <?php } ?>
         </ul>
+        <?php } ?>
     <?php } else { ?>
-        <p>Ton bac est gardé sur cet appareil. <a href="/compte">Crée un compte</a> pour le retrouver partout.</p>
+        <p><a href="/compte">Connecte-toi ou crée un compte</a> pour mettre des disques de côté.</p>
     <?php } ?>
 
     <?php // Bouton pour passer à la caisse ?>
