@@ -71,3 +71,28 @@
     margin: 0;
     font-size: var(--taille-s, 0.875rem);
 }
+
+@media (min-width: 1024px) {
+    #form-comptoir {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        column-gap: 2.5rem;
+    }
+
+    .question {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: start;
+    }
+
+    .actions {
+        grid-column: 1 / -1;
+    }
+
+    .comptoir {
+        min-height: 100vh;
+        display: grid;
+        align-content: end;
+        padding: 2rem 2.5rem;
+    }
+}
