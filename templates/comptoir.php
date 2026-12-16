@@ -8,7 +8,7 @@
         <form id="form-comptoir">
             <fieldset class="question">
                 <legend>1. Tu viens pour…</legend>
-                <input type="radio" name="mode" value="ecoute" id="mode-ecoute">
+                <input type="radio" name="mode" value="ecoute" id="mode-ecoute" required>
                 <label for="mode-ecoute">Écoute <span class="choix-aide">Juste la musique</span></label>
                 <input type="radio" name="mode" value="curieux" id="mode-curieux">
                 <label for="mode-curieux">Curieux <span class="choix-aide">La musique et l'histoire des
@@ -17,7 +17,7 @@
 
             <fieldset class="question">
                 <legend>2. Ton humeur du moment ?</legend>
-                <input type="radio" name="humeur" value="se-poser" id="humeur-se-poser">
+                <input type="radio" name="humeur" value="se-poser" id="humeur-se-poser" required>
                 <label for="humeur-se-poser">Se poser</label>
                 <input type="radio" name="humeur" value="bosser" id="humeur-bosser">
                 <label for="humeur-bosser">Bosser</label>
@@ -29,7 +29,7 @@
 
             <fieldset class="question">
                 <legend>3. Tu as combien de temps ?</legend>
-                <input type="radio" name="temps" value="rapide" id="temps-rapide">
+                <input type="radio" name="temps" value="rapide" id="temps-rapide" required>
                 <label for="temps-rapide">Visite rapide</label>
                 <input type="radio" name="temps" value="flanerie" id="temps-flanerie">
                 <label for="temps-flanerie">Flânerie</label>

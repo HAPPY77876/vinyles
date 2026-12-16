@@ -3,7 +3,7 @@
     display: none;
 }
 
-.question {
+.comptoir .question {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -13,20 +13,16 @@
     border: 0;
 }
 
-.question legend {
+.comptoir .question legend {
     padding: 0 0 0.75rem;
 }
 
-.question legend {
-    padding: 0 0 0.75rem;
-}
-
-.question input[type="radio"] {
+.comptoir .question input[type="radio"] {
     position: absolute;
     opacity: 0;
 }
 
-.question label {
+.comptoir .question label {
     display: block;
     padding: 0.75rem 1rem;
     border: 2px solid var(--creme, #fcf1de);
@@ -34,40 +30,40 @@
     cursor: pointer;
 }
 
-.question input:checked+label {
-    background-color: var(--orange, #f18c25);
-    border-color: var(--orange, #f18c25);
-    color: var(--brun, #3a2317);
+.comptoir .question input:checked+label {
+    background-color: var(--orange-vinyle, #f18c25);
+    border-color: var(--orange-vinyle, #f18c25);
+    color: var(--brun-nuit, #3a2317);
 }
 
-.question input:checked+label::before {
+.comptoir .question input:checked+label::before {
     content: "✓ ";
 }
 
-.question input:focus-visible+label {
+.comptoir .question input:focus-visible+label {
     outline: 3px solid var(--creme, #fcf1de);
     outline-offset: 3px;
 }
 
-.vendeur-nom {
+.comptoir .vendeur-nom {
     margin: 0;
-    color: var(--orange, #f18c25);
+    color: var(--orange-vinyle, #f18c25);
     font-size: var(--taille-s, 0.875rem);
 }
 
-.choix-aide {
+.comptoir .choix-aide {
     display: block;
     font-size: var(--taille-s, 0.875rem);
 }
 
-.actions {
+.comptoir .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
 }
 
-.aide-reglages {
+.comptoir .aide-reglages {
     margin: 0;
     font-size: var(--taille-s, 0.875rem);
 }
@@ -79,13 +75,13 @@
         column-gap: 2.5rem;
     }
 
-    .question {
+    .comptoir .question {
         display: flex;
         flex-wrap: wrap;
         align-content: start;
     }
 
-    .actions {
+    .comptoir .actions {
         grid-column: 1 / -1;
     }
 
