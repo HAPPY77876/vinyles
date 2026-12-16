@@ -1,1 +1,73 @@
 /* comptoir.css – styles de la page comptoir */
+#btn-connais-maison[hidden] {
+    display: none;
+}
+
+.question {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 0;
+}
+
+.question legend {
+    padding: 0 0 0.75rem;
+}
+
+.question legend {
+    padding: 0 0 0.75rem;
+}
+
+.question input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.question label {
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--creme, #fcf1de);
+    border-radius: 1.25rem;
+    cursor: pointer;
+}
+
+.question input:checked+label {
+    background-color: var(--orange, #f18c25);
+    border-color: var(--orange, #f18c25);
+    color: var(--brun, #3a2317);
+}
+
+.question input:checked+label::before {
+    content: "✓ ";
+}
+
+.question input:focus-visible+label {
+    outline: 3px solid var(--creme, #fcf1de);
+    outline-offset: 3px;
+}
+
+.vendeur-nom {
+    margin: 0;
+    color: var(--orange, #f18c25);
+    font-size: var(--taille-s, 0.875rem);
+}
+
+.choix-aide {
+    display: block;
+    font-size: var(--taille-s, 0.875rem);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.aide-reglages {
+    margin: 0;
+    font-size: var(--taille-s, 0.875rem);
+}
