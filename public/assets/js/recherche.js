@@ -5,24 +5,6 @@ import * as api from './api.js';
 const champ = document.getElementById('recherche');
 const boite = document.getElementById('resultats-recherche');
 
-// Faux résultats tant que rechercher() n'existe pas encore dans api.js
-const fauxCatalogue = [
-    { type: 'genre', nom: 'Pop', lien: '/piece?porte=pop' },
-    { type: 'genre', nom: 'Rock', lien: '/piece?porte=rock' },
-    { type: 'genre', nom: 'Électro', lien: '/piece?porte=electro' },
-    { type: 'genre', nom: 'Rap', lien: '/piece?porte=rap' },
-    { type: 'artiste', nom: 'Daft Punk', detail: 'Porte Électro', lien: '/piece?porte=electro' },
-    { type: 'artiste', nom: 'Michael Jackson', detail: 'Porte Pop', lien: '/piece?porte=pop' },
-    { type: 'artiste', nom: 'Dua Lipa', detail: 'Porte Pop', lien: '/piece?porte=pop' },
-    { type: 'artiste', nom: 'Queen', detail: 'Porte Rock', lien: '/piece?porte=rock' },
-    { type: 'artiste', nom: 'Eminem', detail: 'Porte Rap', lien: '/piece?porte=rap' },
-    { type: 'album', nom: 'One More Time', detail: 'Daft Punk · porte Électro', lien: '/musique?album=1' },
-    { type: 'album', nom: 'Billie Jean', detail: 'Michael Jackson · porte Pop', lien: '/musique?album=2' },
-    { type: 'album', nom: 'Another One Bites the Dust', detail: 'Queen · porte Rock', lien: '/musique?album=3' },
-    { type: 'album', nom: 'Hallucinate', detail: 'Dua Lipa · porte Pop', lien: '/musique?album=4' },
-    { type: 'album', nom: 'Lose Yourself', detail: 'Eminem · porte Rap', lien: '/musique?album=5' }
-];
-
 // Les groupes de résultats, dans l'ordre d'affichage
 const groupes = [
     { type: 'genre', titre: 'Genres' },
@@ -39,23 +21,25 @@ annonce.className = 'visuellement-cache';
 annonce.setAttribute('aria-live', 'polite');
 champ.parentElement.appendChild(annonce);
 
-// Pour que « electro » trouve aussi « Électro »
-function simplifier(texte) {
-    return texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// Cherche dans la base avec rechercher() de api.js (Happy s'en occupe)
+// Renvoie null tant que la fonction n'existe pas encore
+async function chercher(texte) {
+    if (typeof api.rechercher !== 'function') {
+        return null;
+    }
+    return await api.rechercher(texte);
 }
 
-// Cherche dans la base si possible, sinon dans le faux catalogue
-async function chercher(texte) {
-    if (typeof api.rechercher === 'function') {
-        return await api.rechercher(texte);
-    }
-    const resultats = [];
-    for (const element of fauxCatalogue) {
-        if (simplifier(element.nom + ' ' + (element.detail || '')).includes(simplifier(texte))) {
-            resultats.push(element);
-        }
-    }
-    return resultats;
+// En attendant rechercher(), on prévient le visiteur au lieu d'afficher de faux résultats
+function afficherBientot() {
+    boite.innerHTML = '';
+    const message = document.createElement('p');
+    message.className = 'recherche-vide';
+    message.textContent = 'La recherche arrive bientôt';
+    boite.appendChild(message);
+    boite.hidden = false;
+    champ.setAttribute('aria-expanded', 'true');
+    annonce.textContent = 'La recherche arrive bientôt';
 }
 
 // Ferme et vide la boîte des résultats
@@ -149,7 +133,11 @@ champ.addEventListener('input', function () {
             const resultats = await chercher(texte);
             // si le visiteur a continué à taper entre-temps, on ignore ce résultat
             if (champ.value.trim() === texte) {
-                afficher(texte, resultats);
+                if (resultats === null) {
+                    afficherBientot();
+                } else {
+                    afficher(texte, resultats);
+                }
             }
         } catch (erreur) {
             console.error(erreur);

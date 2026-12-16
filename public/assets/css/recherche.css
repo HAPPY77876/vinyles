@@ -42,23 +42,22 @@
     background: rgb(252 241 222 / 0.1);
 }
 
-/* rond pour les artistes, petite pochette pour les titres */
-.recherche-lien--artiste::before,
+/* Artiste : image ronde */
+.recherche-lien--artiste::before {
+    content: "";
+    grid-row: span 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--vert-sapin);
+}
+
+/* Album : petite pochette avec un vinyle */
 .recherche-lien--album::before {
     content: "";
     grid-row: span 2;
     width: 36px;
     height: 36px;
-    background: var(--vert-sapin);
-}
-
-/* Artiste : image ronde */
-.recherche-lien--artiste::before {
-    border-radius: 50%;
-}
-
-/* Album : petite pochette avec un vinyle */
-.recherche-lien--album::before {
     background: radial-gradient(circle at 65% 35%, var(--orange-vinyle) 0 3px, #161210 4px 11px, transparent 12px), var(--porte-electro, #21DBF4);
 }
 
