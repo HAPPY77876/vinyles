@@ -1,9 +1,5 @@
 <?php
-// Option Spotify
-
-if (!isset($idPiste)) {
-    $idPiste = 1;
-}
+// Option Spotify : la page qui inclut ce fichier donne $idPiste (fourni par le serveur)
 ?>
 
 <!-- le bouton sur la fiche du disque -->
@@ -16,7 +12,7 @@ if (!isset($idPiste)) {
     </span>
     <!-- le hidden est sur le span car la charte affiche toujours .btn-spotify -->
     <span id="zone-playlist" hidden>
-        <button type="button" class="btn-spotify" id="ajouter-playlist" data-piste-id="<?php echo (int) $idPiste; ?>">
+        <button type="button" class="btn-spotify" id="ajouter-playlist" data-piste-id="<?php if (isset($idPiste)) { echo (int) $idPiste; } ?>">
             Ajouter à ma playlist
         </button>
     </span>
@@ -36,7 +32,7 @@ if (!isset($idPiste)) {
 
     <!-- se connecter ou passer -->
     <div class="boutons-spotify">
-        <a class="btn-spotify" href="/spotify/connexion" autofocus>Se connecter à Spotify</a>
+        <a class="btn-spotify" id="connexion-spotify" href="/spotify/connexion" autofocus>Se connecter à Spotify</a>
         <button type="button" class="btn-secondaire" id="plus-tard">Plus tard</button>
     </div>
 

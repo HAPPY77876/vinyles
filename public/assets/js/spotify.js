@@ -6,6 +6,7 @@ const fenetre = document.getElementById('fenetre-spotify');
 const boutonOuvrir = document.getElementById('ouvrir-spotify');
 const boutonPlaylist = document.getElementById('ajouter-playlist');
 const boutonPlusTard = document.getElementById('plus-tard');
+const lienConnexion = document.getElementById('connexion-spotify');
 const boutonBarre = document.getElementById('bouton-spotify');
 const message = document.getElementById('message-spotify');
 
@@ -19,12 +20,12 @@ function ouvrir() {
     }
 }
 
-// Faux ajout tant que ajouterPlaylist() n'existe pas encore dans api.js
+// Tant que ajouterPlaylist() n'existe pas dans api.js, on affiche l'erreur (pas de faux succès)
 async function ajouter(idPiste) {
-    if (typeof api.ajouterPlaylist === 'function') {
-        return await api.ajouterPlaylist(idPiste);
+    if (typeof api.ajouterPlaylist !== 'function') {
+        throw new Error('ajouterPlaylist() pas encore prête');
     }
-    return true;
+    return await api.ajouterPlaylist(idPiste);
 }
 
 // connecté : on affiche « Ajouter à ma playlist » à la place
@@ -44,28 +45,24 @@ if (connecte) {
     if (boutonBarre) {
         boutonBarre.addEventListener('click', ouvrir);
     }
-
-    // On propose la fenêtre une seule fois, tant que le visiteur n'a pas dit « Plus tard »
-    let refus = null;
-    try {
-        refus = localStorage.getItem('spotify-plus-tard');
-    } catch (erreur) {
-        // navigation privée on ne retient rien
-    }
-    if (fenetre && refus === null) {
-        ouvrir();
-    }
 }
 
-// « Plus tard » : on retient le refus et on ferme
+// « Plus tard » ferme juste la fenêtre, elle ne s'ouvre qu'au clic sur un bouton Spotify
 if (boutonPlusTard) {
     boutonPlusTard.addEventListener('click', function () {
-        try {
-            localStorage.setItem('spotify-plus-tard', '1');
-        } catch (erreur) {
-            // pareil, navigation privée on ne retient rien
-        }
         fenetre.close();
+    });
+}
+
+// La connexion s'ouvre dans une petite fenêtre à part, pour ne pas quitter le magasin
+if (lienConnexion) {
+    lienConnexion.addEventListener('click', function (event) {
+        const popup = window.open('/spotify/connexion', 'spotify', 'width=500,height=700');
+        // si le navigateur bloque la fenêtre, le lien marche normalement
+        if (popup) {
+            event.preventDefault();
+            fenetre.close();
+        }
     });
 }
 
