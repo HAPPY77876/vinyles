@@ -46,4 +46,24 @@ $contact = 'happydagba5@gmail.com'; // adresse de la responsable de la publicati
     <p>Pour toute question sur le site, écrivez à Happy Dagba, responsable de la publication :</p>
     <address><a href="mailto:<?= htmlspecialchars($contact) ?>"><?= htmlspecialchars($contact) ?></a></address>
   </section>
+
+  <section aria-labelledby="ml-credits">
+    <h2 id="ml-credits">Propriété intellectuelle et crédits</h2>
+    <ul>
+      <li>Les textes sur les artistes et les disques ont été écrits par l'équipe, à partir des sources indiquées dans notre catalogue.</li>
+      <li>
+        Le logo, la charte graphique et les décors ont été réalisés par l'équipe.
+        Les décors 3D (modélisés sous Blender) et une partie du code ont été produits avec l'aide d'outils d'intelligence artificielle.
+      </li>
+      <li>
+        La musique et les pochettes appartiennent aux artistes et à leurs ayants droit.
+        Elles ne sont pas copiées sur notre serveur : elles sont diffusées uniquement par le lecteur officiel de Spotify,
+        et chaque disque renvoie vers sa page Spotify. Spotify est une marque de Spotify AB.
+      </li>
+      <li>
+        Polices : Chunk Five (Meredith Mandel) et Hammersmith One (Sorkin Type Co.),
+        sous licence SIL Open Font License 1.1.
+      </li>
+    </ul>
+  </section>
 </article>
