@@ -1,1 +1,150 @@
-/* admin.css – styles de la page admin */
+/* ==========================================================================
+   admin.css – back-office (A1 à A5)
+   Reprend les variables et les composants de charte.css (boutons, champs, badges, messages).
+   Le back-office est un outil de travail : sobre, lisible, sans décor.
+   ========================================================================== */
+
+/* --- En-tête et menu --------------------------------------------------- */
+
+.admin-entete {
+  background: var(--couleur-fond);   /* variables du thème sombre (charte.css) */
+  color: var(--couleur-texte);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+}
+
+.admin-marque {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+}
+
+.admin-marque span {
+  font-family: var(--police-texte);
+  font-size: var(--taille-s);
+  opacity: 0.8;
+}
+
+.admin-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-cible);
+  padding: 0 var(--espace-m);
+  border-radius: var(--arrondi-pilule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-menu a:hover {
+  background: rgb(252 241 222 / 0.12);
+}
+
+.admin-menu a[aria-current="page"] {
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+}
+
+.admin-compte {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  margin-left: auto;
+}
+
+/* --- Contenu ------------------------------------------------------------ */
+
+.admin-contenu {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espace-l) var(--espace-m);
+}
+
+.admin-connexion {
+  max-width: 28rem;
+  margin: var(--espace-xl) auto;
+}
+
+.admin-connexion form {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.admin-vide {
+  color: var(--couleur-texte-doux);
+}
+
+/* --- Tableau de bord : les chiffres clés -------------------------------- */
+
+.admin-chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--espace-m);
+  margin: 0 0 var(--espace-l);
+  padding: 0;
+  list-style: none;
+}
+
+.admin-chiffre {
+  display: grid;
+  gap: var(--espace-xs);
+  padding: var(--espace-m);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi);
+  background: var(--couleur-fond-carte);
+}
+
+.admin-chiffre__valeur {
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  line-height: 1;
+}
+
+.admin-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--espace-l);
+  align-items: start;
+}
+
+/* --- Tableaux ----------------------------------------------------------- */
+
+.admin-tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--couleur-fond-carte);
+}
+
+.admin-bloc h2 {
+  margin-bottom: var(--espace-s);
+  font-size: 1.25rem;
+}
+
+/* Sur petit écran, le tableau défile dans son bloc au lieu de déborder */
+.admin-defilement {
+  overflow-x: auto;
+}
+
+.admin-tableau th,
+.admin-tableau td {
+  padding: var(--espace-s);
+  border-bottom: 1px solid var(--couleur-bordure);
+  text-align: left;
+  vertical-align: top;
+}
+
+.admin-tableau th {
+  font-size: var(--taille-s);
+  color: var(--couleur-texte-doux);
+}
