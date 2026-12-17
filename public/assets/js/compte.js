@@ -42,7 +42,6 @@ function preparerCompte() {
     const pseudo = panneauCompte.querySelector('#pseudo-utilisateur');
     const suppression = panneauCompte.querySelector('#confirmation-suppression');
     const statut = panneauCompte.querySelector('#message-compte');
-    const titre = panneauCompte.querySelector('h1');
 
     function viderFormulaires() {
         formulaireConnexion.reset();
@@ -50,25 +49,10 @@ function preparerCompte() {
         verifierConfirmation();
     }
 
-    // Démo locale en attendant l’API. Seul le pseudo est affiché sur la page.
-    function simulerConnexion(event) {
+    // En attendant le branchement avec l'API
+    function connexionIndisponible(event) {
         event.preventDefault();
-        const nom = event.target === formulaireInscription
-            ? formulaireInscription.elements.pseudo.value.trim() : 'Matéo';
-        if (!nom) {
-            formulaireInscription.elements.pseudo.focus();
-            statut.textContent = 'Saisis un pseudo avec au moins un caractère visible.';
-            return;
-        }
-        viderFormulaires();
-        pseudo.textContent = nom;
-        boutonCompte.textContent = nom;
-        choix.hidden = true;
-        formulaireConnexion.hidden = true;
-        formulaireInscription.hidden = true;
-        espace.hidden = false;
-        statut.textContent = 'Connexion simulée.';
-        titre.focus();
+        statut.textContent = "La connexion n'est pas encore disponible";
     }
 
     function deconnecter() {
@@ -82,8 +66,8 @@ function preparerCompte() {
         boutonConnexion.focus();
     }
 
-    formulaireConnexion.addEventListener('submit', simulerConnexion);
-    formulaireInscription.addEventListener('submit', simulerConnexion);
+    formulaireConnexion.addEventListener('submit', connexionIndisponible);
+    formulaireInscription.addEventListener('submit', connexionIndisponible);
     panneauCompte.querySelector('#deconnexion').addEventListener('click', deconnecter);
     panneauCompte.querySelector('#supprimer-compte').addEventListener('click', () => suppression.showModal());
     panneauCompte.querySelector('#annuler-suppression').addEventListener('click', () => suppression.close());
