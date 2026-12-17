@@ -66,4 +66,20 @@ $contact = 'happydagba5@gmail.com'; // adresse de la responsable de la publicati
       </li>
     </ul>
   </section>
+
+  <section aria-labelledby="ml-vente">
+    <h2 id="ml-vente">Absence de vente</h2>
+    <p>
+      Vinyland est une visite, pas une boutique : on n'y achète rien, il n'y a ni panier ni paiement.
+      « Mon bac » sert seulement à garder les disques que l'on aime.
+    </p>
+  </section>
+
+  <section aria-labelledby="ml-donnees">
+    <h2 id="ml-donnees">Données personnelles</h2>
+    <p>
+      Ce que nous gardons sur vous, les cookies du lecteur Spotify et vos droits sont expliqués sur la page
+      <a href="/rgpd">Données personnelles</a>.
+    </p>
+  </section>
 </article>
