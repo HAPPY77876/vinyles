@@ -9,8 +9,6 @@ declare(strict_types=1);
  */
 
 use App\Core\Auth;
-use App\Core\Database;
-use App\Core\ErreurApi;
 use App\Core\Router;
 
 // ---------------------------------------------------------------------
@@ -37,24 +35,3 @@ $router->get('/api/moi', function (): array {
     $utilisateur = Auth::utilisateur();
     return ['utilisateur' => $utilisateur !== null ? Auth::versPublic($utilisateur) : null];
 });
-
-// ---------------------------------------------------------------------
-// Routes de test provisoires (à retirer avant la PR)
-// ---------------------------------------------------------------------
-
-$router->get('/api/etat', function (): array {
-    $pdo = Database::getInstance()->getConnexion();
-    return ['etat' => 'ok', 'disques' => (int) $pdo->query('SELECT COUNT(*) FROM album')->fetchColumn()];
-});
-
-$router->get('/api/etat/{id}', function (array $p): array {
-    $requete = Database::getInstance()->getConnexion()->prepare('SELECT titre FROM album WHERE id = :id');
-    $requete->execute(['id' => (int) $p['id']]);
-    $titre = $requete->fetchColumn();
-    if ($titre === false) {
-        throw new ErreurApi('Disque introuvable', 404);
-    }
-    return ['id' => (int) $p['id'], 'titre' => $titre];
-});
-
-$router->post('/api/etat', fn(): array => ['etat' => 'envoi accepté']);
