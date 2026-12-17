@@ -71,7 +71,7 @@ export const inscription            = (pseudo, email, motDePasse) => appeler('PO
 export const connexion              = (email, motDePasse)         => appeler('POST', '/api/connexion', { email, mot_de_passe: motDePasse });
 export const deconnexion            = ()                          => appeler('POST', '/api/deconnexion');
 export const enregistrerPreferences = (preferences)               => appeler('PUT', '/api/moi/preferences', preferences); // { mode, humeur_id, temps }
-export const supprimerCompte        = ()                          => appeler('DELETE', '/api/moi');
+export const supprimerCompte        = (motDePasse)                => appeler('DELETE', '/api/moi', { mot_de_passe: motDePasse }); // CF5
 
 // ---------------------------------------------------------------------
 // Membre : bac, note, like, avis (RG01 : un compte est demandé)
@@ -79,10 +79,27 @@ export const supprimerCompte        = ()                          => appeler('DE
 export const lireBac             = ()                       => appeler('GET', '/api/bac');                                                  // F07
 export const ajouterAuBac        = (albumId)                => appeler('POST', '/api/bac', { album_id: albumId });
 export const retirerDuBac        = (albumId)                => appeler('DELETE', '/api/bac', { album_id: albumId });
+export const fusionnerBac        = (albumIds)               => appeler('POST', '/api/bac/fusion', { album_ids: albumIds });                 // RG10 : à la connexion
 export const noter               = (albumId, valeur)        => appeler('PUT', `/api/albums/${albumId}/note`, { valeur });                   // F08
 export const likerPiste          = (pisteId)                => appeler('POST', `/api/pistes/${pisteId}/like`);                              // F09
 export const envoyerContribution = (albumId, type, texte)   => appeler('POST', '/api/contributions', { album_id: albumId, type, texte });   // F10
 export const mesContributions    = ()                       => appeler('GET', '/api/moi/contributions');                                    // F13
+
+// ---------------------------------------------------------------------
+// Back-office (admin seulement, RG17)
+// ressource : 'portes', 'artistes', 'albums' ou 'pistes'
+// ---------------------------------------------------------------------
+export const adminStats          = ()                         => appeler('GET', '/api/admin/stats');                                              // A2
+export const adminContributions  = (statut = 'en_attente')    => appeler('GET', '/api/admin/contributions' + parametres({ statut }));             // A4
+export const adminValider        = (id)                       => appeler('PATCH', `/api/admin/contributions/${id}`, { action: 'valider' });       // A4
+export const adminRefuser        = (id, motif)                => appeler('PATCH', `/api/admin/contributions/${id}`, { action: 'refuser', motif }); // A4, RG13
+export const adminVisites        = ()                         => appeler('GET', '/api/admin/visites');                                            // A5
+export const adminLister         = (ressource, filtres = {})  => appeler('GET', `/api/admin/${ressource}` + parametres(filtres));                 // A3
+export const adminVoir           = (ressource, id)            => appeler('GET', `/api/admin/${ressource}/${id}`);
+export const adminAjouter        = (ressource, donnees)       => appeler('POST', `/api/admin/${ressource}`, donnees);
+export const adminModifier       = (ressource, id, donnees)   => appeler('PUT', `/api/admin/${ressource}/${id}`, donnees);
+export const adminSupprimer      = (ressource, id)            => appeler('DELETE', `/api/admin/${ressource}/${id}`);                              // RG16
+export const adminPublier        = (albumId, publie = true)   => appeler('PATCH', `/api/admin/albums/${albumId}/publication`, { publie });        // RG15
 
 // ---------------------------------------------------------------------
 // Spotify (bonus B08)
