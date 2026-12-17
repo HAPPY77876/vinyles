@@ -30,4 +30,14 @@ $contact = 'happydagba5@gmail.com'; // adresse de la responsable de la publicati
     <h2 id="ml-publication">Responsable de la publication</h2>
     <p>Happy Dagba, cheffe de groupe.</p>
   </section>
+
+  <section aria-labelledby="ml-hebergeur">
+    <h2 id="ml-hebergeur">Hébergeur</h2>
+    <p>
+      ALWAYSDATA, SARL au capital de 200 000 €,<br>
+      91 rue du Faubourg Saint-Honoré, 75008 Paris,<br>
+      immatriculée au RCS de Paris sous le numéro 492 893 490.<br>
+      Site : <a href="https://www.alwaysdata.com">www.alwaysdata.com</a>
+    </p>
+  </section>
 </article>
