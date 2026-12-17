@@ -32,7 +32,12 @@ final class AdminApi
         if (!in_array($statut, [Contribution::EN_ATTENTE, Contribution::VALIDEE, Contribution::REFUSEE], true)) {
             throw new ErreurApi('Le statut doit être en_attente, validee ou refusee.', 422);
         }
-        return ['statut' => $statut, 'contributions' => (new ContributionRepository())->parStatut($statut)];
+        $contributions = new ContributionRepository();
+        return [
+            'statut'        => $statut,
+            'compteurs'     => $contributions->compterParStatut(),
+            'contributions' => $contributions->parStatut($statut),
+        ];
     }
 
     /**
@@ -66,5 +71,16 @@ final class AdminApi
     {
         Auth::exigerRole('admin');
         return ['visites' => (new StatistiqueRepository())->visites()];
+    }
+
+    /** GET /api/admin/visites/{id} (A5) : le parcours d'une visite, sans aucun lien avec un compte (CF5). */
+    public static function visite(array $p): array
+    {
+        Auth::exigerRole('admin');
+        $visite = (new StatistiqueRepository())->detailVisite((int) $p['id']);
+        if ($visite === null) {
+            throw new ErreurApi('Visite introuvable.', 404);
+        }
+        return ['visite' => $visite];
     }
 }

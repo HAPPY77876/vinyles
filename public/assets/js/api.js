@@ -94,6 +94,7 @@ export const adminContributions  = (statut = 'en_attente')    => appeler('GET', 
 export const adminValider        = (id)                       => appeler('PATCH', `/api/admin/contributions/${id}`, { action: 'valider' });       // A4
 export const adminRefuser        = (id, motif)                => appeler('PATCH', `/api/admin/contributions/${id}`, { action: 'refuser', motif }); // A4, RG13
 export const adminVisites        = ()                         => appeler('GET', '/api/admin/visites');                                            // A5
+export const adminVisite         = (id)                       => appeler('GET', `/api/admin/visites/${id}`);                                      // A5 : le parcours
 export const adminLister         = (ressource, filtres = {})  => appeler('GET', `/api/admin/${ressource}` + parametres(filtres));                 // A3
 export const adminVoir           = (ressource, id)            => appeler('GET', `/api/admin/${ressource}/${id}`);
 export const adminAjouter        = (ressource, donnees)       => appeler('POST', `/api/admin/${ressource}`, donnees);
