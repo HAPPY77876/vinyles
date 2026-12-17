@@ -1,6 +1,21 @@
 # Prompts IA utilisés
 
 Pour chaque prompt : date, auteur, objectif, texte du prompt, résultat obtenu, ce qu'on a modifié.
+## 16/12/2026 – Annah Chantemesse – Comptoir (HTML + CSS) et corrections de la devanture
+
+**Objectif :** corriger la devanture après la relecture d'Happy (PR #39), puis coder le comptoir (issue #14) en comprenant chaque ligne.
+
+**Prompt utilisé :** « Tu es mon prof de développement web, patient et bienveillant. Je suis Annah, débutante en code, sur la SAE 301 Vinyland. Guide-moi pour l'issue #14 feature/comptoir (templates/comptoir.php et public/assets/css/comptoir.css) en respectant le brief d'Happy (form-comptoir, fieldset/legend, radios mode/humeur/temps, bouton « C'est parti », btn-connais-maison caché, labels en cartes, sélection pas seulement par la couleur, 2 colonnes sur mobile), ma maquette « 02 Comptoir » et les textes du wireframe. Donne-moi UNE SEULE étape à la fois, 10 lignes maximum, explique chaque ligne simplement, dis-moi ce que je dois voir, puis arrête-toi et attends ma réponse. HTML d'abord, CSS ensuite. Lignes temporaires à retirer avant chaque commit. Rappelle-moi de commiter. Ne me fais modifier que mes 2 fichiers. »
+
+**Ce que j'ai gardé :**
+- Devanture : les 7 corrections demandées par Happy (div au lieu de main, liens /hall et /comptoir, suppression de Se connecter et de l'aide 360, chemin du logo, vitrine vide avec les classes carte-album__, « mieux notés »).
+- Comptoir : j'ai écrit moi-même le formulaire (3 fieldset, radios, labels) et tout le CSS, étape par étape.
+- Radios cachées avec opacity: 0 (et pas display: none) pour garder le clavier et le lecteur d'écran.
+- Choix sélectionné : fond orange + coche ✓, anneau de focus de 3 px.
+- Correction trouvée avec l'IA : .btn-secondaire de la charte annulait l'attribut hidden → #btn-connais-maison[hidden] { display: none; }.
+- Corrections W3C : div au lieu de section sans titre, balise fermante en trop.
+
+**Ce que j'ai appris :** sélecteurs :checked, :focus-visible et + (élément suivant), ::before, différence entre opacity: 0 et display: none, git switch, git pull origin dev, répondre à une relecture de PR.
 
 ## 14/12/2026 – Annah Chantemesse – Devanture (HTML + CSS)
 
@@ -81,6 +96,23 @@ dev
 dev
 dev
 
+feature/comptoir-js
+
+## 17/12/2026 – Annah Chantemesse – Mémoire des réglages du comptoir (comptoir.js)
+
+**Objectif :** coder comptoir.js (issue #15) en comprenant chaque ligne : retenir le mode, l'humeur et le temps, et faire marcher « C'est parti » et « Je connais la maison ».
+
+**Prompt utilisé :** même prompt de guidage pas à pas que pour le comptoir (une seule étape à la fois, 10 lignes maximum, chaque ligne expliquée, arrêt et attente de ma réponse), appliqué à la branche feature/comptoir-js et au fichier public/assets/js/comptoir.js, en suivant le brief d'Happy et la fonction demarrerVisite() de api.js.
+
+**Ce que j'ai gardé :**
+- lireReglages() et enregistrerReglages() exportées, localStorage (clé vinyles_reglages, JSON) dans un try/catch.
+- Au chargement : réponses recochées et bouton « Je connais la maison » affiché si le visiteur est déjà venu.
+- Vérification des 3 réponses avec un message (role="alert") qui dit quelle question manque, et focus sur cette question.
+- Une fonction allerAuHall() réutilisée par les deux boutons : demarrerVisite({ mode, humeur_id, temps }) puis /hall, sans bloquer la visite si l'API ne répond pas.
+- Erreurs trouvées et corrigées : # oublié dans querySelector, accolade fermante manquante, code collé au mauvais endroit, icône d'erreur visible quand le message est vide (hidden).
+
+**Ce que j'ai appris :** import/export, querySelector, addEventListener (submit, click), preventDefault, FormData, localStorage et JSON, async/await, try/catch, lire les erreurs de la console, tester sur le vrai site avec le serveur PHP.
+
 ## Matéo Sabadel Envoi des avis et souvenirs
 
 **Date** 17 décembre 2026
@@ -113,3 +145,4 @@ Le formulaire utilise la fonction commune de l'API. Les quatre réponses ont ét
 ### Ce qu'on a modifié
 
 j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêché les doubles envois. Le texte reste disponible après une erreur. Après un succès, le compteur revient à zéro et le bouton est désactivé.
+ dev
