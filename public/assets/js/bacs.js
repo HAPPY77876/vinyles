@@ -60,4 +60,11 @@ async function chargerBacs() {
     }
 }
 
-if (piece) chargerBacs();
+if (piece) {
+    chargerBacs();
+    const jeton = sessionStorage.getItem('vinyles_visite');
+    if (jeton) {
+        api.enregistrerEvenement(jeton, { type: 'entree_piece', porte_id: Number(piece.dataset.porteId) })
+            .catch(() => { });
+    }
+}
