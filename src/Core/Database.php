@@ -17,7 +17,9 @@ final class Database
     // Constructeur privé : personne ne peut faire « new Database() »
     private function __construct()
     {
-        $config = require dirname(__DIR__, 2) . '/config/config.php';
+                // config.php (vrais accès, non versionné) ; à défaut, le modèle, valable pour XAMPP en local
+        $dossier = dirname(__DIR__, 2) . '/config/';
+        $config  = require (is_file($dossier . 'config.php') ? $dossier . 'config.php' : $dossier . 'config.example.php');
 
         $dsn = sprintf(
             'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
