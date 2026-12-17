@@ -17,13 +17,13 @@
 
             <fieldset class="question">
                 <legend>2. Ton humeur du moment ?</legend>
-                <input type="radio" name="humeur" value="se-poser" id="humeur-se-poser" required>
+                <input type="radio" name="humeur" value="1" id="humeur-se-poser" required>
                 <label for="humeur-se-poser">Se poser</label>
-                <input type="radio" name="humeur" value="bosser" id="humeur-bosser">
+                <input type="radio" name="humeur" value="2" id="humeur-bosser">
                 <label for="humeur-bosser">Bosser</label>
-                <input type="radio" name="humeur" value="faire-la-fete" id="humeur-faire-la-fete">
+                <input type="radio" name="humeur" value="3" id="humeur-faire-la-fete">
                 <label for="humeur-faire-la-fete">Faire la fête</label>
-                <input type="radio" name="humeur" value="nostalgie" id="humeur-nostalgie">
+                <input type="radio" name="humeur" value="4" id="humeur-nostalgie">
                 <label for="humeur-nostalgie">Nostalgie</label>
             </fieldset>
 
