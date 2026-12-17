@@ -13,7 +13,7 @@ $pistes ??= [
 <?php endif; ?>
 
 <!-- Identifiants de démonstration en attendant les données de l’album. -->
-<article class="fiche-disque theme-sombre" data-album-id="1">
+<article class="fiche-disque theme-sombre" data-album-id="">
     <a class="retour-disque" href="/hall" aria-label="Retour au hall"><span class="croix-disque" aria-hidden="true"></span></a>
     <form method="dialog" class="fermeture-disque">
         <button type="submit" aria-label="Fermer la fiche"><span class="croix-disque" aria-hidden="true"></span></button>
@@ -28,15 +28,15 @@ $pistes ??= [
                 <span aria-hidden="true">One More Time</span>
             </div>
             <!-- Identifiant Spotify du 45 tours à fournir par le serveur pour lecteur.js -->
-            <div id="lecteur" data-album-id="1" data-spotify-id=""></div>
+            <div id="lecteur" data-album-id="" data-spotify-id=""></div>
         </div>
 
         <div class="informations-disque">
             <h1>One More Time</h1>
-            <p class="infos-album curieux-seulement"><strong>Daft Punk</strong> <span>2000</span> <span>Électro</span></p>
+            <p class="infos-album"><strong>Daft Punk</strong> <span>2000</span> <span>Électro</span></p>
 
             <!-- Une seule note par sélection, modifiable au clavier -->
-            <div class="notation-disque curieux-seulement">
+            <div class="notation-disque">
                 <fieldset class="note-disque">
                     <legend class="sr-only">Ta note</legend>
                     <div class="etoiles-disque">
@@ -52,17 +52,15 @@ $pistes ??= [
                         <label for="note-5"><span class="sr-only">5 sur 5</span></label>
                     </div>
                 </fieldset>
-                <!-- Moyenne fictive en attendant les données -->
-                <p class="moyenne-disque">Moyenne 4,3/5</p>
             </div>
 
             <!-- Actions de l'utilisateur -->
-            <div class="actions-disque curieux-seulement">
+            <div class="actions-disque">
                 <button type="button" class="btn-like btn-secondaire" popovertarget="invitation-like" aria-pressed="false">
                     ♡ J'aime
                 </button>
 
-                <button type="button" class="btn-bac btn" data-album-id="1" aria-label="Ajouter à Mon bac">
+                <button type="button" class="btn-bac btn" data-album-id="" aria-label="Ajouter à Mon bac">
                     + Mon bac
                 </button>
 
@@ -73,15 +71,15 @@ $pistes ??= [
     </div>
 
     <!-- Les liens fonctionnent aussi au clavier et sans JavaScript. -->
-    <nav class="rubriques-disque curieux-seulement" aria-label="Dans cet album">
+    <nav class="rubriques-disque" aria-label="Dans cet album">
         <a href="#titres">Titre</a>
         <a href="#artiste" class="curieux-seulement">L’artiste</a>
         <a href="#album" class="curieux-seulement">L’album</a>
-        <a href="#avis">Avis (2)</a>
+        <a href="#avis">Avis</a>
     </nav>
 
     <!-- Un seul morceau par 45 tours (RG03) -->
-    <section class="liste-titres curieux-seulement" id="titres" tabindex="-1">
+    <section class="liste-titres" id="titres" tabindex="-1">
         <h2>Le titre</h2>
         <ol>
             <?php foreach ($pistes as $piste): ?>
@@ -110,23 +108,12 @@ $pistes ??= [
     </div>
 
     <!-- Avis et souvenirs des utilisateurs -->
-    <section class="avis-disque curieux-seulement" id="avis" tabindex="-1">
+    <section class="avis-disque" id="avis" tabindex="-1">
 
         <h2>Avis et souvenirs</h2>
 
-        <ul id="avis-publies">
-
-            <li class="avis">
-                <h3>Lucas <span>Avis</span></h3>
-                <p>Un album que je pourrais écouter en boucle.</p>
-            </li>
-
-            <li class="souvenir">
-                <h3>Emma <span>Souvenir</span></h3>
-                <p>Mon premier vinyle, offert pour mes 18 ans.</p>
-            </li>
-
-        </ul>
+       <ul id="avis-publies"></ul>
+       <p>Aucun avis pour l'instant</p>
 
         <!-- Avec popover, je peux ouvrir le formulaire et le fermer avec Échap sans JavaScript. -->
         <button type="button" class="btn" popovertarget="fenetre-avis">Laisser un avis</button>
@@ -136,7 +123,7 @@ $pistes ??= [
                     popovertargetaction="hide" aria-label="Fermer"><span class="croix-disque" aria-hidden="true"></span></button>
             <h2 id="titre-avis">Laisser un avis</h2>
             <!-- Le traitement de l’envoi sera ajouté dans contribution.js -->
-            <form id="form-contribution" data-album-id="1" method="post">
+            <form id="form-contribution" data-album-id="" method="post">
                 <fieldset>
                     <legend class="sr-only">Que veux-tu partager ?</legend>
                     <div class="choix-contribution">
