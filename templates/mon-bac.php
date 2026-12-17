@@ -1,14 +1,6 @@
 <?php
-// Mon bac : les listes seront remplies par le serveur, vides en attendant
-// Les titres mis de côté
-$albums = [];
-
-// Les avis écrits par le visiteur
-$avis = [];
-
-// Visiteur connecté ou non et nombre de titres dans le bac
+// Mon bac : réservé aux membres, la liste et les avis sont remplis par mon-bac.js
 $estConnecte = App\Core\Auth::utilisateur() !== null;
-$nbAlbums = count($albums);
 ?>
 
 <?php // Panneau principal de la page Mon bac ?>
@@ -16,75 +8,59 @@ $nbAlbums = count($albums);
     <?php // Bouton pour fermer et revenir au hall ?>
     <a class="btn-fermer" href="/hall" aria-label="Fermer Mon bac">×</a>
 
-    <?php // Titre et compteur de titres ?>
     <h1 id="titre-mon-bac">Mon bac</h1>
-    <p class="sous-titre">
-        <span id="nb-albums"><?php echo $nbAlbums; ?></span>
-        <?php if ($nbAlbums > 1) { echo 'titres mis de côté'; } else { echo 'titre mis de côté'; } ?>
-    </p>
 
-    <?php // Liste des titres mis de côté ?>
-    <ul id="liste-bac">
-        <?php foreach ($albums as $album) {
-            $titre = htmlspecialchars($album['titre']);
-            $artiste = htmlspecialchars($album['artiste']);
-            // pochette de remplacement : un aplat de couleur et un vinyle
-            $pochette = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-                . "%3Crect width='64' height='64' fill='%23" . $album['fond'] . "'/%3E"
-                . "%3Ccircle cx='42' cy='22' r='18' fill='%23161210'/%3E"
-                . "%3Ccircle cx='42' cy='22' r='5' fill='%23" . $album['rond'] . "'/%3E%3C/svg%3E";
-        ?>
-            <?php // Carte d'un titre ?>
-            <li class="carte-album" data-album-id="<?php echo $album['id']; ?>">
-                <?php // Pochette ?>
-                <img class="carte-album__pochette" src="<?php echo $pochette; ?>"
-                     alt="Pochette de <?php echo $titre; ?>, <?php echo $artiste; ?>" width="64" height="64">
-                <?php // Titre, artiste et porte ?>
+    <?php if ($estConnecte) { ?>
+        <?php // Compteur de titres ?>
+        <p class="sous-titre">
+            <span id="nb-albums">0</span> <span id="nb-albums-texte">titre mis de côté</span>
+        </p>
+
+        <?php // Message si le serveur n'a pas pu retirer un titre ?>
+        <p id="erreur-bac" class="message-erreur" role="alert" hidden></p>
+
+        <?php // Liste des titres mis de côté ?>
+        <ul id="liste-bac"></ul>
+
+        <?php // Modèle d'une carte, copié par le JS pour chaque titre ?>
+        <template id="modele-carte-bac">
+            <li class="carte-album">
+                <img class="carte-album__pochette" src="" alt="" width="64" height="64">
                 <div>
-                    <h2 class="carte-album__titre">
-                        <a href="/musique?album=<?php echo $album['id']; ?>"><?php echo $titre; ?></a>
-                    </h2>
-                    <p class="carte-album__artiste"><?php echo $artiste; ?> · porte <?php echo htmlspecialchars($album['porte']); ?></p>
+                    <h2 class="carte-album__titre"><a href=""></a></h2>
+                    <p class="carte-album__artiste"></p>
                 </div>
-                <?php // Bouton pour retirer le titre du bac ?>
-                <button type="button" class="btn-retirer" data-album-id="<?php echo $album['id']; ?>">
-                    Retirer<span class="visuellement-cache"> <?php echo $titre; ?></span>
+                <button type="button" class="btn-retirer">
+                    Retirer<span class="visuellement-cache"></span>
                 </button>
             </li>
-        <?php } ?>
-    </ul>
+        </template>
 
-    <?php // Message affiché quand le bac est vide ?>
-    <div id="bac-vide"<?php if ($nbAlbums > 0) { echo ' hidden'; } ?>>
-        <p>Ton bac est vide. Va fouiller dans les bacs du magasin !</p>
-        <a href="/hall">Retourner au hall</a>
-    </div>
+        <?php // Message affiché quand le bac est vide ?>
+        <div id="bac-vide" hidden>
+            <p>Ton bac est vide. Va fouiller dans les bacs du magasin !</p>
+            <a href="/hall">Retourner au hall</a>
+        </div>
 
-    <?php // Mes avis si connecté, sinon invitation à créer un compte ?>
-    <?php if ($estConnecte) { ?>
-        <?php if (count($avis) > 0) { ?>
-        <h2>Mes avis</h2>
-        <ul class="mes-avis">
-            <?php foreach ($avis as $unAvis) { ?>
-                <li>
-                    <span class="avis-titre"><?php echo htmlspecialchars($unAvis['titre']); ?></span>
-                    <?php // Badge selon le statut de l'avis (avec le motif si refusé) ?>
-                    <?php if ($unAvis['statut'] == 'en_attente') { ?>
-                        <span class="badge badge--attente">En attente</span>
-                    <?php } elseif ($unAvis['statut'] == 'validee') { ?>
-                        <span class="badge badge--valide">Validé</span>
-                    <?php } else { ?>
-                        <span class="badge badge--refuse">Refusé</span>
-                        <span>motif : <?php echo htmlspecialchars($unAvis['motif']); ?></span>
-                    <?php } ?>
-                </li>
-            <?php } ?>
-        </ul>
-        <?php } ?>
+        <?php // Mes avis, affichés seulement s'il y en a ?>
+        <div id="bloc-avis" hidden>
+            <h2>Mes avis</h2>
+            <ul class="mes-avis"></ul>
+        </div>
+
+        <?php // Modèle d'un avis, le JS met le bon badge ?>
+        <template id="modele-avis">
+            <li>
+                <span class="avis-titre"></span>
+                <span class="badge"></span>
+                <span class="avis-motif" hidden></span>
+            </li>
+        </template>
     <?php } else { ?>
+        <?php // Pas de compte, pas de bac : on invite à en créer un ?>
         <p><a href="/compte">Connecte-toi ou crée un compte</a> pour mettre des disques de côté.</p>
     <?php } ?>
 
-    <?php // Bouton pour passer à la caisse ?>
+    <?php // Bouton pour terminer la visite ?>
     <a class="btn" href="/caisse">Terminer la visite</a>
 </section>
