@@ -1,1 +1,119 @@
-/* mon-bac.css – styles de la page mon-bac */
+/* Mon bac : panneau à droite, par-dessus la visite. Tout commence par .mon-bac car ce fichier est chargé sur toutes les pages */
+
+.mon-bac {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: var(--espace-m) var(--espace-m) var(--espace-m) auto;
+}
+
+.mon-bac h1 {
+    margin: 0;
+    font-size: var(--taille-xl);
+}
+
+.mon-bac h2 {
+    margin: var(--espace-l) 0 var(--espace-m);
+    font-size: var(--taille-l);
+}
+
+.mon-bac .sous-titre {
+    margin: var(--espace-xs) 0 var(--espace-l);
+    font-size: var(--taille-s);
+}
+
+.mon-bac .btn-fermer {
+    position: absolute;
+    top: var(--espace-l);
+    right: var(--espace-l);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--hauteur-cible);
+    height: var(--hauteur-cible);
+    border: 1px solid var(--couleur-texte);
+    border-radius: 50%;
+    color: var(--couleur-texte);
+    font-size: var(--taille-l);
+    text-decoration: none;
+}
+
+.mon-bac #liste-bac,
+.mon-bac .mes-avis {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* La carte de la charte est verticale, on la met en ligne */
+.mon-bac .carte-album {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--espace-m);
+    max-width: none;
+    margin-bottom: var(--espace-s);
+    padding: var(--espace-xs) 0;
+    background: none;
+}
+
+.mon-bac .carte-album:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.mon-bac .carte-album > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.mon-bac .carte-album__pochette {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.mon-bac .carte-album__titre {
+    margin: 0;
+    font-size: 1.0625rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* au-dessus du lien qui couvre toute la carte */
+.mon-bac .btn-retirer {
+    position: relative;
+    z-index: 1;
+    min-height: var(--hauteur-cible);
+    padding: 0 var(--espace-s);
+    border: 0;
+    background: none;
+    color: var(--couleur-lien);
+    font-family: inherit;
+    font-size: var(--taille-s);
+    cursor: pointer;
+}
+
+.mon-bac .btn-retirer:hover {
+    text-decoration: underline;
+}
+
+.mon-bac .mes-avis li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-s) var(--espace-m);
+    margin-bottom: var(--espace-m);
+    font-size: var(--taille-s);
+}
+
+.mon-bac .avis-titre {
+    width: 120px;
+}
+
+.mon-bac .btn {
+    margin-top: var(--espace-l);
+}
