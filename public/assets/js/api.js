@@ -104,4 +104,6 @@ export const adminPublier        = (albumId, publie = true)   => appeler('PATCH'
 // ---------------------------------------------------------------------
 // Spotify (bonus B08)
 // ---------------------------------------------------------------------
-export const ajouterPlaylist = (pisteId) => appeler('POST', '/api/spotify/playlist', { piste_id: pisteId });
+export const spotifyEtat        = ()        => appeler('GET', '/api/spotify');                                // { disponible, connecte }
+export const ajouterPlaylist    = (pisteId) => appeler('POST', '/api/spotify/playlist', { piste_id: pisteId }); // { ajoute, message }
+export const spotifyDeconnexion = ()        => appeler('POST', '/api/spotify/deconnexion');

@@ -33,7 +33,7 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
     } catch (e) {}
   </script>
 </head>
-<body class="page-<?= htmlspecialchars($page) ?>">
+<body class="page-<?= htmlspecialchars($page) ?>"<?= App\Core\SpotifyClient::estConnecte() ? ' data-spotify-connecte="1"' : '' ?>>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <header class="barre-haut">

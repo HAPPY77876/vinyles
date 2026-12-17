@@ -34,6 +34,16 @@ if ($chemin === 'api' || str_starts_with($chemin, 'api/')) {
     exit;
 }
 
+// Connexion Spotify (B08) : deux pages à part, ouvertes dans une petite fenêtre
+if ($chemin === 'spotify/connexion') {
+    App\Controller\SpotifyController::connexion();
+    exit;
+}
+if ($chemin === 'spotify/retour') {
+    App\Controller\SpotifyController::retour();
+    exit;
+}
+
 // Liste blanche des pages : seul ce qui est ici peut être affiché.
 // Les scripts de la barre du haut et des fenêtres sont chargés partout par layout.php.
 $pages = [
