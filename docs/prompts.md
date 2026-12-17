@@ -80,3 +80,36 @@ Résultat : le problème principal qu'on a eu, c'est un élément caché qui res
 dev
 dev
 dev
+
+## Matéo Sabadel Envoi des avis et souvenirs
+
+**Date** 17 décembre 2026
+**Auteur** Matéo Sabadel
+**Objectif** Gérer l'envoi d'une contribution et afficher la réponse du serveur.
+
+### Texte du prompt (reformulé)
+
+On continue sur Vinyland dans la branche `feature/contribution`. J'ai déjà intégré le formulaire dans `musique.php`. Le compteur et la validation de 10 à 500 caractères sont en place dans `contribution.js`.
+
+J'aimerais maintenant gérer l'envoi des avis et des souvenirs en suivant les consignes de Happy pour F10 et les règles RG01, RG12 et RG14.
+
+Quand je clique sur Envoyer, je voudrais rester sur la fiche du disque. Utilise `event.preventDefault()` puis récupère l'identifiant de l'album, le choix entre avis et souvenir et le texte saisi. Vérifie comment fonctionne `envoyerContribution()` dans `api.js` avant de l'utiliser. Si elle manque, dis-le-moi sans inventer son fonctionnement.
+
+Je voudrais afficher le résultat dans une zone `aria-live="polite"` pour que les lecteurs d'écran puissent l'annoncer.
+
+- Si l'envoi réussit, affiche « Merci ! Ton avis est en attente de validation. » puis vide le formulaire et remets à zéro le compteur et l'état du bouton.
+- Pour une erreur 401, affiche « Connecte-toi pour laisser un avis » avec un lien vers le compte.
+- Pour une erreur 429, affiche « Tu as atteint la limite de 10 avis aujourd'hui. »
+- Pour les autres erreurs, affiche « Oups, réessaie dans un instant. »
+
+En cas d'erreur je veux pouvoir réessayer sans tout retaper. Garde la navigation au clavier et la validation existante. Travaille uniquement dans `public/assets/js/contribution.js` en JavaScript natif sans modifier les fichiers du groupe ni faire de commit ou de push.
+
+Comme pour les autres pages, appuie-toi sur les méthodes vues en BUT MMI. Garde le code simple avec quelques commentaires en français. Explique-moi les événements, les fonctions asynchrones et la gestion des erreurs avec les références aux exercices si tu les retrouves. Indique comment tester les quatre réponses et ce que tu as réellement vérifié.
+
+### Résultat obtenu
+
+Le formulaire utilise la fonction commune de l'API. Les quatre réponses ont été simulées sur un serveur PHP local avec un formulaire simulé sous Node.js. L'enregistrement réel reste à vérifier avec le serveur du groupe.
+
+### Ce qu'on a modifié
+
+j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêché les doubles envois. Le texte reste disponible après une erreur. Après un succès, le compteur revient à zéro et le bouton est désactivé.
