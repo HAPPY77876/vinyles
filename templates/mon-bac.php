@@ -7,7 +7,7 @@ $albums = [];
 $avis = [];
 
 // Visiteur connecté ou non et nombre de titres dans le bac
-$estConnecte = true;
+$estConnecte = App\Core\Auth::utilisateur() !== null;
 $nbAlbums = count($albums);
 ?>
 
@@ -69,9 +69,9 @@ $nbAlbums = count($albums);
                 <li>
                     <span class="avis-titre"><?php echo htmlspecialchars($unAvis['titre']); ?></span>
                     <?php // Badge selon le statut de l'avis (avec le motif si refusé) ?>
-                    <?php if ($unAvis['statut'] == 'attente') { ?>
+                    <?php if ($unAvis['statut'] == 'en_attente') { ?>
                         <span class="badge badge--attente">En attente</span>
-                    <?php } elseif ($unAvis['statut'] == 'valide') { ?>
+                    <?php } elseif ($unAvis['statut'] == 'validee') { ?>
                         <span class="badge badge--valide">Validé</span>
                     <?php } else { ?>
                         <span class="badge badge--refuse">Refusé</span>
