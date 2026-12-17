@@ -2,6 +2,9 @@
 /**
  * Vue : hall (F03, F04, RG05, RG08) – Joris Maurin
  *
+ * Le décor est une image WebP rendue avec Blender (une vue fixe, deux tailles via srcset) ;
+ * les portes, leurs noms et la porte Surprise restent en HTML/CSS par-dessus.
+ *
  * Le visiteur choisit sa porte. La porte conseillée selon son humeur est mise en avant
  * (classe .porte--conseillee + badge), sans bloquer les autres portes (RG05).
  * La porte Surprise mène vers un album au hasard dans une autre porte (RG08) :
@@ -21,6 +24,12 @@ $portes ??= [
 $conseil ??= 'electro'; // exemple : humeur « se poser »
 ?>
 <section class="hall theme-sombre" aria-labelledby="hall-titre">
+  <!-- Décor du hall : rendu 3D Blender, purement décoratif (alt vide). Les portes restent en HTML par-dessus. -->
+  <img class="hall__fond"
+       src="/assets/img/decors/hall-1920.webp"
+       srcset="/assets/img/decors/hall-960.webp 960w, /assets/img/decors/hall-1920.webp 1920w"
+       sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+
   <div class="hall__entete">
     <h1 id="hall-titre">Le hall</h1>
     <div class="bulle-vendeur">
