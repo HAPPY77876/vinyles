@@ -117,3 +117,8 @@
 .mon-bac .btn {
     margin-top: var(--espace-l);
 }
+
+/* La charte met display:flex sur .message-erreur, ce qui annule hidden */
+.mon-bac .message-erreur[hidden] {
+    display: none;
+}
