@@ -80,3 +80,84 @@ Résultat : le problème principal qu'on a eu, c'est un élément caché qui res
 dev
 dev
 dev
+
+## Matéo Sabadel Chargement du lecteur Spotify au clic
+
+**Date** 17 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Charger Spotify à la demande sur la fiche disque (F06, C2, C3 et CF5) et vérifier comment enregistrer une écoute (RG18).
+
+### Texte du prompt
+
+On continue sur le développement de Vinyland, cette fois-ci
+sur la branche feature/lecteur.
+
+J'ai déjà créé dans lecteur.js le bouton « Écouter sur Spotify »
+ainsi que le message informant l'utilisateur du dépôt de cookies
+avec un lien vers la page RGPD.
+
+J'aimerais maintenant rendre ce lecteur fonctionnel en respectant
+les consignes de Happy, la fonctionnalité F06, la règle de gestion
+RG18 et les contraintes C2, C3 et CF5 du cahier des charges.
+
+Je voudrais que le lecteur officiel Spotify se charge uniquement
+lorsque l'utilisateur clique sur le bouton afin de limiter les
+requêtes externes et de respecter les contraintes d'écoconception
+et de confidentialité du projet.
+
+Au clic, le bouton et le message doivent être remplacés par
+une iframe contenant le lecteur officiel Spotify.
+
+L'identifiant Spotify doit être récupéré depuis l'attribut
+data-spotify-id prévu dans la fiche disque.
+
+Le lecteur doit respecter les caractéristiques suivantes :
+
+- Une hauteur de 352 px.
+- Une largeur adaptée à son conteneur.
+- Un attribut title accessible contenant le titre du disque.
+- Un attribut loading="lazy".
+- Aucun lancement automatique de la musique.
+- Une utilisation possible au clavier.
+
+Il faut également prendre en compte l'enregistrement des
+écoutes prévu par la règle RG18.
+
+Happy a récemment mis à jour api.js. Analyse son fonctionnement,
+notamment la fonction enregistrerEvenement() et la gestion du
+jeton de visite, avant de réaliser le branchement.
+
+Vérifie également la cohérence entre les identifiants Spotify
+des pistes et ceux des albums. Si des informations nécessaires
+sont manquantes, signale-le sans inventer de données.
+
+Respecte les contraintes suivantes :
+
+- Travaille uniquement dans public/assets/js/lecteur.js.
+- Conserve le code que j'ai déjà réalisé.
+- Ne modifie pas api.js, musique.php ou layout.php.
+- Utilise uniquement du JavaScript natif.
+- Ne conserve aucun identifiant Spotify fictif dans le code final.
+- Gère les erreurs éventuelles.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, appuie-toi sur les méthodes étudiées
+en BUT MMI et privilégie un code simple, organisé et lisible.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+les nouvelles notions utilisées ainsi que leur correspondance
+avec les exercices étudiés en cours lorsque cela est possible.
+
+Pour finir, vérifie le fonctionnement du lecteur à la souris
+et au clavier ainsi que l'absence de requêtes vers Spotify
+avant le clic dans l'onglet Réseau du navigateur.
+
+### Résultat obtenu
+
+ChatGPT a proposé de créer l’iframe au clic et de lui donner le focus. Sur la copie de test, le navigateur a contacté uniquement le serveur local avant le clic. La première requête vers Spotify est partie à l’activation du bouton. Le lecteur a affiché One More Time à la souris et avec la touche Entrée.
+
+### Ce qu'on a modifié
+
+j'ai gardé le bouton et le lien RGPD. Le script lit l’identifiant de l’album et, à défaut, celui de la piste si le disque contient un seul titre. Si aucun identifiant utilisable n’est disponible, un message s’affiche. L’enregistrement des écoutes reste à brancher une fois la récupération du jeton de visite précisée.

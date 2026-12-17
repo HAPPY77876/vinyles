@@ -1,6 +1,7 @@
 // Récupération de l'emplacement du lecteur Spotify
-const lecteur = document.querySelector("#lecteur");
-if (lecteur) {
+function preparerLecteur(lecteur) {
+  if (!lecteur || lecteur.childElementCount > 0) return;
+
   // Création du bouton de lecture
   const bouton = document.createElement("button");
   bouton.type = "button";
@@ -8,6 +9,7 @@ if (lecteur) {
   bouton.textContent = "▶ Écouter sur Spotify";
 
   lecteur.append(bouton);
+
   // Information sur les cookies Spotify
   const information = document.createElement("p");
   information.textContent =
@@ -18,5 +20,47 @@ if (lecteur) {
   lien.textContent = "En savoir plus";
 
   information.append(lien);
-  lecteur.append(information);
+  const erreur = document.createElement("span");
+  erreur.setAttribute("role", "status");
+  lecteur.append(information, erreur);
+
+  // Le lecteur distant est créé uniquement après activation du bouton.
+  bouton.addEventListener("click", () => {
+    const fiche = lecteur.closest(".fiche-disque");
+    const pistes = fiche?.querySelectorAll(".liste-titres li");
+    let type = "album";
+    let identifiant = lecteur.dataset.spotifyId?.trim();
+
+    // Pour un 45 tours à un seul titre, le catalogue fournit l'identifiant de la piste.
+    if (!identifiant && pistes?.length === 1) {
+      type = "track";
+      identifiant = pistes[0].dataset.spotifyId?.trim();
+    }
+
+    if (!/^[a-zA-Z0-9]{22}$/.test(identifiant || "")) {
+      erreur.textContent = "Le lecteur Spotify est indisponible pour ce disque.";
+      return;
+    }
+
+    const titre = fiche?.querySelector("h1")?.textContent.trim();
+    const iframe = document.createElement("iframe");
+    iframe.title = titre ? "Lecteur Spotify : " + titre : "Lecteur Spotify";
+    iframe.width = "100%";
+    iframe.height = "352";
+    iframe.loading = "lazy";
+    iframe.src = "https://open.spotify.com/embed/" + type + "/" + identifiant;
+    lecteur.replaceChildren(iframe);
+    iframe.focus();
+  });
+}
+
+preparerLecteur(document.querySelector("#lecteur"));
+
+// La fenêtre du disque peut recevoir sa fiche après le chargement de la page.
+const fenetreDisque = document.querySelector("#fenetre-disque");
+if (fenetreDisque) {
+  const observateur = new MutationObserver(() => {
+    preparerLecteur(fenetreDisque.querySelector("#lecteur"));
+  });
+  observateur.observe(fenetreDisque, { childList: true, subtree: true });
 }
