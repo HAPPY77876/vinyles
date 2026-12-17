@@ -15,11 +15,14 @@ if (PHP_SAPI === 'cli-server') {
 
 $chemin = trim($uri, '/');
 
-// L'API (/api/...) et l'admin (/admin/...) seront branchés avec feature/api et feature/admin
+// L'API (/api/...) : le Router envoie chaque adresse vers sa fonction et répond en JSON
 if ($chemin === 'api' || str_starts_with($chemin, 'api/')) {
-    http_response_code(404);
-    header('Content-Type: application/json; charset=utf-8');
-    echo json_encode(['erreur' => 'Route inconnue']);
+    require __DIR__ . '/../src/Core/Autoloader.php';
+    App\Core\Autoloader::enregistrer();
+
+    $router = new App\Core\Router();
+    require __DIR__ . '/../src/Api/routes.php';
+    $router->traiter($_SERVER['REQUEST_METHOD'], $uri);
     exit;
 }
 
