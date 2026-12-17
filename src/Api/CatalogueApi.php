@@ -3,12 +3,16 @@ declare(strict_types=1);
 
 namespace App\Api;
 
+use App\Core\Auth;
 use App\Core\ErreurApi;
 use App\Model\Album;
 use App\Model\Humeur;
 use App\Repository\AlbumRepository;
 use App\Repository\ArtisteRepository;
+use App\Repository\ContributionRepository;
 use App\Repository\HumeurRepository;
+use App\Repository\NoteRepository;
+use App\Repository\PisteRepository;
 use App\Repository\PorteRepository;
 
 /**
@@ -82,6 +86,7 @@ final class CatalogueApi
     /**
      * GET /api/albums/{id}?mode=ecoute|curieux (F06, RG06)
      * En mode Écoute : pochette, lecteur et titre. En mode Curieux : avec l'histoire de l'artiste et du disque.
+     * Avec les avis et souvenirs validés (CF4) et, pour un membre, sa note et ses titres likés.
      */
     public static function album(array $p): array
     {
@@ -96,10 +101,17 @@ final class CatalogueApi
 
         $mode = ($_GET['mode'] ?? 'curieux') === 'ecoute' ? 'ecoute' : 'curieux';
 
+        // Pour un membre connecté : sa note et ses titres likés (null pour un visiteur)
+        $membre = Auth::utilisateur();
+        $maNote = $membre !== null ? (new NoteRepository())->trouver((int) $membre['id'], $album->getId()) : null;
+
         return [
-            'mode'  => $mode,
-            'album' => $album->versTableau($mode),
-            'porte' => ['id' => $porte->getId(), 'nom' => $porte->getNom(), 'slug' => $porte->getSlug(), 'couleur' => $porte->getCouleur()],
+            'mode'          => $mode,
+            'album'         => $album->versTableau($mode),
+            'porte'         => ['id' => $porte->getId(), 'nom' => $porte->getNom(), 'slug' => $porte->getSlug(), 'couleur' => $porte->getCouleur()],
+            'contributions' => (new ContributionRepository())->valideesParAlbum($album->getId()), // CF4 : seulement les validées
+            'ma_note'       => $maNote?->getValeur(),
+            'pistes_likees' => $membre !== null ? (new PisteRepository())->likeesParMembre((int) $membre['id'], $album->getId()) : null,
         ];
     }
 

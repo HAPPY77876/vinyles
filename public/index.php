@@ -34,6 +34,53 @@ if ($chemin === 'api' || str_starts_with($chemin, 'api/')) {
     exit;
 }
 
+// Connexion Spotify (B08) : deux pages à part, ouvertes dans une petite fenêtre
+if ($chemin === 'spotify/connexion') {
+    App\Controller\SpotifyController::connexion();
+    exit;
+}
+if ($chemin === 'spotify/retour') {
+    App\Controller\SpotifyController::retour();
+    exit;
+}
+
+// Back-office (A1, RG17) : réservé aux comptes admin, vérifié ici côté serveur à chaque page
+if ($chemin === 'admin' || str_starts_with($chemin, 'admin/')) {
+    $pagesAdmin = [
+        'admin'            => ['vue' => 'tableau-de-bord', 'titre' => 'Tableau de bord'], // A2
+        'admin/portes'     => ['vue' => 'portes',          'titre' => 'Portes'],          // A3
+        'admin/artistes'   => ['vue' => 'artistes',        'titre' => 'Artistes'],        // A3
+        'admin/albums'     => ['vue' => 'albums',          'titre' => 'Albums'],          // A3
+        'admin/album'      => ['vue' => 'album',           'titre' => 'Album'],           // A3 : ajouter ou modifier
+        'admin/moderation' => ['vue' => 'moderation',      'titre' => 'Avis à modérer'],  // A4
+        'admin/visites'    => ['vue' => 'visites',         'titre' => 'Visites'],         // A5
+    ];
+    if ($chemin === 'admin/catalogue') {   // ancienne adresse
+        header('Location: /admin/albums');
+        exit;
+    }
+    $utilisateur = App\Core\Auth::utilisateur();
+
+    if (!isset($pagesAdmin[$chemin])) {
+        http_response_code(404);
+        $vue = 'introuvable';
+        $titre = 'Page introuvable';
+    } elseif ($utilisateur === null) {
+        $vue = 'connexion';            // pas connecté : formulaire de connexion
+        $titre = 'Connexion';
+    } elseif ($utilisateur['role'] !== 'admin') {
+        http_response_code(403);       // connecté, mais pas admin
+        $vue = 'interdit';
+        $titre = 'Accès réservé';
+    } else {
+        $vue = $pagesAdmin[$chemin]['vue'];
+        $titre = $pagesAdmin[$chemin]['titre'];
+    }
+
+    require __DIR__ . '/../templates/admin/gabarit.php';
+    exit;
+}
+
 // Liste blanche des pages : seul ce qui est ici peut être affiché.
 // Les scripts de la barre du haut et des fenêtres sont chargés partout par layout.php.
 $pages = [

@@ -1,6 +1,21 @@
 # Prompts IA utilisés
 
 Pour chaque prompt : date, auteur, objectif, texte du prompt, résultat obtenu, ce qu'on a modifié.
+## 16/12/2026 – Annah Chantemesse – Comptoir (HTML + CSS) et corrections de la devanture
+
+**Objectif :** corriger la devanture après la relecture d'Happy (PR #39), puis coder le comptoir (issue #14) en comprenant chaque ligne.
+
+**Prompt utilisé :** « Tu es mon prof de développement web, patient et bienveillant. Je suis Annah, débutante en code, sur la SAE 301 Vinyland. Guide-moi pour l'issue #14 feature/comptoir (templates/comptoir.php et public/assets/css/comptoir.css) en respectant le brief d'Happy (form-comptoir, fieldset/legend, radios mode/humeur/temps, bouton « C'est parti », btn-connais-maison caché, labels en cartes, sélection pas seulement par la couleur, 2 colonnes sur mobile), ma maquette « 02 Comptoir » et les textes du wireframe. Donne-moi UNE SEULE étape à la fois, 10 lignes maximum, explique chaque ligne simplement, dis-moi ce que je dois voir, puis arrête-toi et attends ma réponse. HTML d'abord, CSS ensuite. Lignes temporaires à retirer avant chaque commit. Rappelle-moi de commiter. Ne me fais modifier que mes 2 fichiers. »
+
+**Ce que j'ai gardé :**
+- Devanture : les 7 corrections demandées par Happy (div au lieu de main, liens /hall et /comptoir, suppression de Se connecter et de l'aide 360, chemin du logo, vitrine vide avec les classes carte-album__, « mieux notés »).
+- Comptoir : j'ai écrit moi-même le formulaire (3 fieldset, radios, labels) et tout le CSS, étape par étape.
+- Radios cachées avec opacity: 0 (et pas display: none) pour garder le clavier et le lecteur d'écran.
+- Choix sélectionné : fond orange + coche ✓, anneau de focus de 3 px.
+- Correction trouvée avec l'IA : .btn-secondaire de la charte annulait l'attribut hidden → #btn-connais-maison[hidden] { display: none; }.
+- Corrections W3C : div au lieu de section sans titre, balise fermante en trop.
+
+**Ce que j'ai appris :** sélecteurs :checked, :focus-visible et + (élément suivant), ::before, différence entre opacity: 0 et display: none, git switch, git pull origin dev, répondre à une relecture de PR.
 
 ## 14/12/2026 – Annah Chantemesse – Devanture (HTML + CSS)
 
@@ -174,4 +189,92 @@ Adopte un ton naturel, respectueux et encourageant. L'objectif est de travailler
 
 Quand une étape est terminée, indique-moi ce que je peux vérifier et attends mon retour avant de poursuivre. »
 
+feature/mon-bac-api
 Pourquoi : après la relecture de Happy, notamment concernant les fausses données qui ont dû être retirées dans plusieurs pages, j'ai voulu fixer un cadre de travail plus clair pour la suite. J'ai repris les critères d'un bon prompt vus en cours : le rôle, le contexte, la méthode, les contraintes et la manière dont l'IA doit répondre.
+
+Résultat : le problème principal qu'on a eu, c'est un élément caché qui restait visible. Le bouton « Ajouter à ma playlist » avait l'attribut hidden mais s'affichait quand même, parce que la charte met display: inline-flex sur .btn-spotify, et ce display passe avant le hidden du navigateur. La solution : mettre le hidden sur un <span> autour du bouton, comme le span n'a pas de display imposé, il se cache bien. J'ai aussi vu pourquoi le code vérifie que la fenêtre existe avant de l'ouvrir (le script est chargé sur toutes les pages mais la fenêtre n'est que sur la fiche), et pourquoi le localStorage est dans un try/catch (en navigation privée il peut planter, et le refus ne doit jamais bloquer la visite).
+dev
+dev
+dev
+
+feature/comptoir-js
+
+## 17/12/2026 – Annah Chantemesse – Mémoire des réglages du comptoir (comptoir.js)
+
+**Objectif :** coder comptoir.js (issue #15) en comprenant chaque ligne : retenir le mode, l'humeur et le temps, et faire marcher « C'est parti » et « Je connais la maison ».
+
+**Prompt utilisé :** même prompt de guidage pas à pas que pour le comptoir (une seule étape à la fois, 10 lignes maximum, chaque ligne expliquée, arrêt et attente de ma réponse), appliqué à la branche feature/comptoir-js et au fichier public/assets/js/comptoir.js, en suivant le brief d'Happy et la fonction demarrerVisite() de api.js.
+
+**Ce que j'ai gardé :**
+- lireReglages() et enregistrerReglages() exportées, localStorage (clé vinyles_reglages, JSON) dans un try/catch.
+- Au chargement : réponses recochées et bouton « Je connais la maison » affiché si le visiteur est déjà venu.
+- Vérification des 3 réponses avec un message (role="alert") qui dit quelle question manque, et focus sur cette question.
+- Une fonction allerAuHall() réutilisée par les deux boutons : demarrerVisite({ mode, humeur_id, temps }) puis /hall, sans bloquer la visite si l'API ne répond pas.
+- Erreurs trouvées et corrigées : # oublié dans querySelector, accolade fermante manquante, code collé au mauvais endroit, icône d'erreur visible quand le message est vide (hidden).
+
+**Ce que j'ai appris :** import/export, querySelector, addEventListener (submit, click), preventDefault, FormData, localStorage et JSON, async/await, try/catch, lire les erreurs de la console, tester sur le vrai site avec le serveur PHP.
+
+## Matéo Sabadel Envoi des avis et souvenirs
+
+**Date** 17 décembre 2026
+**Auteur** Matéo Sabadel
+**Objectif** Gérer l'envoi d'une contribution et afficher la réponse du serveur.
+
+### Texte du prompt (reformulé)
+
+On continue sur Vinyland dans la branche `feature/contribution`. J'ai déjà intégré le formulaire dans `musique.php`. Le compteur et la validation de 10 à 500 caractères sont en place dans `contribution.js`.
+
+J'aimerais maintenant gérer l'envoi des avis et des souvenirs en suivant les consignes de Happy pour F10 et les règles RG01, RG12 et RG14.
+
+Quand je clique sur Envoyer, je voudrais rester sur la fiche du disque. Utilise `event.preventDefault()` puis récupère l'identifiant de l'album, le choix entre avis et souvenir et le texte saisi. Vérifie comment fonctionne `envoyerContribution()` dans `api.js` avant de l'utiliser. Si elle manque, dis-le-moi sans inventer son fonctionnement.
+
+Je voudrais afficher le résultat dans une zone `aria-live="polite"` pour que les lecteurs d'écran puissent l'annoncer.
+
+- Si l'envoi réussit, affiche « Merci ! Ton avis est en attente de validation. » puis vide le formulaire et remets à zéro le compteur et l'état du bouton.
+- Pour une erreur 401, affiche « Connecte-toi pour laisser un avis » avec un lien vers le compte.
+- Pour une erreur 429, affiche « Tu as atteint la limite de 10 avis aujourd'hui. »
+- Pour les autres erreurs, affiche « Oups, réessaie dans un instant. »
+
+En cas d'erreur je veux pouvoir réessayer sans tout retaper. Garde la navigation au clavier et la validation existante. Travaille uniquement dans `public/assets/js/contribution.js` en JavaScript natif sans modifier les fichiers du groupe ni faire de commit ou de push.
+
+Comme pour les autres pages, appuie-toi sur les méthodes vues en BUT MMI. Garde le code simple avec quelques commentaires en français. Explique-moi les événements, les fonctions asynchrones et la gestion des erreurs avec les références aux exercices si tu les retrouves. Indique comment tester les quatre réponses et ce que tu as réellement vérifié.
+
+### Résultat obtenu
+
+Le formulaire utilise la fonction commune de l'API. Les quatre réponses ont été simulées sur un serveur PHP local avec un formulaire simulé sous Node.js. L'enregistrement réel reste à vérifier avec le serveur du groupe.
+
+### Ce qu'on a modifié
+
+j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêché les doubles envois. Le texte reste disponible après une erreur. Après un succès, le compteur revient à zéro et le bouton est désactivé.
+ dev
+
+feature/rgpd
+## 17/12/2026, Matéo Sabadel, page RGPD (feature/rgpd)
+
+**Objectif** Expliquer aux visiteurs ce que Vinyland conserve et pourquoi.
+
+**Prompt résumé** Aide-moi à structurer la page avec un sommaire et à rédiger les six rubriques en tutoyant le visiteur. Vérifie les informations dans le code et signale les points à confirmer.
+
+**Résultat** ChatGPT a proposé la structure HTML et les textes. Le contenu de la page, testé séparément du bandeau commun, a passé la validation W3C.
+
+**Modifications** J'ai ensuite reformulé les titres et les textes en questions et ajouté des exemples de visite et un lien de retour au sommaire.
+
+
+## 17/12/2026 – Annah Chantemesse – Bacs de la pièce (bacs.js)
+
+**Objectif :** coder public/assets/js/bacs.js (issue #34, avec Joris) en comprenant chaque ligne : remplir les bacs d'une pièce avec l'API, selon l'humeur et le temps du visiteur, et enregistrer l'entrée dans la pièce.
+
+**Prompt utilisé :** même prompt de guidage pas à pas que pour le comptoir (une seule étape à la fois, 10 lignes maximum, chaque ligne expliquée, arrêt et attente de ma réponse), appliqué à la branche feature/piece et au fichier bacs.js, en suivant le plan commun d'Happy (structure HTML de piece.php, classes bac, bac__artiste, grille-cartes, carte-album) et la fonction api.bacs() de api.js.
+
+**Ce que j'ai gardé :**
+- Lecture de la porte avec dataset (data-porte, data-porte-id) et des réglages du comptoir dans localStorage (vinyles_reglages), avec un objet vide si le visiteur n'est pas passé par le comptoir.
+- Lecture de la réponse de l'API directement dans le navigateur (/api/portes/rock/bacs?humeur=4&temps=flanerie) avant d'écrire le code.
+- Trois fonctions : creerCarte(album), creerBac(bac) et chargerBacs(), avec forEach pour fabriquer chaque bac et chaque carte.
+- textContent pour écrire les titres et les noms (sécurité contre le XSS), alt="" et loading="lazy" sur les pochettes.
+- Badge « Conseillé » seulement si conseille: true (visite rapide, RG05) ; message d'erreur si l'API ne répond pas.
+- Événement entree_piece envoyé seulement si le jeton vinyles_visite existe (if (jeton)).
+- Lien vers la fiche du disque construit avec /musique?album=ID, car la réponse n'a pas de champ lien.
+
+**Ce que j'ai appris :** import * as api, dataset, createElement, append, forEach, l'opérateur ??, lire une réponse JSON d'API dans le navigateur, réparer MySQL dans XAMPP et recréer la base, travailler à deux sur la même branche (git pull avant git push).
+dev
+dev
