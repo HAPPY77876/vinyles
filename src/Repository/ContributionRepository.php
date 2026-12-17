@@ -72,4 +72,41 @@ final class ContributionRepository
         $requete->execute(['album' => $albumId]);
         return $requete->fetchAll();
     }
+
+    /** A4 : les contributions d'un statut (en_attente par défaut), des plus anciennes aux plus récentes. */
+    public function parStatut(string $statut): array
+    {
+        $requete = $this->pdo->prepare(
+            'SELECT c.*, a.titre AS album_titre, u.pseudo AS auteur_pseudo
+               FROM contribution c
+               JOIN album a ON a.id = c.album_id
+               JOIN utilisateur u ON u.id = c.utilisateur_id
+              WHERE c.statut = :statut
+              ORDER BY c.date_creation, c.id
+              LIMIT 200'
+        );
+        $requete->execute(['statut' => $statut]);
+        return array_map(
+            fn(array $ligne) => Contribution::depuisLigne($ligne)->jsonSerialize()
+                + ['album_titre' => $ligne['album_titre'], 'auteur' => $ligne['auteur_pseudo']],
+            $requete->fetchAll()
+        );
+    }
+
+    /** A4 : enregistre la décision de l'admin (statut, motif, date, modérateur). */
+    public function enregistrerModeration(Contribution $contribution): void
+    {
+        $requete = $this->pdo->prepare(
+            'UPDATE contribution
+                SET statut = :statut, motif_refus = :motif, date_moderation = :date, moderateur_id = :moderateur
+              WHERE id = :id'
+        );
+        $requete->execute([
+            'statut'     => $contribution->getStatut(),
+            'motif'      => $contribution->getMotifRefus(),
+            'date'       => $contribution->getDateModeration(),
+            'moderateur' => $contribution->getModerateurId(),
+            'id'         => $contribution->getId(),
+        ]);
+    }
 }

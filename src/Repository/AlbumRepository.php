@@ -64,6 +64,36 @@ final class AlbumRepository
         return $album;
     }
 
+    /**
+     * Back-office (A3) : tous les disques, publiés ou non, avec leurs pistes.
+     * @return Album[]
+     */
+    public function tous(?int $artisteId = null): array
+    {
+        $requete = $this->pdo->prepare(self::SELECTION . '
+             WHERE (:artiste IS NULL OR a.artiste_id = :artiste2)
+             GROUP BY a.id
+             ORDER BY a.artiste_id, a.id');
+        $requete->execute(['artiste' => $artisteId, 'artiste2' => $artisteId]);
+        $albums = array_map([Album::class, 'depuisLigne'], $requete->fetchAll());
+        $this->chargerPistes($albums);
+        return $albums;
+    }
+
+    /** Back-office : un disque, publié ou non, avec ses pistes. */
+    public function trouver(int $id): ?Album
+    {
+        $requete = $this->pdo->prepare(self::SELECTION . ' WHERE a.id = :id GROUP BY a.id');
+        $requete->execute(['id' => $id]);
+        $ligne = $requete->fetch();
+        if (!$ligne) {
+            return null;
+        }
+        $album = Album::depuisLigne($ligne);
+        $this->chargerPistes([$album]);
+        return $album;
+    }
+
     /** @return Album[] les disques publiés d'une porte, rangés par artiste */
     public function publiesParPorte(int $porteId): array
     {

@@ -8,6 +8,8 @@ declare(strict_types=1);
  * @var App\Core\Router $router
  */
 
+use App\Api\AdminApi;
+use App\Api\CatalogueAdminApi;
 use App\Api\CatalogueApi;
 use App\Api\DecouverteApi;
 use App\Api\MembreApi;
@@ -78,3 +80,23 @@ $router->get('/api/moi/contributions', [MembreApi::class, 'mesContributions']); 
 
 $router->put('/api/moi/preferences', [MembreApi::class, 'preferences']);     // F02
 $router->delete('/api/moi', [MembreApi::class, 'supprimerCompte']);          // CF5
+
+// ---------------------------------------------------------------------
+// Back-office (RG17 : chaque route vérifie le rôle admin)
+// ---------------------------------------------------------------------
+
+$router->get('/api/admin/stats', [AdminApi::class, 'stats']);                          // A2
+$router->get('/api/admin/contributions', [AdminApi::class, 'contributions']);          // A4
+$router->patch('/api/admin/contributions/{id}', [AdminApi::class, 'moderer']);         // A4, RG13
+$router->get('/api/admin/visites', [AdminApi::class, 'visites']);                      // A5
+
+$router->patch('/api/admin/albums/{id}/publication', [CatalogueAdminApi::class, 'publication']); // A3, RG15
+
+// A3 : les mêmes 5 routes pour les portes, les artistes, les albums et les pistes
+foreach (['portes', 'artistes', 'albums', 'pistes'] as $ressource) {
+    $router->get("/api/admin/$ressource", fn() => CatalogueAdminApi::lister($ressource));
+    $router->get("/api/admin/$ressource/{id}", fn(array $p) => CatalogueAdminApi::voir($ressource, $p));
+    $router->post("/api/admin/$ressource", fn() => CatalogueAdminApi::ajouter($ressource));
+    $router->put("/api/admin/$ressource/{id}", fn(array $p) => CatalogueAdminApi::modifier($ressource, $p));
+    $router->delete("/api/admin/$ressource/{id}", fn(array $p) => CatalogueAdminApi::supprimer($ressource, $p));
+}
