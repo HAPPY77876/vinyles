@@ -19,6 +19,7 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($titre) ?> &ndash; Vinyland</title>
+  <meta name="csrf-token" content="<?= htmlspecialchars(App\Core\Csrf::jeton()) ?>">
   <?php foreach ($feuilles as $feuille): ?>
     <?php if (is_file(__DIR__ . '/../public/assets/css/' . $feuille . '.css')): ?>
   <link rel="stylesheet" href="/assets/css/<?= htmlspecialchars($feuille) ?>.css">
