@@ -95,3 +95,19 @@ Résultat : le problème principal qu'on a eu, c'est un élément caché qui res
 dev
 dev
 dev
+
+
+## 17/12/2026 – Annah Chantemesse – Mémoire des réglages du comptoir (comptoir.js)
+
+**Objectif :** coder comptoir.js (issue #15) en comprenant chaque ligne : retenir le mode, l'humeur et le temps, et faire marcher « C'est parti » et « Je connais la maison ».
+
+**Prompt utilisé :** même prompt de guidage pas à pas que pour le comptoir (une seule étape à la fois, 10 lignes maximum, chaque ligne expliquée, arrêt et attente de ma réponse), appliqué à la branche feature/comptoir-js et au fichier public/assets/js/comptoir.js, en suivant le brief d'Happy et la fonction demarrerVisite() de api.js.
+
+**Ce que j'ai gardé :**
+- lireReglages() et enregistrerReglages() exportées, localStorage (clé vinyles_reglages, JSON) dans un try/catch.
+- Au chargement : réponses recochées et bouton « Je connais la maison » affiché si le visiteur est déjà venu.
+- Vérification des 3 réponses avec un message (role="alert") qui dit quelle question manque, et focus sur cette question.
+- Une fonction allerAuHall() réutilisée par les deux boutons : demarrerVisite({ mode, humeur_id, temps }) puis /hall, sans bloquer la visite si l'API ne répond pas.
+- Erreurs trouvées et corrigées : # oublié dans querySelector, accolade fermante manquante, code collé au mauvais endroit, icône d'erreur visible quand le message est vide (hidden).
+
+**Ce que j'ai appris :** import/export, querySelector, addEventListener (submit, click), preventDefault, FormData, localStorage et JSON, async/await, try/catch, lire les erreurs de la console, tester sur le vrai site avec le serveur PHP.
