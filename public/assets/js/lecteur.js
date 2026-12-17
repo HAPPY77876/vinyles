@@ -1,3 +1,21 @@
+import { enregistrerEvenement } from "./api.js";
+
+// RG18 : le clic qui ouvre le lecteur compte comme une écoute.
+async function enregistrerEcoute(lecteur) {
+  const idAlbum = Number(lecteur.dataset.albumId);
+  if (!Number.isSafeInteger(idAlbum) || idAlbum < 1) return;
+
+  try {
+    const jeton = sessionStorage.getItem("vinyles_visite");
+    if (!jeton || !/^[a-f0-9]{32}$/.test(jeton)) return;
+
+    await enregistrerEvenement(jeton, { type: "ecoute", album_id: idAlbum });
+  } catch {
+    // Le lecteur reste disponible si le stockage ou le serveur est bloqué.
+    console.warn("L'écoute n'a pas pu être enregistrée.");
+  }
+}
+
 // Récupération de l'emplacement du lecteur Spotify
 function preparerLecteur(lecteur) {
   if (!lecteur || lecteur.childElementCount > 0) return;
@@ -51,6 +69,7 @@ function preparerLecteur(lecteur) {
     iframe.src = "https://open.spotify.com/embed/" + type + "/" + identifiant;
     lecteur.replaceChildren(iframe);
     iframe.focus();
+    enregistrerEcoute(lecteur);
   });
 }
 

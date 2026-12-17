@@ -161,3 +161,37 @@ ChatGPT a proposé de créer l’iframe au clic et de lui donner le focus. Sur l
 ### Ce qu'on a modifié
 
 j'ai gardé le bouton et le lien RGPD. Le script lit l’identifiant de l’album et, à défaut, celui de la piste si le disque contient un seul titre. Si aucun identifiant utilisable n’est disponible, un message s’affiche. L’enregistrement des écoutes reste à brancher une fois la récupération du jeton de visite précisée.
+
+## Matéo Sabadel Enregistrement des écoutes Spotify
+
+**Date** 17 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Enregistrer l’ouverture du lecteur pour les statistiques et le récapitulatif de la visite (RG18).
+
+### Texte du prompt
+
+On continue sur le lecteur Spotify de Vinyland.
+
+Le lecteur fonctionne déjà avec un chargement uniquement au clic. J'aimerais maintenant enregistrer les écoutes pour alimenter les statistiques de visite et le récapitulatif de la caisse conformément à la règle RG18.
+
+Happy a précisé dans notre document que le jeton de visite est enregistré dans le sessionStorage sous le nom `vinyles_visite`.
+
+Je voudrais récupérer ce jeton ainsi que l'identifiant de l'album et utiliser la fonction `enregistrerEvenement()` déjà présente dans `api.js` lorsque l'utilisateur active le lecteur.
+
+Si le jeton est absent ou si le serveur rencontre une erreur, le lecteur doit rester utilisable.
+
+Modifie uniquement `public/assets/js/lecteur.js`. Conserve le fonctionnement actuel, les commentaires et les règles d'accessibilité. Utilise du JavaScript natif et les méthodes étudiées en BUT MMI.
+
+Explique-moi simplement les modifications et les tests à effectuer. Ne réalise aucun commit ni push.
+
+### Résultat obtenu
+
+ChatGPT a ajouté un appel à l’API après l’ouverture du lecteur. Une écoute correspond ici au clic qui ouvre le lecteur. On ne sait pas si la personne a ensuite lancé la musique dans Spotify.
+
+### Ce qu'on a modifié
+
+Dans `lecteur.js`, on lit le jeton de visite et le numéro de l’album. Si l’un des deux manque ou est invalide, on garde le lecteur sans envoyer de requête. Si le navigateur bloque le stockage ou si le serveur ne répond pas correctement, le lecteur reste accessible.
+
+Les huit tests simulés sous Node.js ont réussi. L’enregistrement dans la base du projet reste à vérifier avec une vraie visite.
