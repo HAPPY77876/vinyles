@@ -72,7 +72,7 @@
         <h2>Comment exercer tes droits ?</h2>
         <p>Tu veux consulter ou corriger tes données, ou retirer un avis ou un souvenir
             tout en gardant ton compte ? Écris à l’équipe de Vinyland.</p>
-        <address><a href="mailto:happydagba5@gmail.com">happydagba5@gmail.com</a></address>
+        <address><a href="mailto:vinyland.sae301@gmail.com">vinyland.sae301@gmail.com</a></address>
         <p>Pour supprimer ton compte, ouvre ton espace personnel, choisis « Supprimer mon compte »
             et confirme avec ton mot de passe. <strong>La suppression est définitive.</strong>
             Elle efface aussi tes avis, tes souvenirs, tes notes, tes mentions « J’aime »

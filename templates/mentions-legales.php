@@ -4,7 +4,7 @@
  * Utilise uniquement les styles de charte.css. Les données personnelles et les cookies
  * sont détaillés sur la page RGPD de Matéo (/rgpd) : on n'y revient pas ici.
  */
-$contact = 'happydagba5@gmail.com'; // adresse de la responsable de la publication
+$contact = 'vinyland.sae301@gmail.com'; // adresse du projet
 ?>
 <article class="conteneur texte-long">
   <h1>Mentions légales</h1>
