@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use App\Api\CatalogueApi;
 use App\Api\DecouverteApi;
+use App\Api\VisiteApi;
 use App\Core\Auth;
 use App\Core\Router;
 
@@ -25,6 +26,14 @@ $router->get('/api/vitrine', [DecouverteApi::class, 'vitrine']);                
 $router->get('/api/surprise', [DecouverteApi::class, 'surprise']);               // F04
 $router->get('/api/recommandation', [DecouverteApi::class, 'recommandation']);   // F11
 $router->get('/api/recherche', [DecouverteApi::class, 'recherche']);             // F14
+
+// ---------------------------------------------------------------------
+// Visite et caisse (public, anonyme)
+// ---------------------------------------------------------------------
+
+$router->post('/api/visites', [VisiteApi::class, 'demarrer']);                         // F02, RG18
+$router->post('/api/visites/{jeton}/evenements', [VisiteApi::class, 'evenement']);    // RG18
+$router->get('/api/visites/{jeton}/recap', [VisiteApi::class, 'recap']);              // F12
 
 // ---------------------------------------------------------------------
 // Compte (F13)
