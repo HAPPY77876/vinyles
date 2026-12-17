@@ -82,12 +82,12 @@ $conseil ??= null; // la porte conseillée est ajoutée par le script, d'après 
 
   const bulle = document.querySelector('#conseil-vendeur');
 
-  // Humeur du visiteur : ?humeur=… dans l'adresse, sinon les réglages gardés par le comptoir
+  // Humeur du visiteur : ?humeur=… dans l'adresse, sinon les réglages gardés par le comptoir (vinyles_reglages)
   function humeurDuVisiteur() {
     const dansAdresse = new URLSearchParams(location.search).get('humeur');
     if (dansAdresse) return dansAdresse;
     try {
-      return JSON.parse(localStorage.getItem('reglages') || '{}').humeur_id ?? null;
+      return JSON.parse(localStorage.getItem('vinyles_reglages') || '{}')?.humeur ?? null;
     } catch (erreur) {
       return null;
     }
