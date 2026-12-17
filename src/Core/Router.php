@@ -64,6 +64,13 @@ final class Router
             : self::envoyer(['erreur' => 'Route inconnue'], 404);
     }
 
+    /** Données envoyées par le navigateur : JSON (fetch) ou formulaire classique. */
+    public static function corps(): array
+    {
+        $json = json_decode((string) file_get_contents('php://input'), true);
+        return is_array($json) ? $json : $_POST;
+    }
+
     /** Envoie un tableau en JSON avec le code HTTP voulu. */
     public static function envoyer(array $donnees, int $code = 200): void
     {

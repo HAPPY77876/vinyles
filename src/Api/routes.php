@@ -8,16 +8,43 @@ declare(strict_types=1);
  * @var App\Core\Router $router
  */
 
+use App\Core\Auth;
 use App\Core\Database;
 use App\Core\ErreurApi;
+use App\Core\Router;
 
-// Route de test provisoire : vérifie que l'API et la base répondent
+// ---------------------------------------------------------------------
+// Compte (F13)
+// ---------------------------------------------------------------------
+
+$router->post('/api/inscription', function (): array {
+    $d = Router::corps();
+    return ['utilisateur' => Auth::inscrire($d['pseudo'] ?? '', $d['email'] ?? '', $d['mot_de_passe'] ?? '')];
+});
+
+$router->post('/api/connexion', function (): array {
+    $d = Router::corps();
+    return ['utilisateur' => Auth::connecter($d['email'] ?? '', $d['mot_de_passe'] ?? '')];
+});
+
+$router->post('/api/deconnexion', function (): array {
+    Auth::deconnecter();
+    return ['ok' => true];
+});
+
+// Qui est connecté ? (barre du haut) : null pour un visiteur
+$router->get('/api/moi', function (): array {
+    $utilisateur = Auth::utilisateur();
+    return ['utilisateur' => $utilisateur !== null ? Auth::versPublic($utilisateur) : null];
+});
+
+// ---------------------------------------------------------------------
+// Routes de test provisoires (à retirer avant la PR)
+// ---------------------------------------------------------------------
+
 $router->get('/api/etat', function (): array {
     $pdo = Database::getInstance()->getConnexion();
-    return [
-        'etat'    => 'ok',
-        'disques' => (int) $pdo->query('SELECT COUNT(*) FROM album')->fetchColumn(),
-    ];
+    return ['etat' => 'ok', 'disques' => (int) $pdo->query('SELECT COUNT(*) FROM album')->fetchColumn()];
 });
 
 $router->get('/api/etat/{id}', function (array $p): array {
@@ -30,5 +57,4 @@ $router->get('/api/etat/{id}', function (array $p): array {
     return ['id' => (int) $p['id'], 'titre' => $titre];
 });
 
-// Test provisoire du jeton CSRF : un envoi (POST) n'est accepté qu'avec le jeton
 $router->post('/api/etat', fn(): array => ['etat' => 'envoi accepté']);
