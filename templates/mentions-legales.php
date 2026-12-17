@@ -40,4 +40,10 @@ $contact = 'happydagba5@gmail.com'; // adresse de la responsable de la publicati
       Site : <a href="https://www.alwaysdata.com">www.alwaysdata.com</a>
     </p>
   </section>
+
+  <section aria-labelledby="ml-contact">
+    <h2 id="ml-contact">Contact</h2>
+    <p>Pour toute question sur le site, écrivez à Happy Dagba, responsable de la publication :</p>
+    <address><a href="mailto:<?= htmlspecialchars($contact) ?>"><?= htmlspecialchars($contact) ?></a></address>
+  </section>
 </article>
