@@ -109,4 +109,14 @@ final class ContributionRepository
             'id'         => $contribution->getId(),
         ]);
     }
+
+    /** A4 : le nombre de contributions de chaque statut (onglets de la modération, menu du back-office). */
+    public function compterParStatut(): array
+    {
+        $compteurs = ['en_attente' => 0, 'validee' => 0, 'refusee' => 0];
+        foreach ($this->pdo->query('SELECT statut, COUNT(*) AS nombre FROM contribution GROUP BY statut') as $ligne) {
+            $compteurs[$ligne['statut']] = (int) $ligne['nombre'];
+        }
+        return $compteurs;
+    }
 }

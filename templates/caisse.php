@@ -1,6 +1,6 @@
 <?php
 // La caisse : récap de fin de visite
-// Les vraies valeurs viendront du récap de la visite (serveur), en attendant on affiche « – »
+// Les valeurs sont remplies par caisse.js avec le récap de la visite, « – » en attendant
 ?>
 
 <?php // Ticket de visite ?>
@@ -33,7 +33,7 @@
         <?php // Humeur ?>
         <div>
             <dt>Humeur</dt>
-            <dd>–</dd>
+            <dd id="recap-humeur">–</dd>
         </div>
         <?php // Titres dans le bac, avec le lien vers Mon bac ?>
         <div>
@@ -41,6 +41,9 @@
             <dd><a href="/mon-bac" aria-label="Voir mon bac">–</a></dd>
         </div>
     </dl>
+
+    <?php // Affiché par caisse.js quand le visiteur n'est pas passé par le comptoir ?>
+    <p id="ticket-sans-visite" class="ticket__phrase" hidden>Passe par le comptoir pour avoir ton ticket.</p>
 
     <?php // Conseil du vendeur : la carte sera remplie par le serveur ?>
     <h2>Le conseil du vendeur</h2>

@@ -1,1 +1,157 @@
-/* piece.css – styles de la page piece */
+/* piece.css – styles de la pièce (les bacs d'une porte) – Joris Maurin
+   Le décor est un rendu 3D (salle-<porte>-960/1920.webp) qui reste fixe derrière les bacs.
+   Les cartes .carte-album et le badge .badge--conseillee viennent de charte.css ;
+   les couleurs de la salle (--couleur-salle…) viennent de [data-porte] dans charte.css. */
+
+/* ---------------------------------------------------------------------
+   1. La pièce et son décor
+   --------------------------------------------------------------------- */
+.piece {
+  --couleur-focus: var(--creme);
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 64px);
+  padding: var(--espace-l) var(--espace-m) var(--espace-xl);
+  background: var(--brun-nuit); /* en attendant l'image, ou pour une porte sans rendu 3D */
+  color: var(--couleur-texte);
+  clip-path: inset(0); /* garde l'image fixe à l'intérieur de la pièce */
+}
+
+/* L'image reste fixe : les bacs défilent devant le décor, sans qu'il soit étiré */
+.piece__fond {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+/* Voile sombre : plus léger en haut pour voir la salle, plus fort en bas pour lire les bacs */
+.piece::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.45) 70%, rgb(0 0 0 / 0.65));
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   2. Le nom de la salle et le message
+   --------------------------------------------------------------------- */
+.piece h1 {
+  display: inline-block;
+  margin: 0 0 var(--espace-s);
+  padding: var(--espace-xs) var(--espace-m);
+  border-bottom: 4px solid var(--couleur-salle);
+  border-radius: var(--arrondi);
+  background: rgb(20 10 6 / 0.82);
+  color: var(--couleur-salle-texte);
+  font-size: var(--taille-xl);
+}
+
+#piece-message {
+  max-width: 40rem;
+  margin: 0 0 var(--espace-m);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi);
+  background: rgb(20 10 6 / 0.82);
+}
+
+/* Une fois les bacs affichés, bacs.js vide le message : on ne garde pas un pavé vide */
+#piece-message:empty {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
+   3. Les bacs : des caisses en bois posées au sol de la salle
+   --------------------------------------------------------------------- */
+.bacs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* 5 bacs : 3 + 2 centrés sur grand écran */
+  gap: var(--espace-xl) var(--espace-l);
+  max-width: 1200px;
+  margin: var(--espace-l) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bac {
+  position: relative;
+  flex: 1 1 100%;
+  padding: var(--espace-l) var(--espace-m) var(--espace-m);
+  border: 6px solid #3A2317;
+  border-top: 10px solid var(--couleur-salle);
+  border-radius: 10px;
+  /* planches de bois horizontales */
+  background:
+    repeating-linear-gradient(180deg, rgb(0 0 0 / 0) 0 46px, rgb(0 0 0 / 0.35) 46px 49px),
+    linear-gradient(180deg, #8A5A34, #6B4226);
+  box-shadow: 0 14px 24px rgb(0 0 0 / 0.45);
+  scroll-margin-top: var(--espace-xl);
+}
+
+/* L'étiquette du bac : le nom de l'artiste */
+.bac__artiste {
+  position: absolute;
+  top: -1.1em;
+  left: var(--espace-m);
+  margin: 0;
+  padding: var(--espace-xs) var(--espace-m);
+  border-left: 6px solid var(--couleur-salle);
+  border-radius: 6px;
+  background: var(--creme);
+  color: var(--brun-nuit);
+  font-size: var(--taille-m);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
+}
+
+/* Dans un bac, les cartes sont plus petites pour en voir plusieurs côte à côte */
+.bac .grille-cartes {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--espace-s);
+  margin: var(--espace-s) 0 0;
+}
+
+.bac .carte-album {
+  max-width: none;
+  background: rgb(20 10 6 / 0.88);
+}
+
+.bac .badge--conseillee {
+  align-self: flex-start;
+}
+
+/* Lien direct vers un bac (#bac-3, depuis la recherche) : le bac est mis en avant */
+.bac:target {
+  outline: 4px solid var(--couleur-salle);
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   4. Mise en page
+   --------------------------------------------------------------------- */
+@media (min-width: 700px) {
+  .bac {
+    flex-basis: 300px;
+    max-width: 380px;
+  }
+}
+
+/* Sur grand écran : on laisse voir la salle en haut, les bacs sont posés au sol, en ligne */
+@media (min-width: 1100px) {
+  .piece {
+    padding-top: var(--espace-xl);
+  }
+
+  .bacs {
+    margin-top: 18vh;
+  }
+}

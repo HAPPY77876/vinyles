@@ -28,17 +28,17 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
   <script>
     // Mode Écoute : cache l'histoire des disques (Matéo)
     try {
-      const r = JSON.parse(localStorage.getItem('reglages') || '{}');
+      const r = JSON.parse(localStorage.getItem('vinyles_reglages') || '{}');
       if (r.mode === 'ecoute') document.documentElement.classList.add('mode-ecoute');
     } catch (e) {}
   </script>
 </head>
-<body class="page-<?= htmlspecialchars($page) ?>">
+<body class="page-<?= htmlspecialchars($page) ?>"<?= App\Core\SpotifyClient::estConnecte() ? ' data-spotify-connecte="1"' : '' ?>>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
   <header class="barre-haut">
     <a href="/hall" class="logo">
-      <img src="/assets/img/logo.webp" alt="Vinyland, retour au hall">
+      <img src="/assets/img/logo.webp" alt="Vinyland, retour au hall" width="332" height="176">
     </a>
 
     <?php if ($avecReglages): ?>
@@ -50,8 +50,9 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
 
     <div class="recherche" role="search">
       <label for="recherche" class="visuellement-cache">Rechercher un artiste, un album</label>
-      <input id="recherche" type="search" placeholder="Rechercher un artiste, un album…"
-             autocomplete="off" aria-controls="resultats-recherche">
+        <input id="recherche" type="search" placeholder="Rechercher un artiste, un album…"
+            autocomplete="off" role="combobox" aria-expanded="false"
+             aria-autocomplete="list" aria-controls="resultats-recherche">
       <div id="resultats-recherche" hidden></div>
     </div>
 

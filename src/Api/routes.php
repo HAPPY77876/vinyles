@@ -13,6 +13,7 @@ use App\Api\CatalogueAdminApi;
 use App\Api\CatalogueApi;
 use App\Api\DecouverteApi;
 use App\Api\MembreApi;
+use App\Api\SpotifyApi;
 use App\Api\VisiteApi;
 use App\Core\Auth;
 use App\Core\Router;
@@ -82,6 +83,14 @@ $router->put('/api/moi/preferences', [MembreApi::class, 'preferences']);     // 
 $router->delete('/api/moi', [MembreApi::class, 'supprimerCompte']);          // CF5
 
 // ---------------------------------------------------------------------
+// Option Spotify (B08) : visiteurs, avec ou sans compte Vinyland
+// ---------------------------------------------------------------------
+
+$router->get('/api/spotify', [SpotifyApi::class, 'etat']);
+$router->post('/api/spotify/playlist', [SpotifyApi::class, 'ajouterPlaylist']);
+$router->post('/api/spotify/deconnexion', [SpotifyApi::class, 'deconnexion']);
+
+// ---------------------------------------------------------------------
 // Back-office (RG17 : chaque route vérifie le rôle admin)
 // ---------------------------------------------------------------------
 
@@ -89,6 +98,7 @@ $router->get('/api/admin/stats', [AdminApi::class, 'stats']);                   
 $router->get('/api/admin/contributions', [AdminApi::class, 'contributions']);          // A4
 $router->patch('/api/admin/contributions/{id}', [AdminApi::class, 'moderer']);         // A4, RG13
 $router->get('/api/admin/visites', [AdminApi::class, 'visites']);                      // A5
+$router->get('/api/admin/visites/{id}', [AdminApi::class, 'visite']);                 // A5
 
 $router->patch('/api/admin/albums/{id}/publication', [CatalogueAdminApi::class, 'publication']); // A3, RG15
 

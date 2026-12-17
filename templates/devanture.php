@@ -2,7 +2,7 @@
 <div class="devanture theme-sombre">
 
     <h1 class="enseigne">
-        <img src="/assets/img/logo.svg" alt="" width="420" height="219">
+        <img src="/assets/img/logo.webp" alt="" width="420" height="219">
         <span class="visuellement-cache">Vinyland</span>
     </h1>
 

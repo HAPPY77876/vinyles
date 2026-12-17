@@ -51,7 +51,7 @@ final class CatalogueAdminApi
                 'nom'        => ['type' => 'texte', 'max' => 100, 'requis' => true],
                 'biographie' => ['type' => 'texte', 'max' => 5000],
                 'numero_bac' => ['type' => 'entier', 'min' => 1, 'max' => 5, 'requis' => true], // RG02
-                'source'     => ['type' => 'url', 'max' => 255],
+                'source'     => ['type' => 'texte', 'max' => 255], // CF1 : ex. « Wikipédia – Future Nostalgia »
             ],
         ],
         'albums' => [
