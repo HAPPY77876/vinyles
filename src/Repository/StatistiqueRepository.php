@@ -27,6 +27,8 @@ final class StatistiqueRepository
             'visites'        => (int) $this->pdo->query('SELECT COUNT(*) FROM visite')->fetchColumn(),
             'visites_7_jours' => (int) $this->pdo->query('SELECT COUNT(*) FROM visite WHERE debut >= NOW() - INTERVAL 7 DAY')->fetchColumn(),
             'membres'        => (int) $this->pdo->query("SELECT COUNT(*) FROM utilisateur WHERE role = 'membre'")->fetchColumn(),
+            'likes'          => (int) $this->pdo->query('SELECT COUNT(*) FROM like_piste')->fetchColumn(),
+            'albums_en_bac'  => (int) $this->pdo->query('SELECT COUNT(*) FROM bac_album')->fetchColumn(),
             'avis_en_attente' => (int) $this->pdo->query("SELECT COUNT(*) FROM contribution WHERE statut = 'en_attente'")->fetchColumn(),
             'portes_plus_visitees' => $this->pdo->query(
                 "SELECT p.id, p.nom, p.couleur, COUNT(e.id) AS entrees
@@ -40,8 +42,8 @@ final class StatistiqueRepository
                   GROUP BY a.id ORDER BY ecoutes DESC, a.titre LIMIT $limite"
             )->fetchAll(),
             'albums_plus_dans_les_bacs' => $this->pdo->query(
-                "SELECT a.id, a.titre, COUNT(*) AS bacs
-                   FROM bac_album b JOIN album a ON a.id = b.album_id
+                "SELECT a.id, a.titre, a.pochette_url, r.nom AS artiste, COUNT(*) AS bacs
+                   FROM bac_album b JOIN album a ON a.id = b.album_id JOIN artiste r ON r.id = a.artiste_id
                   GROUP BY a.id ORDER BY bacs DESC, a.titre LIMIT $limite"
             )->fetchAll(),
             'notes_moyennes' => $this->pdo->query(
@@ -82,5 +84,31 @@ final class StatistiqueRepository
             'pieces'         => $ligne['pieces'] !== null ? explode(', ', $ligne['pieces']) : [],
             'albums_ecoutes' => (int) $ligne['albums_ecoutes'],
         ], $lignes);
+    }
+
+    /** A5 : le parcours d'une visite, événement par événement, avec le nom de la pièce ou du disque. */
+    public function detailVisite(int $id): ?array
+    {
+        $requete = $this->pdo->prepare(
+            'SELECT v.id, v.mode, v.temps, v.debut, v.fin, h.libelle AS humeur
+               FROM visite v JOIN humeur h ON h.id = v.humeur_id WHERE v.id = :id'
+        );
+        $requete->execute(['id' => $id]);
+        $visite = $requete->fetch();
+        if (!$visite) {
+            return null;
+        }
+        $requete = $this->pdo->prepare(
+            'SELECT e.type, e.date_heure, p.nom AS porte, a.titre AS album
+               FROM evenement e
+               LEFT JOIN porte p ON p.id = e.porte_id
+               LEFT JOIN album a ON a.id = e.album_id
+              WHERE e.visite_id = :id
+              ORDER BY e.date_heure, e.id'
+        );
+        $requete->execute(['id' => $id]);
+        $visite['id'] = (int) $visite['id'];
+        $visite['evenements'] = $requete->fetchAll();
+        return $visite;
     }
 }

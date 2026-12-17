@@ -98,6 +98,7 @@ $router->get('/api/admin/stats', [AdminApi::class, 'stats']);                   
 $router->get('/api/admin/contributions', [AdminApi::class, 'contributions']);          // A4
 $router->patch('/api/admin/contributions/{id}', [AdminApi::class, 'moderer']);         // A4, RG13
 $router->get('/api/admin/visites', [AdminApi::class, 'visites']);                      // A5
+$router->get('/api/admin/visites/{id}', [AdminApi::class, 'visite']);                 // A5
 
 $router->patch('/api/admin/albums/{id}/publication', [CatalogueAdminApi::class, 'publication']); // A3, RG15
 

@@ -48,10 +48,17 @@ if ($chemin === 'spotify/retour') {
 if ($chemin === 'admin' || str_starts_with($chemin, 'admin/')) {
     $pagesAdmin = [
         'admin'            => ['vue' => 'tableau-de-bord', 'titre' => 'Tableau de bord'], // A2
-        'admin/catalogue'  => ['vue' => 'catalogue',       'titre' => 'Catalogue'],       // A3
-        'admin/moderation' => ['vue' => 'moderation',      'titre' => 'Modération'],      // A4
+        'admin/portes'     => ['vue' => 'portes',          'titre' => 'Portes'],          // A3
+        'admin/artistes'   => ['vue' => 'artistes',        'titre' => 'Artistes'],        // A3
+        'admin/albums'     => ['vue' => 'albums',          'titre' => 'Albums'],          // A3
+        'admin/album'      => ['vue' => 'album',           'titre' => 'Album'],           // A3 : ajouter ou modifier
+        'admin/moderation' => ['vue' => 'moderation',      'titre' => 'Avis à modérer'],  // A4
         'admin/visites'    => ['vue' => 'visites',         'titre' => 'Visites'],         // A5
     ];
+    if ($chemin === 'admin/catalogue') {   // ancienne adresse
+        header('Location: /admin/albums');
+        exit;
+    }
     $utilisateur = App\Core\Auth::utilisateur();
 
     if (!isset($pagesAdmin[$chemin])) {
