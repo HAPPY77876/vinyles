@@ -73,4 +73,20 @@ final class UtilisateurRepository
         );
         $requete->execute(['id' => $id]);
     }
+
+    /** F02 : « Je connais la maison », réglages gardés dans le compte (null = pas de préférence). */
+    public function enregistrerPreferences(int $id, ?string $mode, ?int $humeurId, ?string $temps): void
+    {
+        $requete = $this->pdo->prepare(
+            'UPDATE utilisateur SET mode_prefere = :mode, humeur_preferee_id = :humeur, temps_prefere = :temps WHERE id = :id'
+        );
+        $requete->execute(['mode' => $mode, 'humeur' => $humeurId, 'temps' => $temps, 'id' => $id]);
+    }
+
+    /** CF5 : supprime le compte ; son bac, ses notes, ses likes et ses contributions partent avec (ON DELETE CASCADE). */
+    public function supprimer(int $id): void
+    {
+        $requete = $this->pdo->prepare('DELETE FROM utilisateur WHERE id = :id');
+        $requete->execute(['id' => $id]);
+    }
 }
