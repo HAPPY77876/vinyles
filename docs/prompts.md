@@ -147,6 +147,17 @@ Le formulaire utilise la fonction commune de l'API. Les quatre réponses ont ét
 j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêché les doubles envois. Le texte reste disponible après une erreur. Après un succès, le compteur revient à zéro et le bouton est désactivé.
  dev
 
+feature/rgpd
+## 17/12/2026, Matéo Sabadel, page RGPD (feature/rgpd)
+
+**Objectif** Expliquer aux visiteurs ce que Vinyland conserve et pourquoi.
+
+**Prompt résumé** Aide-moi à structurer la page avec un sommaire et à rédiger les six rubriques en tutoyant le visiteur. Vérifie les informations dans le code et signale les points à confirmer.
+
+**Résultat** ChatGPT a proposé la structure HTML et les textes. Le contenu de la page, testé séparément du bandeau commun, a passé la validation W3C.
+
+**Modifications** J'ai ensuite reformulé les titres et les textes en questions et ajouté des exemples de visite et un lien de retour au sommaire.
+
 
 ## 17/12/2026 – Annah Chantemesse – Bacs de la pièce (bacs.js)
 
@@ -164,3 +175,4 @@ j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêch
 - Lien vers la fiche du disque construit avec /musique?album=ID, car la réponse n'a pas de champ lien.
 
 **Ce que j'ai appris :** import * as api, dataset, createElement, append, forEach, l'opérateur ??, lire une réponse JSON d'API dans le navigateur, réparer MySQL dans XAMPP et recréer la base, travailler à deux sur la même branche (git pull avant git push).
+dev
