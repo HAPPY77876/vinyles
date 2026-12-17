@@ -9,6 +9,7 @@ declare(strict_types=1);
  */
 
 use App\Api\CatalogueApi;
+use App\Api\DecouverteApi;
 use App\Core\Auth;
 use App\Core\Router;
 
@@ -19,6 +20,11 @@ use App\Core\Router;
 $router->get('/api/portes', [CatalogueApi::class, 'portes']);            // F03
 $router->get('/api/portes/{slug}/bacs', [CatalogueApi::class, 'bacs']);  // F05
 $router->get('/api/albums/{id}', [CatalogueApi::class, 'album']);        // F06
+
+$router->get('/api/vitrine', [DecouverteApi::class, 'vitrine']);                 // F01
+$router->get('/api/surprise', [DecouverteApi::class, 'surprise']);               // F04
+$router->get('/api/recommandation', [DecouverteApi::class, 'recommandation']);   // F11
+$router->get('/api/recherche', [DecouverteApi::class, 'recherche']);             // F14
 
 // ---------------------------------------------------------------------
 // Compte (F13)
