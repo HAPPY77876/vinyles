@@ -34,4 +34,17 @@ final class ArtisteRepository
         $ligne = $requete->fetch();
         return $ligne ? Artiste::depuisLigne($ligne) : null;
     }
+
+    /** @return Artiste[] les artistes des portes publiées dont le nom contient le texte (F14) */
+    public function rechercher(string $texte, int $limite = 5): array
+    {
+        $requete = $this->pdo->prepare('
+            SELECT r.* FROM artiste r
+              JOIN porte p ON p.id = r.porte_id AND p.publiee = TRUE
+             WHERE r.nom LIKE :texte
+             ORDER BY r.nom
+             LIMIT ' . max(1, $limite));
+        $requete->execute(['texte' => '%' . AlbumRepository::echapperLike($texte) . '%']);
+        return array_map([Artiste::class, 'depuisLigne'], $requete->fetchAll());
+    }
 }
