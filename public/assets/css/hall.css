@@ -29,6 +29,27 @@
   object-position: 50% 45%;
 }
 
+/* Sur grand écran, les portes restent sur le mur du fond, entre les bacs et le comptoir */
+@media (min-width: 1200px) {
+  .portes {
+    max-width: min(1100px, 74vw);
+  }
+}
+
+/* Sur mobile, la page est haute : l'image reste fixe derrière les portes qui défilent,
+   au lieu d'être étirée sur toute la hauteur (le clip-path la garde à l'intérieur du hall). */
+@media (max-width: 899px) {
+  .hall {
+    clip-path: inset(0);
+  }
+
+  .hall__fond {
+    position: fixed;
+    height: 100vh;
+    object-position: 50% 60%;
+  }
+}
+
 /* Un léger voile sombre en haut, pour que le titre et la bulle restent bien lisibles */
 .hall::before {
   content: "";
