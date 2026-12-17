@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 use App\Api\CatalogueApi;
 use App\Api\DecouverteApi;
+use App\Api\MembreApi;
 use App\Api\VisiteApi;
 use App\Core\Auth;
 use App\Core\Router;
@@ -59,3 +60,21 @@ $router->get('/api/moi', function (): array {
     $utilisateur = Auth::utilisateur();
     return ['utilisateur' => $utilisateur !== null ? Auth::versPublic($utilisateur) : null];
 });
+
+// ---------------------------------------------------------------------
+// Membres connectés (RG01 : 401 sinon)
+// ---------------------------------------------------------------------
+
+$router->get('/api/bac', [MembreApi::class, 'lireBac']);                     // F07
+$router->post('/api/bac', [MembreApi::class, 'ajouterAuBac']);               // F07, RG10
+$router->delete('/api/bac', [MembreApi::class, 'retirerDuBac']);             // F07
+$router->post('/api/bac/fusion', [MembreApi::class, 'fusionnerBac']);        // RG10
+
+$router->put('/api/albums/{id}/note', [MembreApi::class, 'noter']);          // F08, RG11
+$router->post('/api/pistes/{id}/like', [MembreApi::class, 'liker']);         // F09, RG20
+
+$router->post('/api/contributions', [MembreApi::class, 'contribuer']);       // F10, RG12, RG14
+$router->get('/api/moi/contributions', [MembreApi::class, 'mesContributions']); // F13, RG13
+
+$router->put('/api/moi/preferences', [MembreApi::class, 'preferences']);     // F02
+$router->delete('/api/moi', [MembreApi::class, 'supprimerCompte']);          // CF5

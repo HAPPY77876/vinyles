@@ -71,7 +71,7 @@ export const inscription            = (pseudo, email, motDePasse) => appeler('PO
 export const connexion              = (email, motDePasse)         => appeler('POST', '/api/connexion', { email, mot_de_passe: motDePasse });
 export const deconnexion            = ()                          => appeler('POST', '/api/deconnexion');
 export const enregistrerPreferences = (preferences)               => appeler('PUT', '/api/moi/preferences', preferences); // { mode, humeur_id, temps }
-export const supprimerCompte        = ()                          => appeler('DELETE', '/api/moi');
+export const supprimerCompte        = (motDePasse)                => appeler('DELETE', '/api/moi', { mot_de_passe: motDePasse }); // CF5
 
 // ---------------------------------------------------------------------
 // Membre : bac, note, like, avis (RG01 : un compte est demandé)
@@ -79,6 +79,7 @@ export const supprimerCompte        = ()                          => appeler('DE
 export const lireBac             = ()                       => appeler('GET', '/api/bac');                                                  // F07
 export const ajouterAuBac        = (albumId)                => appeler('POST', '/api/bac', { album_id: albumId });
 export const retirerDuBac        = (albumId)                => appeler('DELETE', '/api/bac', { album_id: albumId });
+export const fusionnerBac        = (albumIds)               => appeler('POST', '/api/bac/fusion', { album_ids: albumIds });                 // RG10 : à la connexion
 export const noter               = (albumId, valeur)        => appeler('PUT', `/api/albums/${albumId}/note`, { valeur });                   // F08
 export const likerPiste          = (pisteId)                => appeler('POST', `/api/pistes/${pisteId}/like`);                              // F09
 export const envoyerContribution = (albumId, type, texte)   => appeler('POST', '/api/contributions', { album_id: albumId, type, texte });   // F10
