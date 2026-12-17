@@ -50,6 +50,9 @@ final class Router
                 self::envoyer(($route['action'])($parametres) ?? ['ok' => true]);
             } catch (ErreurApi $erreur) {
                 self::envoyer(['erreur' => $erreur->getMessage()], $erreur->getCode() ?: 400);
+            } catch (\DomainException $erreur) {
+                // Règle de gestion non respectée dans une classe métier (ex. note de 6) : 422
+                self::envoyer(['erreur' => $erreur->getMessage()], 422);
             } catch (\Throwable $erreur) {
                 // Le détail reste dans le journal du serveur, jamais envoyé au visiteur
                 error_log((string) $erreur);

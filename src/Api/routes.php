@@ -8,8 +8,17 @@ declare(strict_types=1);
  * @var App\Core\Router $router
  */
 
+use App\Api\CatalogueApi;
 use App\Core\Auth;
 use App\Core\Router;
+
+// ---------------------------------------------------------------------
+// Catalogue (public)
+// ---------------------------------------------------------------------
+
+$router->get('/api/portes', [CatalogueApi::class, 'portes']);            // F03
+$router->get('/api/portes/{slug}/bacs', [CatalogueApi::class, 'bacs']);  // F05
+$router->get('/api/albums/{id}', [CatalogueApi::class, 'album']);        // F06
 
 // ---------------------------------------------------------------------
 // Compte (F13)
