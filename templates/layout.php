@@ -38,7 +38,7 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
 
   <header class="barre-haut">
     <a href="/hall" class="logo">
-      <img src="/assets/img/logo.webp" alt="Vinyland, retour au hall">
+      <img src="/assets/img/logo.webp" alt="Vinyland, retour au hall" width="332" height="176">
     </a>
 
     <?php if ($avecReglages): ?>
@@ -50,8 +50,9 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
 
     <div class="recherche" role="search">
       <label for="recherche" class="visuellement-cache">Rechercher un artiste, un album</label>
-      <input id="recherche" type="search" placeholder="Rechercher un artiste, un album…"
-             autocomplete="off" aria-controls="resultats-recherche">
+        <input id="recherche" type="search" placeholder="Rechercher un artiste, un album…"
+            autocomplete="off" role="combobox" aria-expanded="false"
+             aria-autocomplete="list" aria-controls="resultats-recherche">
       <div id="resultats-recherche" hidden></div>
     </div>
 
