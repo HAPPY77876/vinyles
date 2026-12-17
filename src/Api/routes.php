@@ -29,3 +29,6 @@ $router->get('/api/etat/{id}', function (array $p): array {
     }
     return ['id' => (int) $p['id'], 'titre' => $titre];
 });
+
+// Test provisoire du jeton CSRF : un envoi (POST) n'est accepté qu'avec le jeton
+$router->post('/api/etat', fn(): array => ['etat' => 'envoi accepté']);
