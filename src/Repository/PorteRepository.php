@@ -41,4 +41,12 @@ final class PorteRepository
         $ligne = $requete->fetch();
         return $ligne ? Porte::depuisLigne($ligne) : null;
     }
+
+    /** @return Porte[] les portes publiées dont le nom contient le texte (F14) */
+    public function rechercher(string $texte, int $limite = 5): array
+    {
+        $requete = $this->pdo->prepare('SELECT * FROM porte WHERE publiee = TRUE AND nom LIKE :texte ORDER BY ordre LIMIT ' . max(1, $limite));
+        $requete->execute(['texte' => '%' . AlbumRepository::echapperLike($texte) . '%']);
+        return array_map([Porte::class, 'depuisLigne'], $requete->fetchAll());
+    }
 }
