@@ -148,3 +148,63 @@
   font-size: var(--taille-s);
   color: var(--couleur-texte-doux);
 }
+
+/* --- Modération (A4) ---------------------------------------------------- */
+
+.admin-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-bottom: var(--espace-m);
+}
+
+.admin-onglets [aria-pressed="true"] {
+  background: var(--couleur-texte);
+  color: var(--couleur-fond);
+}
+
+#moderation-liste {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.admin-contribution {
+  padding: var(--espace-m);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--arrondi);
+  background: var(--couleur-fond-carte);
+}
+
+.admin-contribution__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-s);
+}
+
+.admin-contribution__entete h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.admin-contribution__texte {
+  margin: var(--espace-s) 0;
+  padding-left: var(--espace-m);
+  border-left: 4px solid var(--couleur-accent);
+}
+
+.admin-contribution__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+}
+
+.admin-refus {
+  display: grid;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
+}
+
+.admin-refus[hidden] {
+  display: none;
+}

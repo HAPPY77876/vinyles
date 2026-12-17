@@ -127,7 +127,140 @@ async function tableauDeBord() {
 }
 
 // ---------------------------------------------------------------------
+// Modération (A4, RG13) : valider, ou refuser avec un motif, sans recharger la page
+// ---------------------------------------------------------------------
+
+const LIBELLES_STATUT = { en_attente: 'En attente', validee: 'Validée', refusee: 'Refusée' };
+const CLASSES_STATUT = { en_attente: 'badge--attente', validee: 'badge--valide', refusee: 'badge--refuse' };
+
+function dateLisible(date) {
+    return date ? new Date(date.replace(' ', 'T')).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '–';
+}
+
+async function moderation() {
+    const liste = document.querySelector('#moderation-liste');
+    const message = document.querySelector('#moderation-message');
+    const onglets = document.querySelectorAll('.admin-onglets button');
+    let statutAffiche = 'en_attente';
+
+    function annoncer(texte, erreur = false) {
+        message.className = erreur ? 'message-erreur' : 'message-succes';
+        message.textContent = texte;
+    }
+
+    function carte(contribution) {
+        const article = creer('article', '', { class: 'admin-contribution', 'aria-labelledby': 'contribution-' + contribution.id });
+        const entete = creer('header', '', { class: 'admin-contribution__entete' });
+        entete.append(
+            creer('h2', (contribution.type === 'souvenir' ? 'Souvenir' : 'Avis') + ' sur « ' + contribution.album_titre + ' »', { id: 'contribution-' + contribution.id }),
+            creer('span', LIBELLES_STATUT[contribution.statut], { class: 'badge ' + CLASSES_STATUT[contribution.statut] }),
+        );
+        article.append(
+            entete,
+            creer('p', 'Par ' + contribution.auteur + ', le ' + dateLisible(contribution.date_creation), { class: 'texte-petit' }),
+            creer('blockquote', contribution.texte, { class: 'admin-contribution__texte' }),
+        );
+        if (contribution.statut === 'refusee' && contribution.motif_refus) {
+            article.append(creer('p', 'Motif du refus : ' + contribution.motif_refus, { class: 'texte-petit' }));
+        }
+        if (contribution.statut !== 'en_attente') return article;
+
+        // Les actions : valider tout de suite, ou ouvrir le champ du motif pour refuser
+        const actions = creer('div', '', { class: 'admin-contribution__actions' });
+        const valider = creer('button', 'Valider', { type: 'button', class: 'btn' });
+        const refuser = creer('button', 'Refuser…', { type: 'button', class: 'btn-secondaire', 'aria-expanded': 'false' });
+        actions.append(valider, refuser);
+
+        const formRefus = creer('form', '', { class: 'admin-refus', hidden: '', novalidate: '' });
+        const idMotif = 'motif-' + contribution.id;
+        formRefus.append(
+            creer('label', 'Motif du refus (visible par l\'auteur)', { for: idMotif }),
+            creer('textarea', '', { id: idMotif, rows: '2', maxlength: '255', required: '' }),
+            creer('button', 'Confirmer le refus', { type: 'submit', class: 'btn' }),
+        );
+        article.append(actions, formRefus);
+
+        async function decider(action, motif) {
+            for (const bouton of article.querySelectorAll('button')) bouton.disabled = true;
+            try {
+                if (action === 'valider') await api.adminValider(contribution.id);
+                else await api.adminRefuser(contribution.id, motif);
+                annoncer(action === 'valider'
+                    ? 'Contribution validée : elle est maintenant visible sur la fiche du disque.'
+                    : 'Contribution refusée : l\'auteur verra le motif dans son espace.');
+                article.remove();
+                if (!liste.querySelector('.admin-contribution')) liste.append(creer('p', 'Plus rien à modérer.', { class: 'admin-vide' }));
+            } catch (erreur) {
+                annoncer(erreur.message, true);
+                for (const bouton of article.querySelectorAll('button')) bouton.disabled = false;
+            }
+        }
+
+        valider.addEventListener('click', () => decider('valider'));
+        refuser.addEventListener('click', () => {
+            formRefus.hidden = !formRefus.hidden;
+            refuser.setAttribute('aria-expanded', String(!formRefus.hidden));
+            if (!formRefus.hidden) formRefus.querySelector('textarea').focus();
+        });
+        formRefus.addEventListener('submit', (evenement) => {
+            evenement.preventDefault();
+            const motif = formRefus.querySelector('textarea').value.trim();
+            if (motif === '') {
+                annoncer('Écris le motif du refus : l\'auteur doit savoir pourquoi (RG13).', true);
+                formRefus.querySelector('textarea').focus();
+                return;
+            }
+            decider('refuser', motif);
+        });
+        return article;
+    }
+
+    async function charger(statut) {
+        statutAffiche = statut;
+        for (const onglet of onglets) onglet.setAttribute('aria-pressed', String(onglet.dataset.statut === statut));
+        liste.replaceChildren(creer('p', 'Chargement…'));
+        try {
+            const { contributions } = await api.adminContributions(statut);
+            liste.replaceChildren(...(contributions.length
+                ? contributions.map(carte)
+                : [creer('p', statut === 'en_attente' ? 'Rien à modérer pour le moment.' : 'Aucune contribution ici.', { class: 'admin-vide' })]));
+        } catch (erreur) {
+            afficherErreur(liste, erreur);
+        }
+    }
+
+    for (const onglet of onglets) onglet.addEventListener('click', () => { message.textContent = ''; charger(onglet.dataset.statut); });
+    charger(statutAffiche);
+}
+
+// ---------------------------------------------------------------------
+// Visites (A5, RG18) : anonymes, sans lien avec un compte (CF5)
+// ---------------------------------------------------------------------
+
+const LIBELLES = { ecoute: 'Écoute', curieux: 'Curieux', rapide: 'Rapide', flanerie: 'Flânerie' };
+
+async function visites() {
+    const zone = document.querySelector('#visites');
+    try {
+        const { visites } = await api.adminVisites();
+        zone.replaceChildren(tableau(
+            visites.length + ' visite' + (visites.length > 1 ? 's' : ''),
+            ['Début', 'Mode', 'Humeur', 'Temps', 'Pièces vues', 'Disques écoutés', 'Passage à la caisse'],
+            visites.map((v) => [
+                dateLisible(v.debut), LIBELLES[v.mode], v.humeur, LIBELLES[v.temps],
+                v.pieces.length ? v.pieces.join(', ') : 'Aucune', v.albums_ecoutes, v.fin ? dateLisible(v.fin) : 'Non',
+            ]),
+            'Aucune visite enregistrée pour le moment.',
+        ));
+    } catch (erreur) {
+        afficherErreur(zone, erreur);
+    }
+}
+
+// ---------------------------------------------------------------------
 // Chaque page lance sa partie
 // ---------------------------------------------------------------------
 
 if (vue === 'tableau-de-bord') tableauDeBord();
+if (vue === 'moderation') moderation();
+if (vue === 'visites') visites();
