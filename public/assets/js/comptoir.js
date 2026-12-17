@@ -2,6 +2,7 @@
 
 import { demarrerVisite } from './api.js';
 const CLE = 'vinyles_reglages';
+const CLE_VISITE = 'vinyles_visite';
 export function lireReglages() {
     try {
         return JSON.parse(localStorage.getItem(CLE));
@@ -20,11 +21,12 @@ export function enregistrerReglages(reglages) {
 
 async function allerAuHall(reglages) {
     try {
-        await demarrerVisite({
+        const { visite } = await demarrerVisite({
             mode: reglages.mode,
             humeur_id: Number(reglages.humeur),
             temps: reglages.temps,
         });
+        sessionStorage.setItem(CLE_VISITE, visite.jeton);
     } catch (erreur) {
         console.warn('Visite non enregistrée :', erreur.message);
     }
