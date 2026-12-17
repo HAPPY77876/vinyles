@@ -147,6 +147,7 @@ Le formulaire utilise la fonction commune de l'API. Les quatre réponses ont ét
 j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêché les doubles envois. Le texte reste disponible après une erreur. Après un succès, le compteur revient à zéro et le bouton est désactivé.
  dev
 
+feature/rgpd
 ## 17/12/2026, Matéo Sabadel, page RGPD (feature/rgpd)
 
 **Objectif** Expliquer aux visiteurs ce que Vinyland conserve et pourquoi.
@@ -156,3 +157,22 @@ j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêch
 **Résultat** ChatGPT a proposé la structure HTML et les textes. Le contenu de la page, testé séparément du bandeau commun, a passé la validation W3C.
 
 **Modifications** J'ai ensuite reformulé les titres et les textes en questions et ajouté des exemples de visite et un lien de retour au sommaire.
+
+
+## 17/12/2026 – Annah Chantemesse – Bacs de la pièce (bacs.js)
+
+**Objectif :** coder public/assets/js/bacs.js (issue #34, avec Joris) en comprenant chaque ligne : remplir les bacs d'une pièce avec l'API, selon l'humeur et le temps du visiteur, et enregistrer l'entrée dans la pièce.
+
+**Prompt utilisé :** même prompt de guidage pas à pas que pour le comptoir (une seule étape à la fois, 10 lignes maximum, chaque ligne expliquée, arrêt et attente de ma réponse), appliqué à la branche feature/piece et au fichier bacs.js, en suivant le plan commun d'Happy (structure HTML de piece.php, classes bac, bac__artiste, grille-cartes, carte-album) et la fonction api.bacs() de api.js.
+
+**Ce que j'ai gardé :**
+- Lecture de la porte avec dataset (data-porte, data-porte-id) et des réglages du comptoir dans localStorage (vinyles_reglages), avec un objet vide si le visiteur n'est pas passé par le comptoir.
+- Lecture de la réponse de l'API directement dans le navigateur (/api/portes/rock/bacs?humeur=4&temps=flanerie) avant d'écrire le code.
+- Trois fonctions : creerCarte(album), creerBac(bac) et chargerBacs(), avec forEach pour fabriquer chaque bac et chaque carte.
+- textContent pour écrire les titres et les noms (sécurité contre le XSS), alt="" et loading="lazy" sur les pochettes.
+- Badge « Conseillé » seulement si conseille: true (visite rapide, RG05) ; message d'erreur si l'API ne répond pas.
+- Événement entree_piece envoyé seulement si le jeton vinyles_visite existe (if (jeton)).
+- Lien vers la fiche du disque construit avec /musique?album=ID, car la réponse n'a pas de champ lien.
+
+**Ce que j'ai appris :** import * as api, dataset, createElement, append, forEach, l'opérateur ??, lire une réponse JSON d'API dans le navigateur, réparer MySQL dans XAMPP et recréer la base, travailler à deux sur la même branche (git pull avant git push).
+dev

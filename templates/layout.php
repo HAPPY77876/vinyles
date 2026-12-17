@@ -28,7 +28,7 @@ $feuilles = array_unique(['charte', 'recherche', 'spotify', 'comptoir', 'mon-bac
   <script>
     // Mode Écoute : cache l'histoire des disques (Matéo)
     try {
-      const r = JSON.parse(localStorage.getItem('reglages') || '{}');
+      const r = JSON.parse(localStorage.getItem('vinyles_reglages') || '{}');
       if (r.mode === 'ecoute') document.documentElement.classList.add('mode-ecoute');
     } catch (e) {}
   </script>
