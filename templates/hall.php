@@ -7,13 +7,18 @@
  *
  * Le visiteur choisit sa porte. La porte conseillée selon son humeur est mise en avant
  * (classe .porte--conseillee + badge), sans bloquer les autres portes (RG05).
- * La porte Surprise mène vers un album au hasard dans une autre porte (RG08) :
- * son lien sera branché sur GET /api/surprise.
+ * La porte Surprise mène vers un album au hasard dans une autre porte (RG08).
  *
- * Contenu d'exemple : $portes et $conseil seront remplacés par les vraies données (porte, humeur).
+ * Le script en bas de page (module, api.js) :
+ * - demande les portes à l'API avec l'humeur du visiteur (GET /api/portes?humeur=…)
+ *   et met en avant la porte conseillée ;
+ * - branche la porte Surprise sur GET /api/surprise et ouvre le disque tiré au hasard.
+ * Sans JavaScript, les portes restent de simples liens vers /piece?porte=….
+ *
+ * $portes : les 4 portes affichées au chargement (mêmes slugs que la table porte).
  *
  * @var array<int, array{slug:string, nom:string, accroche:string}>|null $portes
- * @var string|null $conseil  slug de la porte conseillée pour l'humeur du visiteur
+ * @var string|null $conseil  slug de la porte conseillée, si on le connaît déjà côté serveur
  */
 $portes ??= [
     ['slug' => 'pop',     'nom' => 'Pop',     'accroche' => 'Boule disco et refrains'],
@@ -21,7 +26,7 @@ $portes ??= [
     ['slug' => 'electro', 'nom' => 'Électro', 'accroche' => 'Néons et lasers'],
     ['slug' => 'rap',     'nom' => 'Rap',     'accroche' => 'Béton et graffitis'],
 ];
-$conseil ??= 'electro'; // exemple : humeur « se poser »
+$conseil ??= null; // la porte conseillée est ajoutée par le script, d'après l'humeur du visiteur
 ?>
 <section class="hall theme-sombre" aria-labelledby="hall-titre">
   <!-- Décor du hall : rendu 3D Blender, purement décoratif (alt vide). Les portes restent en HTML par-dessus. -->
@@ -34,7 +39,7 @@ $conseil ??= 'electro'; // exemple : humeur « se poser »
     <h1 id="hall-titre">Le hall</h1>
     <div class="bulle-vendeur">
       <span class="bulle-vendeur__avatar" aria-hidden="true"></span>
-      <p class="bulle-vendeur__texte" id="conseil-vendeur">Pour ton humeur, je te conseille cette porte.</p>
+      <p class="bulle-vendeur__texte" id="conseil-vendeur" aria-live="polite">Choisis ta porte, ou laisse-toi surprendre.</p>
     </div>
   </div>
 
@@ -71,3 +76,50 @@ $conseil ??= 'electro'; // exemple : humeur « se poser »
     </li>
   </ul>
 </section>
+
+<script type="module">
+  import * as api from '/assets/js/api.js';
+
+  const bulle = document.querySelector('#conseil-vendeur');
+
+  // Humeur du visiteur : ?humeur=… dans l'adresse, sinon les réglages gardés par le comptoir
+  function humeurDuVisiteur() {
+    const dansAdresse = new URLSearchParams(location.search).get('humeur');
+    if (dansAdresse) return dansAdresse;
+    try {
+      return JSON.parse(localStorage.getItem('reglages') || '{}').humeur_id ?? null;
+    } catch (erreur) {
+      return null;
+    }
+  }
+
+  // F03, RG05 : la porte conseillée est mise en avant, les autres restent ouvertes
+  async function montrerPorteConseillee() {
+    const humeur = humeurDuVisiteur();
+    if (!humeur) return;
+    try {
+      const { portes, porte_conseillee_id: idConseillee } = await api.portes(humeur);
+      const conseillee = portes.find((porte) => porte.id === idConseillee);
+      if (!conseillee) return;
+      document.querySelectorAll('#portes .porte').forEach((li) => {
+        li.classList.toggle('porte--conseillee', li.dataset.porte === conseillee.slug);
+      });
+      bulle.textContent = `Pour ton humeur, je te conseille la porte ${conseillee.nom}.`;
+    } catch (erreur) {
+      // sans conseil, le hall reste utilisable : toutes les portes sont des liens
+    }
+  }
+
+  // F04, RG08 : un disque au hasard
+  document.querySelector('#porte-surprise').addEventListener('click', async (evenement) => {
+    evenement.preventDefault();
+    try {
+      const { album } = await api.surprise();
+      location.href = album.lien;
+    } catch (erreur) {
+      bulle.textContent = erreur.message;
+    }
+  });
+
+  montrerPorteConseillee();
+</script>
