@@ -1,6 +1,10 @@
 <?php // Vue : devanture ?>
 <div class="devanture theme-sombre">
 
+    <img class="devanture__fond" src="/assets/img/decors/devanture-1920.webp"
+        srcset="/assets/img/decors/devanture-960.webp 960w, /assets/img/decors/devanture-1920.webp 1920w" sizes="100vw"
+        width="1920" height="1080" alt="">
+
     <h1 class="enseigne">
         <img src="/assets/img/logo.webp" alt="" width="420" height="219">
         <span class="visuellement-cache">Vinyland</span>

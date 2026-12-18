@@ -8,6 +8,30 @@
     padding: 1.5rem 1rem 2.5rem;
     background-color: var(--brun-nuit, #1b100a);
     color: var(--creme, #fcf1de);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.devanture__fond {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 1023px) {
+    .devanture {
+        clip-path: inset(0);
+    }
+
+    .devanture__fond {
+        position: fixed;
+        height: 100vh;
+    }
 }
 
 .enseigne {
@@ -63,7 +87,7 @@
 
 @media (min-width: 1024px) {
     .devanture {
-        grid-template-columns: 1fr 1fr 360px;
+        grid-template-columns: minmax(0, 1fr) auto minmax(300px, 1fr);
         grid-template-areas:
             ".       enseigne vitrine"
             ".       entrer   vitrine"
@@ -73,6 +97,7 @@
 
     .enseigne {
         grid-area: enseigne;
+        margin-top: 12vh;
     }
 
     .points {
@@ -89,6 +114,8 @@
     .vitrine {
         grid-area: vitrine;
         align-self: start;
+        justify-self: end;
+        max-width: 360px;
     }
 
     #vitrine {
