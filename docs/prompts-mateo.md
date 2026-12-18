@@ -824,3 +824,67 @@ Les tests automatisés ont utilisé l’API PHP avec une base locale isolée et 
 ### Ce qu'on a modifié
 
 j'ai remplacé les simulations dans compte.js par les appels à l’API. Le bouton est désactivé pendant l’envoi pour éviter un double clic. En cas d’échec, le formulaire affiche le message du serveur. Dans compte.php, j'ai retiré les anciennes adresses d’envoi, les champs CSRF redondants et la liste des avis déjà présente dans Mon bac.
+
+## Matéo Sabadel : Prompt n°8 "Suppression du compte (CF5)"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Permettre à un membre de supprimer son compte après vérification de son mot de passe.
+
+### Texte du prompt
+
+On continue sur l'espace personnel de Vinyland.
+
+J'ai déjà relié la connexion, l'inscription et la
+déconnexion à l'API. Je voudrais maintenant terminer
+la suppression du compte en respectant la contrainte CF5
+et les dernières consignes de Happy sur ma PR #49.
+
+J'ai déjà réalisé une fenêtre de confirmation pour éviter
+les suppressions accidentelles.
+
+Ajoute dans cette fenêtre un champ obligatoire demandant
+le mot de passe de l'utilisateur.
+
+Pour supprimer le compte, utilise la fonction existante :
+await api.supprimerCompte(motDePasse)
+
+Si le mot de passe est incorrect, affiche le message
+renvoyé par le serveur avec erreur.message et conserve
+la fenêtre ouverte.
+
+Si la suppression réussit, recharge la page avec
+location.reload().
+
+L'utilisateur doit pouvoir annuler la suppression avec
+le bouton Annuler ou la touche Échap.
+
+Respecte les contraintes suivantes :
+
+- Modifie uniquement compte.php et compte.js.
+- Conserve la mise en forme existante.
+- Réutilise la fenêtre de confirmation déjà créée.
+- Respecte la navigation au clavier et la gestion du focus.
+- Vide le champ du mot de passe à la fermeture.
+- Ne conserve aucun mot de passe dans le navigateur.
+- Empêche les doubles envois.
+- Ne modifie pas l'API ni les fichiers du groupe.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, utilise les méthodes étudiées en BUT
+MMI et privilégie un code simple et compréhensible.
+
+Explique-moi les modifications réalisées et vérifie
+le fonctionnement avec un compte temporaire de test.
+
+### Résultat obtenu
+
+Dans le navigateur, après inscription sur une copie locale, le pseudo apparaît dans le bandeau. Annuler et Échap ferment la confirmation et ramènent le focus sur « Supprimer mon compte ». À la réouverture, le champ est vide.
+
+Les tests automatisés avec l’API PHP et une base isolée ont confirmé qu’un mauvais mot de passe laisse le compte actif. Avec le bon mot de passe, le compte est supprimé et une nouvelle connexion échoue.
+
+### Ce qu'on a modifié
+
+Dans compte.php, j'ai ajouté le champ obligatoire dans la fenêtre existante. Dans compte.js, j'ai remplacé la simulation par un appel à l’API. Pendant l’envoi, on bloque les doubles clics et l’annulation. En cas d’erreur, la fenêtre reste ouverte et affiche le message du serveur.

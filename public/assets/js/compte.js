@@ -105,6 +105,39 @@ function preparerCompte() {
     const deconnexion = panneauCompte.querySelector('#deconnexion');
     deconnexion.addEventListener('click', () => envoyer(deconnexion, api.deconnexion, statut));
 
+    const suppression = panneauCompte.querySelector('#confirmation-suppression');
+    const formulaireSuppression = panneauCompte.querySelector('#form-suppression');
+    const confirmer = panneauCompte.querySelector('#confirmer-suppression');
+    const annuler = panneauCompte.querySelector('#annuler-suppression');
+    const erreurSuppression = panneauCompte.querySelector('#erreur-suppression');
+
+    panneauCompte.querySelector('#supprimer-compte').addEventListener('click', () => suppression.showModal());
+    annuler.addEventListener('click', () => suppression.close());
+
+    // Annuler et Échap ferment la fenêtre et effacent la saisie.
+    suppression.addEventListener('close', () => {
+        formulaireSuppression.reset();
+        erreurSuppression.textContent = '';
+    });
+
+    // Une demande déjà transmise ne peut plus être annulée.
+    suppression.addEventListener('cancel', event => {
+        if (confirmer.disabled) event.preventDefault();
+    });
+
+    formulaireSuppression.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (confirmer.disabled) return;
+        const champ = formulaireSuppression.elements.mot_de_passe;
+        annuler.disabled = true;
+        await envoyer(confirmer, () => api.supprimerCompte(champ.value), erreurSuppression);
+        annuler.disabled = false;
+        if (erreurSuppression.textContent) {
+            champ.value = '';
+            champ.focus();
+        }
+    });
+
     const fermer = panneauCompte.querySelector('#fermer-compte');
     fermer.addEventListener('click', () => fenetreCompte.close());
     fenetreCompte.addEventListener('close', () => {

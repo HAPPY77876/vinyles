@@ -52,7 +52,7 @@
         <p>Bonjour <strong id="pseudo-utilisateur"></strong></p>
 
         <button type="button" class="btn-secondaire" id="deconnexion">Se déconnecter</button>
-        <button type="button" id="supprimer-compte" disabled aria-haspopup="dialog"
+        <button type="button" id="supprimer-compte" aria-haspopup="dialog"
                 aria-controls="confirmation-suppression">Supprimer mon compte</button>
 
         <!-- La confirmation s'ouvre avant toute demande de suppression. -->
@@ -60,8 +60,14 @@
                 aria-describedby="aide-suppression">
             <h2 id="titre-suppression">Supprimer ton compte ?</h2>
             <p id="aide-suppression">Cette action est définitive.</p>
-            <button type="button" class="btn-secondaire" id="annuler-suppression" autofocus>Annuler</button>
-            <button type="button" class="btn" id="confirmer-suppression">Confirmer la suppression</button>
+            <form id="form-suppression" method="post">
+                <label for="mdp-suppression">Ton mot de passe</label>
+                <input type="password" id="mdp-suppression" name="mot_de_passe"
+                       autocomplete="current-password" aria-describedby="erreur-suppression" required>
+                <p id="erreur-suppression" role="alert"></p>
+                <button type="button" class="btn-secondaire" id="annuler-suppression" autofocus>Annuler</button>
+                <button type="submit" class="btn" id="confirmer-suppression">Confirmer la suppression</button>
+            </form>
         </dialog>
     </div>
 
