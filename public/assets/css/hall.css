@@ -104,8 +104,11 @@
     aspect-ratio: 3 / 5;
   }
 
+  /* Toutes les portes sur une ligne, quel que soit leur nombre (elles viennent de l'admin) */
   .portes {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     align-items: end;
   }
 
@@ -304,4 +307,17 @@
   .porte--conseillee .porte__lien {
     transform: none;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Sortie vers la caisse
+   -------------------------------------------------------------------------- */
+.hall__sortie {
+  display: flex;
+  justify-content: center;
+  margin: var(--espace-xl) 0 0;
+}
+
+.hall__sortie .btn {
+  background: rgb(20 10 6 / 0.85);
 }
