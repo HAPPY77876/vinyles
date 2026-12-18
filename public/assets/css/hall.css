@@ -308,3 +308,16 @@
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Sortie vers la caisse
+   -------------------------------------------------------------------------- */
+.hall__sortie {
+  display: flex;
+  justify-content: center;
+  margin: var(--espace-xl) 0 0;
+}
+
+.hall__sortie .btn {
+  background: rgb(20 10 6 / 0.85);
+}

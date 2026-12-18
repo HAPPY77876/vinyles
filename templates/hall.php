@@ -79,6 +79,10 @@ $accroches = [
       </a>
     </li>
   </ul>
+
+  <p class="hall__sortie">
+    <a class="btn btn-secondaire" href="/caisse">Passer à la caisse</a>
+  </p>
 </section>
 
 <script type="module">
