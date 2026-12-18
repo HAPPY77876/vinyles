@@ -1,1 +1,383 @@
-/* album.css – styles de la page album */
+/* styles de la page album */
+
+/* Notation de l’album */
+.notation-disque {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-xs) 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  color: var(--creme);
+  background: transparent;
+  border-radius: 0.75rem;
+}
+
+.note-disque {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.moyenne-disque {
+  margin: 0;
+  font-size: var(--taille-s);
+}
+
+.etoiles-disque {
+  display: flex;
+  position: relative;
+}
+
+.etoiles-disque label {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  min-height: 2.75rem;
+  font: var(--taille-l)/1 sans-serif;
+  color: var(--orange-vinyle);
+  cursor: pointer;
+}
+
+.etoiles-disque label::before {
+  content: "☆" / "";
+}
+
+/* Remplir la note choisie et les étoiles qui la précèdent */
+.etoiles-disque input:checked + label::before,
+.etoiles-disque label:has(~ input:checked)::before {
+  content: "★" / "";
+}
+
+.etoiles-disque input:focus-visible + label {
+  outline: 2px solid var(--creme);
+  outline-offset: -2px;
+  border-radius: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .etoiles-disque label {
+    width: 2.75rem;
+  }
+}
+
+/* Masquer l'histoire en mode écoute */
+.mode-ecoute .curieux-seulement {
+  display: none;
+}
+
+/* Fenêtre native, fermable avec Échap */
+#invitation-like,
+#fenetre-avis {
+  box-sizing: border-box;
+  width: min(38.75rem, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #1c100b;
+  color: var(--creme);
+  border: 1px solid var(--cuivre);
+  border-radius: 1.5rem;
+}
+
+#invitation-like::backdrop,
+#fenetre-avis::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#aide-like { margin-block: var(--espace-m); }
+
+#titre-like,
+#titre-avis {
+  margin: 0 3rem var(--espace-m) 0;
+  color: inherit;
+}
+
+.fermer-avis {
+  float: right;
+}
+
+/* Deux traits centrés dans le cercle, indépendants de la police. */
+.fermer-avis, .retour-disque, .fermeture-disque button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--couleur-texte-doux);
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+
+.croix-disque {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.croix-disque::before, .croix-disque::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.croix-disque::after { transform: rotate(-45deg); }
+
+#form-contribution fieldset {
+  margin: 0 0 var(--espace-m);
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+.choix-contribution {
+  display: flex;
+  gap: var(--espace-s);
+  flex-wrap: wrap;
+}
+
+/* Les radios restent accessibles au clavier derrière les libellés. */
+.choix-contribution span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-cible);
+  padding: 0 var(--espace-m);
+  border: 1px solid;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+.choix-contribution input:checked + span {
+  background: var(--orange-vinyle);
+  color: #1c100b;
+  border-color: var(--orange-vinyle);
+  font-weight: bold;
+}
+
+#fenetre-avis :focus-visible,
+.choix-contribution input:focus-visible + span {
+  outline: 3px solid var(--creme);
+  outline-offset: 3px;
+}
+
+#texte-contribution {
+  background: #2a1e18;
+  border: 1px solid var(--creme);
+  color: var(--creme);
+}
+
+#texte-contribution::placeholder,
+#aide-contribution {
+  color: var(--creme);
+}
+
+/* Le fond de la pièce et le bandeau restent gérés par le site. */
+.page-musique {
+  background-color: #120e18;
+}
+.page-musique #contenu {
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+#fenetre-disque {
+  max-width: 760px;
+  padding: 0;
+  background: transparent;
+}
+.fiche-disque {
+  --couleur-texte: var(--creme);
+  --surface-titre: #2b1e17;
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+  border: 1px solid var(--porte-electro);
+  border-radius: 24px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: #1b100b;
+  color: var(--creme);
+  box-shadow: var(--ombre);
+  overflow-wrap: anywhere;
+}
+.fiche-disque h1, .fiche-disque h2, .fiche-disque h3 {
+  color: inherit;
+  margin: 0 0 var(--espace-s);
+}
+.fiche-disque h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.fiche-disque h2 { font-size: var(--taille-l); }
+.fiche-disque h3 { font: 600 1rem var(--police-texte); }
+.fiche-disque p { margin: 0; }
+.fiche-disque :focus-visible { outline: 3px solid var(--creme); outline-offset: 2px; }
+.fiche-disque section { scroll-margin-top: 7rem; }
+.retour-disque, .fermeture-disque button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  text-decoration: none;
+}
+
+.infos-album, #avis-publies h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espace-s) var(--espace-m);
+}
+
+.infos-album span, #avis-publies h3 span {
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+  font-weight: normal;
+}
+
+#avis-publies h3 span { margin-left: auto; }
+
+.fermeture-disque, #fenetre-disque .retour-disque { display: none; }
+#fenetre-disque .fermeture-disque { display: block; }
+
+/* La pochette et le lecteur partagent la première colonne. */
+.presentation-disque {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: var(--espace-l);
+}
+.pochette-disque {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 1;
+  padding: 9%;
+  border-radius: var(--arrondi-s);
+  color: #141221;
+  background: radial-gradient(circle at 75% 35%, #38f395 0 10%, #141221 10.5% 34%, transparent 34.5%), var(--porte-electro);
+}
+#lecteur:not(:empty) { margin-top: var(--espace-m); }
+#lecteur iframe { width: 100%; border: 0; }
+.informations-disque h1 { padding-right: 2.6rem; }
+.actions-disque, .rubriques-disque {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
+}
+.actions-disque button { padding-inline: var(--espace-m); }
+.rubriques-disque { margin-block: var(--espace-l) var(--espace-m); }
+.rubriques-disque a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-cible);
+  padding-inline: var(--espace-m);
+  border-radius: var(--arrondi-pilule);
+  color: inherit;
+  background: var(--surface-titre);
+  text-decoration: none;
+}
+.rubriques-disque a:hover,
+.fiche-disque:not(:has(section:target)) a[href="#titres"],
+.fiche-disque:has(#titres:target) a[href="#titres"],
+.fiche-disque:has(#artiste:target) a[href="#artiste"],
+.fiche-disque:has(#album:target) a[href="#album"],
+.fiche-disque:has(#avis:target) a[href="#avis"] {
+  background: var(--orange-vinyle);
+  color: var(--brun-nuit);
+}
+.liste-titres ol, #avis-publies {
+  display: grid;
+  gap: var(--espace-s);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.liste-titres li, #avis-publies li {
+  border-radius: var(--arrondi-s);
+  background: var(--surface-titre);
+  padding: var(--espace-s);
+}
+.liste-titres li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: var(--espace-s);
+}
+.liste-titres small {
+  display: block;
+  color: var(--couleur-texte-doux);
+  font-size: var(--taille-s);
+}
+.liste-titres .btn-like {
+  height: 44px;
+  border: 0;
+  color: var(--creme);
+  font-size: 1.5rem;
+  cursor: pointer;
+  background: transparent;
+}
+.liste-titres .btn-like:hover, .fiche-disque .btn-like[aria-pressed="true"] { color: var(--orange-vinyle); }
+.histoire-disque section, .avis-disque { margin-top: var(--espace-l); }
+#avis-publies { margin-bottom: var(--espace-m); }
+#avis-publies li { padding: var(--espace-m); }
+.mode-ecoute .fiche-disque .curieux-seulement { display: none; }
+
+/* En page complète, la pochette reste à côté des rubriques.
+   Dans la fenêtre du magasin, elles passent sous la présentation. */
+@media (min-width: 960px) {
+  .page-musique #contenu > .fiche-disque {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    column-gap: var(--espace-l);
+    max-width: 1024px;
+  }
+  .page-musique #contenu > .fiche-disque .presentation-disque {
+    display: contents;
+  }
+  .page-musique #contenu > .fiche-disque .visuel-disque {
+    grid-row: 1 / span 5;
+    align-self: start;
+  }
+  .page-musique #contenu > .fiche-disque .rubriques-disque {
+    margin-top: var(--espace-l);
+  }
+}
+
+/* Sur mobile, le lecteur et les actions prennent toute la largeur. */
+@media (max-width: 640px) {
+  .page-musique #contenu { padding: 0; }
+  .fiche-disque { border-radius: var(--arrondi); padding: 1rem; }
+  .presentation-disque { grid-template-columns: 1fr; gap: var(--espace-m); }
+  .rubriques-disque { gap: .25rem; margin-top: var(--espace-m); }
+  .fiche-disque .rubriques-disque a { padding-inline: .6rem; font-size: var(--taille-s); }
+  .visuel-disque { display: grid; gap: var(--espace-s); }
+  .pochette-disque { width: 112px; padding: 10px; font-size: var(--taille-s); }
+  .informations-disque h1 { padding-right: 0; }
+
+  .liste-titres li { gap: .375rem; }
+  .liste-titres li span { min-width: 0; }
+}
+
+
+/* Le titre tient à côté de la pochette sur les téléphones assez larges. */
+@media (min-width: 370px) and (max-width: 640px) {
+  .presentation-disque {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--espace-s) var(--espace-m);
+  }
+  .visuel-disque, .informations-disque { display: contents; }
+  .pochette-disque { grid-row: 1 / 3; }
+  .informations-disque h1 {
+    align-self: end;
+    padding-right: 2.5rem;
+    font-size: clamp(1.45rem, 6vw, 2rem);
+    margin: 0;
+  }
+  .informations-disque > p { grid-column: 2; }
+  #lecteur:empty { display: none; }
+  #lecteur:not(:empty) { grid-row: 3; }
+  #lecteur, .notation-disque, .actions-disque { grid-column: 1 / -1; }
+  .actions-disque { margin-top: 0; }
+}
