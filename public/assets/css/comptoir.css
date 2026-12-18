@@ -92,3 +92,12 @@
         padding: 2rem 2.5rem;
     }
 }
+
+.comptoir--fenetre {
+    min-height: auto;
+    padding: 1.5rem;
+}
+
+.comptoir--fenetre h2 {
+    margin-top: 0;
+}
