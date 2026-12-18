@@ -37,16 +37,6 @@ function ecrireBacLocal(ids) {
     }
 }
 
-// Pour le bouton « Ajouter au bac » de la fiche disque quand le visiteur n'a pas de compte
-export function ajouterAuBacLocal(albumId) {
-    const ids = lireBacLocal();
-    if (!ids.includes(albumId)) {
-        ids.push(albumId);
-        ecrireBacLocal(ids);
-    }
-    mettreAJourCompteurs(ids.length);
-}
-
 // Le bouton Mon bac du haut mène à la page
 if (boutonBac) {
     boutonBac.addEventListener('click', () => {
