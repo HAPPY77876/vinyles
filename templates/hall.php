@@ -15,18 +15,19 @@
  * - branche la porte Surprise sur GET /api/surprise et ouvre le disque tiré au hasard.
  * Sans JavaScript, les portes restent de simples liens vers /piece?porte=….
  *
- * $portes : les 4 portes affichées au chargement (mêmes slugs que la table porte).
- *
- * @var array<int, array{slug:string, nom:string, accroche:string}>|null $portes
- * @var string|null $conseil  slug de la porte conseillée, si on le connaît déjà côté serveur
+ * Les portes viennent de la base : seules les portes publiées s'affichent, dans l'ordre choisi
+ * dans l'administration. Une porte ajoutée ou dépubliée dans l'admin apparaît ou disparaît du hall.
  */
-$portes ??= [
-    ['slug' => 'pop',     'nom' => 'Pop',     'accroche' => 'Boule disco et refrains'],
-    ['slug' => 'rock',    'nom' => 'Rock',    'accroche' => 'Amplis et affiches'],
-    ['slug' => 'electro', 'nom' => 'Électro', 'accroche' => 'Néons et lasers'],
-    ['slug' => 'rap',     'nom' => 'Rap',     'accroche' => 'Béton et graffitis'],
+$portes = (new App\Repository\PorteRepository())->publiees();
+
+// Petites accroches sous le nom des portes (elles ne sont pas dans la base).
+// Une porte qui n'a pas d'accroche ici n'en affiche pas.
+$accroches = [
+    'pop'     => 'Boule disco et refrains',
+    'rock'    => 'Amplis et affiches',
+    'electro' => 'Néons et lasers',
+    'rap'     => 'Béton et graffitis',
 ];
-$conseil ??= null; // la porte conseillée est ajoutée par le script, d'après l'humeur du visiteur
 ?>
 <section class="hall theme-sombre" aria-labelledby="hall-titre">
   <!-- Décor du hall : rendu 3D Blender, purement décoratif (alt vide). Les portes restent en HTML par-dessus. -->
@@ -45,16 +46,19 @@ $conseil ??= null; // la porte conseillée est ajoutée par le script, d'après 
 
   <ul id="portes" class="portes">
     <?php foreach ($portes as $porte): ?>
-    <li class="porte<?= $porte['slug'] === $conseil ? ' porte--conseillee' : '' ?>" data-porte="<?= htmlspecialchars($porte['slug']) ?>">
-      <a class="porte__lien" href="/piece?porte=<?= urlencode($porte['slug']) ?>">
+    <?php $slug = $porte->getSlug(); ?>
+    <li class="porte" data-porte="<?= htmlspecialchars($slug) ?>" style="--couleur-salle: <?= htmlspecialchars($porte->getCouleur()) ?>">
+      <a class="porte__lien" href="/piece?porte=<?= urlencode($slug) ?>">
         <span class="porte__pastille" aria-hidden="true"></span>
         <span class="porte__cadre" aria-hidden="true">
           <span class="porte__piece"></span>
           <span class="porte__battant"><span class="porte__poignee"></span></span>
         </span>
         <span class="porte__texte">
-          <span class="porte__nom"><span class="sr-only">Porte </span><?= htmlspecialchars($porte['nom']) ?></span>
-          <span class="porte__accroche"><?= htmlspecialchars($porte['accroche']) ?></span>
+          <span class="porte__nom"><span class="sr-only">Porte </span><?= htmlspecialchars($porte->getNom()) ?></span>
+          <?php if (isset($accroches[$slug])): ?>
+          <span class="porte__accroche"><?= htmlspecialchars($accroches[$slug]) ?></span>
+          <?php endif; ?>
           <span class="badge badge--conseillee porte__badge">★ Conseillée pour ton humeur</span>
         </span>
       </a>
