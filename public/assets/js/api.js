@@ -54,7 +54,7 @@ export const portes         = (humeurId)              => appeler('GET', '/api/po
 export const bacs           = (slug, humeurId, temps) => appeler('GET', `/api/portes/${encodeURIComponent(slug)}/bacs` + parametres({ humeur: humeurId, temps })); // F05
 export const album          = (id, mode)              => appeler('GET', `/api/albums/${id}` + parametres({ mode }));               // F06
 export const surprise       = (depuisSlug)            => appeler('GET', '/api/surprise' + parametres({ depuis: depuisSlug }));     // F04
-export const recommandation = (porteSlug)             => appeler('GET', '/api/recommandation' + parametres({ porte: porteSlug })); // F11
+export const recommandation = (porteSlug, idsBac = []) => appeler('GET', '/api/recommandation' + parametres({ porte: porteSlug, bac: idsBac.join(',') })); // F11, RG09 : idsBac = bac du visiteur sans compte
 // F14 : renvoie directement la liste [{ type: 'genre' | 'artiste' | 'album', nom, detail, lien }]
 export const rechercher     = async (texte)           => (await appeler('GET', '/api/recherche' + parametres({ q: texte }))).resultats;
 
