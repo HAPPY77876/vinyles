@@ -136,7 +136,31 @@
 }
 
 /* ---------------------------------------------------------------------
-   4. Mise en page
+   4. Avant de partir… : le conseil du vendeur (F11)
+   --------------------------------------------------------------------- */
+.piece__sortie {
+  max-width: 48rem;
+  margin: var(--espace-xl) auto 0;
+  padding: var(--espace-m) var(--espace-l) var(--espace-l);
+  border-top: 4px solid var(--couleur-salle);
+  border-radius: var(--arrondi);
+  background: rgb(20 10 6 / 0.88);
+}
+
+.piece__sortie-titre {
+  margin: 0 0 var(--espace-m);
+  font-size: var(--taille-l);
+}
+
+.piece__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  margin: var(--espace-m) 0 0;
+}
+
+/* ---------------------------------------------------------------------
+   5. Mise en page
    --------------------------------------------------------------------- */
 @media (min-width: 700px) {
   .bac {
