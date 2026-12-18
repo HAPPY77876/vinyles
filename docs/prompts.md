@@ -189,10 +189,9 @@ Adopte un ton naturel, respectueux et encourageant. L'objectif est de travailler
 
 Quand une étape est terminée, indique-moi ce que je peux vérifier et attends mon retour avant de poursuivre. »
 
-feature/mon-bac-api
 Pourquoi : après la relecture de Happy, notamment concernant les fausses données qui ont dû être retirées dans plusieurs pages, j'ai voulu fixer un cadre de travail plus clair pour la suite. J'ai repris les critères d'un bon prompt vus en cours : le rôle, le contexte, la méthode, les contraintes et la manière dont l'IA doit répondre.
 
-Résultat : le problème principal qu'on a eu, c'est un élément caché qui restait visible. Le bouton « Ajouter à ma playlist » avait l'attribut hidden mais s'affichait quand même, parce que la charte met display: inline-flex sur .btn-spotify, et ce display passe avant le hidden du navigateur. La solution : mettre le hidden sur un <span> autour du bouton, comme le span n'a pas de display imposé, il se cache bien. J'ai aussi vu pourquoi le code vérifie que la fenêtre existe avant de l'ouvrir (le script est chargé sur toutes les pages mais la fenêtre n'est que sur la fiche), et pourquoi le localStorage est dans un try/catch (en navigation privée il peut planter, et le refus ne doit jamais bloquer la visite).
+Résultat : pour brancher la caisse puis Mon bac sur l'API, l'IA m'a dit comment avancé étape par étape et m'a demandé de valider quand il fallait faire des choix avant de continuer. Quand il y avait plusieurs solutions, elle me les présentait avec leurs avantages et inconvénients, et c'est moi qui choisissais. J'ai choisi d'utiliser des balises `<template>` pour les cartes du bac et les avis, et j'ai décidé « pas de compte, pas de bac » pour inciter à créer un compte. J'ai aussi choisi de garder les souvenirs dans Mes avis, en les indiquant. Pendant les tests, un message d'erreur vide restait visible : j'ai compris que c'était le même problème que pour le bouton Spotify (la charte met `display: flex` sur `.message-erreur`, ce qui annule `hidden`), et on l'a corrigé dans `mon-bac.css` sans toucher à la charte.
 dev
 dev
 dev
