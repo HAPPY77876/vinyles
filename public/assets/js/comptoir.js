@@ -81,3 +81,61 @@ if (form) {
         });
     }
 }
+
+const NOMS = {
+    mode: { ecoute: 'Écoute', curieux: 'Curieux' },
+    humeur: { 1: 'Se poser', 2: 'Bosser', 3: 'Faire la fête', 4: 'Nostalgie' },
+    temps: { rapide: 'Rapide', flanerie: 'Flânerie' },
+};
+
+const resume = document.querySelector('#resume-reglages');
+const actuels = lireReglages();
+if (resume && actuels) {
+    resume.textContent = `${NOMS.mode[actuels.mode]} · ${NOMS.humeur[actuels.humeur]} · ${NOMS.temps[actuels.temps]}`;
+}
+
+function creerQuestion(nom, legende) {
+    const choix = Object.entries(NOMS[nom]).map(([valeur, texte]) => `
+    <input type="radio" name="${nom}" value="${valeur}" id="reglage-${nom}-${valeur}">
+    <label for="reglage-${nom}-${valeur}">${texte}</label>`).join('');
+    return `<fieldset class="question"><legend>${legende}</legend>${choix}</fieldset>`;
+}
+
+const fenetre = document.querySelector('#fenetre-reglages');
+const boutonReglages = document.querySelector('#bouton-reglages');
+
+if (fenetre && boutonReglages) {
+    fenetre.innerHTML = `
+    <form method="dialog" class="comptoir comptoir--fenetre">
+      <h2>Modifier mes réglages</h2>
+      ${creerQuestion('mode', '1. Tu viens pour…')}
+      ${creerQuestion('humeur', '2. Ton humeur du moment ?')}
+      ${creerQuestion('temps', '3. Tu as combien de temps ?')}
+      <div class="actions">
+        <button type="submit" class="btn" value="enregistrer">Enregistrer</button>
+        <button type="submit" class="btn-secondaire" value="annuler">Annuler</button>
+      </div>
+    </form>`;
+    const formReglages = fenetre.querySelector('form');
+
+    boutonReglages.addEventListener('click', () => {
+        const reglages = lireReglages();
+        if (reglages) {
+            formReglages.elements.mode.value = reglages.mode;
+            formReglages.elements.humeur.value = reglages.humeur;
+            formReglages.elements.temps.value = reglages.temps;
+        }
+        fenetre.showModal();
+    });
+
+    formReglages.addEventListener('submit', (evenement) => {
+        if (evenement.submitter.value !== 'enregistrer') return;
+        const donnees = new FormData(formReglages);
+        enregistrerReglages({
+            mode: donnees.get('mode'),
+            humeur: donnees.get('humeur'),
+            temps: donnees.get('temps'),
+        });
+        window.location.reload();
+    });
+}

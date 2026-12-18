@@ -61,3 +61,19 @@
 - Lien vers la fiche du disque construit avec /musique?album=ID, car la réponse n'a pas de champ lien.
 
 **Ce que j'ai appris :** import * as api, dataset, createElement, append, forEach, l'opérateur ??, lire une réponse JSON d'API dans le navigateur, réparer MySQL dans XAMPP et recréer la base, travailler à deux sur la même branche (git pull avant git push).
+
+## 18/12/2026 – Annah Chantemesse – Vitrine (vitrine.js) et fenêtre « Modifier mes réglages » (comptoir.js)
+
+**Objectif :** coder les deux dernières demandes d'Happy en comprenant chaque ligne : afficher la vitrine des disques les mieux notés sur la devanture, et rendre le bouton « Modifier » de la barre du haut fonctionnel (RG07).
+
+**Prompt utilisé :** même prompt de guidage pas à pas que pour le comptoir (une seule étape à la fois, 10 lignes maximum, chaque ligne expliquée, arrêt et attente de ma réponse), appliqué à vitrine.js (branche feature/devanture) puis à comptoir.js et comptoir.css (branche feature/comptoir-js), en suivant les messages d'Happy et le layout.php (#bouton-reglages, #resume-reglages, #fenetre-reglages).
+
+**Ce que j'ai gardé :**
+- Vitrine : lecture de la réponse de /api/vitrine dans le navigateur, puis notes de test ajoutées dans ma base locale (INSERT INTO note) pour voir des disques apparaître (RG19 : au moins 3 notes).
+- Vitrine : une fonction creerCarte(album) (pochette, titre avec album.lien, « Artiste · ★ 4,7/5 » avec toLocaleString('fr-FR')), et le message #vitrine-vide affiché s'il n'y a aucun disque ou si l'API ne répond pas.
+- Réglages : un dictionnaire NOMS (codes → mots) pour le résumé « Écoute · Nostalgie · Rapide ».
+- Réglages : une fonction creerQuestion() qui fabrique les 3 questions du comptoir avec Object.entries() et map(), dans un <form method="dialog"> ouvert avec showModal().
+- Réglages : réponses actuelles cochées à l'ouverture, « Enregistrer » qui réutilise enregistrerReglages() puis recharge la page, « Annuler » et Échap qui ferment sans rien changer (evenement.submitter).
+- CSS : une classe .comptoir--fenetre pour adapter la taille de la fenêtre sans toucher à la page comptoir.
+
+**Ce que j'ai appris :** la déstructuration ({ albums }), length, Object.entries, map et join, les fenêtres <dialog> (showModal, method="dialog"), evenement.submitter, l'ordre des règles CSS (la dernière gagne à force égale), et créer une application Spotify for Developers (Redirect URI, testeurs, clés gardées privées).
