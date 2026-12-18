@@ -1,4 +1,5 @@
 // Mon bac : compteur du haut sur toutes les pages, liste des titres sur la page /mon-bac
+// Avec un compte le bac est sur le serveur, sans compte il est gardé dans le navigateur
 import * as api from './api.js';
 
 const boutonBac = document.querySelector('#bouton-bac');
@@ -13,6 +14,38 @@ const nbAlbumsTexte = document.querySelector('#nb-albums-texte');
 const erreurBac = document.querySelector('#erreur-bac');
 const blocAvis = document.querySelector('#bloc-avis');
 const modeleAvis = document.querySelector('#modele-avis');
+
+// Bac du navigateur : une liste d'ids de titres, par exemple [4, 21]
+const CLE_BAC = 'vinyles_bac';
+let connecte = false;
+
+// localStorage peut être refusé (navigation privée) : dans ce cas le bac est vide
+function lireBacLocal() {
+    try {
+        const ids = JSON.parse(localStorage.getItem(CLE_BAC)) ?? [];
+        return Array.isArray(ids) ? ids.filter(Number.isInteger) : [];
+    } catch {
+        return [];
+    }
+}
+
+function ecrireBacLocal(ids) {
+    try {
+        localStorage.setItem(CLE_BAC, JSON.stringify(ids));
+    } catch {
+        // rien à faire, le bac ne sera simplement pas gardé
+    }
+}
+
+// Pour le bouton « Ajouter au bac » de la fiche disque quand le visiteur n'a pas de compte
+export function ajouterAuBacLocal(albumId) {
+    const ids = lireBacLocal();
+    if (!ids.includes(albumId)) {
+        ids.push(albumId);
+        ecrireBacLocal(ids);
+    }
+    mettreAJourCompteurs(ids.length);
+}
 
 // Le bouton Mon bac du haut mène à la page
 if (boutonBac) {
@@ -66,13 +99,57 @@ function afficherBac(bac) {
     }
 }
 
+// Sans compte : on charge chaque titre gardé dans le navigateur
+async function afficherBacLocal() {
+    const ids = lireBacLocal();
+    mettreAJourCompteurs(ids.length);
+
+    // Sur les autres pages il n'y a que le compteur, pas besoin de charger les titres
+    if (!liste) {
+        return;
+    }
+
+    const albums = [];
+    const idsValides = [];
+    for (const id of ids) {
+        try {
+            const reponse = await api.album(id, 'ecoute');
+            albums.push({ ...reponse.album, lien: '/musique?album=' + id });
+            idsValides.push(id);
+        } catch (erreur) {
+            // 404 : le disque n'existe plus, on le sort du bac. Sinon on le garde pour plus tard
+            if (erreur.statut !== 404) {
+                idsValides.push(id);
+                console.error(erreur);
+            }
+        }
+    }
+    ecrireBacLocal(idsValides);
+    afficherBac({ nombre: albums.length, albums });
+}
+
 async function chargerBac() {
     try {
-        const { bac } = await api.lireBac();
+        let { bac } = await api.lireBac();
+        connecte = true;
+
+        // Il reste des titres dans le navigateur : le visiteur vient de se connecter,
+        // on les verse dans son bac de compte (RG10)
+        const idsLocaux = lireBacLocal();
+        if (idsLocaux.length > 0) {
+            try {
+                ({ bac } = await api.fusionnerBac(idsLocaux));
+                ecrireBacLocal([]);
+            } catch (erreur) {
+                console.error(erreur);
+            }
+        }
         afficherBac(bac);
     } catch (erreur) {
-        // 401 veut dire pas connecté : pas de bac, le compteur reste à (0)
-        if (erreur.statut !== 401) {
+        // 401 veut dire pas connecté : on passe au bac du navigateur
+        if (erreur.statut === 401) {
+            afficherBacLocal();
+        } else {
             console.error(erreur);
         }
     }
@@ -138,18 +215,29 @@ if (liste) {
         // On retient la carte suivante pour y remettre le focus après
         const carteSuivante = bouton.closest('li').nextElementSibling;
         const idSuivant = carteSuivante ? carteSuivante.dataset.albumId : null;
+        const albumId = Number(bouton.dataset.albumId);
 
         bouton.disabled = true;
         erreurBac.hidden = true;
         try {
-            const { bac } = await api.retirerDuBac(Number(bouton.dataset.albumId));
-            afficherBac(bac);
+            let nombre;
+            if (connecte) {
+                const { bac } = await api.retirerDuBac(albumId);
+                afficherBac(bac);
+                nombre = bac.nombre;
+            } else {
+                const ids = lireBacLocal().filter((id) => id !== albumId);
+                ecrireBacLocal(ids);
+                bouton.closest('li').remove();
+                mettreAJourCompteurs(ids.length);
+                nombre = ids.length;
+            }
 
             // Le bouton cliqué a disparu, le focus va au titre suivant ou au lien du hall
             const prochain = idSuivant ? liste.querySelector('.btn-retirer[data-album-id="' + idSuivant + '"]') : null;
             if (prochain) {
                 prochain.focus();
-            } else if (bac.nombre === 0) {
+            } else if (nombre === 0) {
                 bacVide.querySelector('a').focus();
             }
         } catch (erreur) {
