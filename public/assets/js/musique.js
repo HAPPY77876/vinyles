@@ -56,3 +56,72 @@ async function ajouterDisque() {
 }
 
 if (bouton && message) bouton.addEventListener('click', ajouterDisque);
+
+const fiche = document.querySelector('.fiche-disque');
+const invitation = document.querySelector('#invitation-like');
+const retour = document.querySelector('#message-fiche');
+
+function signalerErreur(erreur) {
+    if (erreur.statut === 401) {
+        invitation.showPopover();
+    } else {
+        retour.textContent = 'Modification impossible. Réessaie dans un instant.';
+    }
+}
+
+// On garde la dernière note confirmée pour pouvoir la rétablir en cas d'erreur.
+const etoiles = fiche.querySelectorAll('input[name="note"]');
+let noteSauvee = fiche.querySelector('input[name="note"]:checked')?.value;
+let envoiNote = false;
+
+function afficherNote() {
+    for (const etoile of etoiles) etoile.checked = etoile.value === noteSauvee;
+}
+
+async function noterDisque(event) {
+    if (envoiNote) {
+        afficherNote();
+        return;
+    }
+    envoiNote = true;
+    retour.textContent = '';
+    try {
+        const resultat = await api.noter(Number(fiche.dataset.albumId), Number(event.target.value));
+        noteSauvee = String(resultat.ma_note);
+        const moyenne = resultat.note_moyenne.toFixed(1).replace('.', ',');
+        fiche.querySelector('.moyenne-disque').textContent = 'Moyenne ' + moyenne + '/5';
+    } catch (erreur) {
+        signalerErreur(erreur);
+    } finally {
+        afficherNote();
+        envoiNote = false;
+    }
+}
+
+for (const etoile of etoiles) etoile.addEventListener('change', noterDisque);
+
+// Les deux cœurs du 45 tours représentent la même piste (RG20).
+const coeurs = fiche.querySelectorAll('.btn-like[data-piste-id]');
+let envoiLike = false;
+
+async function aimerPiste(event) {
+    if (envoiLike) return;
+    envoiLike = true;
+    retour.textContent = '';
+    try {
+        const id = Number(event.currentTarget.dataset.pisteId);
+        const resultat = await api.likerPiste(id);
+        for (const coeur of coeurs) {
+            if (Number(coeur.dataset.pisteId) === id) {
+                coeur.setAttribute('aria-pressed', String(resultat.likee));
+                coeur.querySelector('span').textContent = resultat.likee ? '♥' : '♡';
+            }
+        }
+    } catch (erreur) {
+        signalerErreur(erreur);
+    } finally {
+        envoiLike = false;
+    }
+}
+
+for (const coeur of coeurs) coeur.addEventListener('click', aimerPiste);

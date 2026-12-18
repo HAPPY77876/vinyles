@@ -14,6 +14,7 @@ $pistes = $album['pistes'];
 $premierePiste = $pistes[0] ?? null;
 $nomArtiste = htmlspecialchars($album['artiste']['nom'] ?? '', ENT_QUOTES, 'UTF-8');
 $titreDisque = htmlspecialchars($album['titre'], ENT_QUOTES, 'UTF-8');
+$pistesLikees = $fiche['pistes_likees'] ?? [];
 $modeCurieux = $fiche['mode'] === 'curieux';
 ?>
 <article class="fiche-disque theme-sombre" data-album-id="<?= (int) $album['id'] ?>">
@@ -49,16 +50,20 @@ $modeCurieux = $fiche['mode'] === 'curieux';
                         <?php endfor; ?>
                     </div>
                 </fieldset>
-                <span class="moyenne-disque">
+                <span class="moyenne-disque" aria-live="polite">
                     <?= $album['note_moyenne'] === null ? 'Aucune note' : 'Moyenne ' . number_format($album['note_moyenne'], 1, ',', '') . '/5' ?>
                 </span>
             </div>
 
             <!-- Actions de l'utilisateur -->
             <div class="actions-disque">
-                <button type="button" class="btn-like btn-secondaire" popovertarget="invitation-like" aria-pressed="false">
-                    ♡ J'aime
-                </button>
+                <?php if ($premierePiste !== null): ?>
+                    <?php $aime = in_array($premierePiste->getId(), $pistesLikees, true); ?>
+                    <button type="button" class="btn-like btn-secondaire" data-piste-id="<?= $premierePiste->getId() ?>"
+                            aria-pressed="<?= $aime ? 'true' : 'false' ?>">
+                        <span aria-hidden="true"><?= $aime ? '♥' : '♡' ?></span> J'aime
+                    </button>
+                <?php endif; ?>
 
                 <button type="button" class="btn-bac btn" data-album-id="<?= (int) $album['id'] ?>" aria-label="Ajouter à Mon bac">
                     + Mon bac
@@ -71,6 +76,7 @@ $modeCurieux = $fiche['mode'] === 'curieux';
                     ?>
                 <?php endif; ?>
             </div>
+            <div id="message-fiche" role="status"></div>
             <div id="message-ajout-bac" role="status"></div>
         </div>
 
@@ -97,9 +103,12 @@ $modeCurieux = $fiche['mode'] === 'curieux';
                     <?php if ($piste->getDureeS() !== null): ?>
                         <small><?= gmdate('i:s', $piste->getDureeS()) ?></small>
                     <?php endif; ?>
+                    <?php $aime = in_array($piste->getId(), $pistesLikees, true); ?>
                     <button type="button" class="btn-like"
                             data-piste-id="<?= $piste->getId() ?>"
-                            popovertarget="invitation-like" aria-pressed="false" aria-label="J'aime <?= $titrePiste ?>">♡</button>
+                            aria-pressed="<?= $aime ? 'true' : 'false' ?>" aria-label="J'aime <?= $titrePiste ?>">
+                        <span aria-hidden="true"><?= $aime ? '♥' : '♡' ?></span>
+                    </button>
                 </li>
             <?php endforeach; ?>
         </ol>
@@ -173,10 +182,10 @@ $modeCurieux = $fiche['mode'] === 'curieux';
         </div>
     </section>
 
-    <!-- RG01 : tant que la connexion n’est pas branchée, la fiche est en mode visiteur. -->
+    <!-- RG01 : les notes et les likes sont réservés aux membres. -->
     <div id="invitation-like" popover role="dialog" aria-labelledby="titre-like" aria-describedby="aide-like">
-        <h2 id="titre-like">Tu aimes ce titre ?</h2>
-        <p id="aide-like">Pour aimer ce titre, connecte-toi ou crée un compte depuis « Se connecter » en haut de la page.</p>
+        <h2 id="titre-like">Connexion nécessaire</h2>
+        <p id="aide-like">Pour noter ce disque ou aimer ce titre, connecte-toi ou crée un compte depuis « Se connecter » en haut de la page.</p>
         <button type="button" class="btn" popovertarget="invitation-like" popovertargetaction="hide" autofocus>
             Continuer ma visite
         </button>

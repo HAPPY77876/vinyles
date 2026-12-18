@@ -700,3 +700,62 @@ En mode visiteur, le premier clic sur « One More Time » ajoute le disque. Au d
 ### Ce qu'on a modifié
 
 Avec ChatGPT, on a ajouté une zone de message dans musique.php et chargé musique.js sur la fiche. Le script vérifie la connexion avec api.moi() et bloque le bouton pendant l’ajout pour éviter les doubles clics. La fusion du bac après connexion sera traitée dans compte.js.
+
+## Matéo Sabadel : Prompt n°6 "Likes et notation avec l’API"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Relier les étoiles et les deux boutons J’aime à l’API de Vinyland.
+
+### Texte du prompt
+
+On continue sur la fiche disque de Vinyland.
+
+J'ai déjà intégré le système de notation en HTML et CSS
+ainsi que les boutons J'aime. Maintenant que l'API est
+disponible, je voudrais rendre ces éléments fonctionnels.
+
+Pour la notation, utilise la fonction api.noter(albumId, valeur).
+
+L'utilisateur connecté doit pouvoir donner une note de 1 à 5
+étoiles et la modifier conformément à la RG11. La moyenne
+doit s'actualiser sans recharger la page.
+
+Pour les likes, utilise api.likerPiste(pisteId).
+
+Conformément à la RG20, un premier clic ajoute le like
+et un second le retire. Les deux boutons cœur de la fiche
+doivent rester synchronisés lorsqu'ils concernent la même piste.
+
+Respecte également la RG01. Si le visiteur n'est pas connecté,
+invite-le à se connecter avant de noter ou d'aimer un titre.
+
+Récupère les notes et les likes déjà enregistrés pour afficher
+le bon état lorsque l'utilisateur revient sur la fiche.
+
+Analyse le code existant avant de commencer.
+
+- Travaille uniquement dans musique.php et musique.js.
+- Réutilise les fonctions présentes dans api.js.
+- Conserve le fonctionnement de Mon bac et du lecteur Spotify.
+- Respecte la navigation au clavier et l'accessibilité.
+- Gère les erreurs et rétablis l'état précédent en cas d'échec.
+- Utilise uniquement du JavaScript natif.
+- Ne modifie pas les fichiers des autres membres.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, appuie-toi sur les méthodes étudiées
+en BUT MMI et privilégie un code simple et compréhensible.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+les nouvelles notions utilisées ainsi que les tests à effectuer.
+
+### Résultat obtenu
+
+Sur la fiche de One More Time en mode visiteur, un clic sur le cœur ou la sélection de trois étoiles au clavier ouvre l’invitation à se connecter. Échap ferme la fenêtre et rend le focus au cœur. La note refusée ne reste pas cochée. La mise à jour de la moyenne et des deux cœurs a été testée avec des réponses simulées. Il reste à vérifier l’enregistrement avec un compte connecté.
+
+### Ce qu'on a modifié
+
+Avec ChatGPT, on a utilisé l’identifiant du disque pour la note et celui de la piste pour les deux cœurs. La fiche récupère les valeurs enregistrées au chargement. Si l’envoi de la note échoue, le script rétablit la dernière note confirmée par le serveur.
