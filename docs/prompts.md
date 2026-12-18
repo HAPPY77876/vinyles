@@ -31,7 +31,6 @@ Pour chaque prompt : date, auteur, objectif, texte du prompt, résultat obtenu, 
 
 **Ce que j'ai appris :** grille CSS, flexbox, media queries, accessibilité (alt, focus clavier, texte caché pour lecteur d'écran), validation W3C, poids de page, git add/commit/push et pull request.
 
-feature/caisse
 
 ## Prompts IA utilisés – Kenan
 
@@ -189,15 +188,12 @@ Adopte un ton naturel, respectueux et encourageant. L'objectif est de travailler
 
 Quand une étape est terminée, indique-moi ce que je peux vérifier et attends mon retour avant de poursuivre. »
 
-feature/mon-bac-api
 Pourquoi : après la relecture de Happy, notamment concernant les fausses données qui ont dû être retirées dans plusieurs pages, j'ai voulu fixer un cadre de travail plus clair pour la suite. J'ai repris les critères d'un bon prompt vus en cours : le rôle, le contexte, la méthode, les contraintes et la manière dont l'IA doit répondre.
 
 Résultat : le problème principal qu'on a eu, c'est un élément caché qui restait visible. Le bouton « Ajouter à ma playlist » avait l'attribut hidden mais s'affichait quand même, parce que la charte met display: inline-flex sur .btn-spotify, et ce display passe avant le hidden du navigateur. La solution : mettre le hidden sur un <span> autour du bouton, comme le span n'a pas de display imposé, il se cache bien. J'ai aussi vu pourquoi le code vérifie que la fenêtre existe avant de l'ouvrir (le script est chargé sur toutes les pages mais la fenêtre n'est que sur la fiche), et pourquoi le localStorage est dans un try/catch (en navigation privée il peut planter, et le refus ne doit jamais bloquer la visite).
-dev
-dev
-dev
 
-feature/lecteur
+
+
 ## Matéo Sabadel Chargement du lecteur Spotify au clic
 
 **Date** 17 décembre 2026
@@ -313,7 +309,6 @@ Dans `lecteur.js`, on lit le jeton de visite et le numéro de l’album. Si l’
 
 Les huit tests simulés sous Node.js ont réussi. L’enregistrement dans la base du projet reste à vérifier avec une vraie visite.
 
-feature/comptoir-js
 
 ## 17/12/2026 – Annah Chantemesse – Mémoire des réglages du comptoir (comptoir.js)
 
@@ -362,9 +357,8 @@ Le formulaire utilise la fonction commune de l'API. Les quatre réponses ont ét
 ### Ce qu'on a modifié
 
 j'ai bloqué l'envoi si l'identifiant de l'album est vide ou invalide et empêché les doubles envois. Le texte reste disponible après une erreur. Après un succès, le compteur revient à zéro et le bouton est désactivé.
- dev
 
-feature/rgpd
+
 ## 17/12/2026, Matéo Sabadel, page RGPD (feature/rgpd)
 
 **Objectif** Expliquer aux visiteurs ce que Vinyland conserve et pourquoi.
