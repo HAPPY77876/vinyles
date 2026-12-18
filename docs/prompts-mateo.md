@@ -753,3 +753,74 @@ Sur la fiche de One More Time en mode visiteur, un clic sur le cœur ou la séle
 ### Ce qu'on a modifié
 
 Avec ChatGPT, on a utilisé l’identifiant du disque pour la note et celui de la piste pour les deux cœurs. La fiche récupère les valeurs enregistrées au chargement. Si l’envoi de la note échoue, le script rétablit la dernière note confirmée par le serveur.
+
+## Matéo Sabadel : Prompt n°7 "Connexion, inscription et déconnexion"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Relier les formulaires du compte à l’API et afficher le pseudo du membre connecté.
+
+### Texte du prompt
+
+On continue sur la partie compte de Vinyland.
+
+J'ai déjà réalisé les formulaires de connexion et
+d'inscription ainsi que l'espace personnel et sa mise
+en forme. Je voudrais maintenant les relier à l'API
+en suivant les dernières consignes de Happy sur ma PR #49.
+
+Au chargement du site, utilise api.moi() pour vérifier
+si un utilisateur est connecté. Si c'est le cas, affiche
+son pseudo dans le bandeau et son espace personnel
+à la place des formulaires.
+
+Pour l'inscription, utilise :
+await api.inscription(pseudo, email, motDePasse)
+
+Pour la connexion :
+await api.connexion(email, motDePasse)
+
+Pour la déconnexion :
+await api.deconnexion()
+
+Après chaque opération réussie, recharge la page avec
+location.reload() comme demandé par Happy.
+La fusion du bac est déjà gérée dans mon-bac.js.
+
+Affiche les messages d'erreur renvoyés par le serveur
+avec erreur.message.
+
+Supprime les simulations de connexion et de déconnexion,
+les anciennes adresses action des formulaires et les
+champs CSRF inutiles puisque api.js gère déjà la sécurité.
+
+Retire également le bloc Mes avis et souvenirs puisque
+Kenan l'affiche déjà dans Mon bac.
+
+Respecte les contraintes suivantes :
+
+- Modifie uniquement compte.php et compte.js.
+- Conserve ma mise en forme et mes validations existantes.
+- Respecte la navigation au clavier et la gestion du focus.
+- Ne stocke aucun mot de passe dans le navigateur.
+- Ne modifie pas les fichiers des autres membres.
+- La suppression du compte sera traitée à l'étape suivante.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, utilise les méthodes étudiées en BUT
+MMI et privilégie un code simple, lisible et maintenable.
+
+Explique-moi le fonctionnement des appels à l'API,
+de async/await et de la gestion des erreurs avec try/catch.
+
+Indique-moi également comment tester chaque fonctionnalité.
+
+### Résultat obtenu
+
+Les tests automatisés ont utilisé l’API PHP avec une base locale isolée et des éléments de formulaire simulés. L’inscription ouvre une session et le pseudo est récupéré au chargement. Après déconnexion, le serveur refuse un mot de passe incorrect puis accepte le bon. Le parcours dans le navigateur et la fusion du bac restent à vérifier.
+
+### Ce qu'on a modifié
+
+j'ai remplacé les simulations dans compte.js par les appels à l’API. Le bouton est désactivé pendant l’envoi pour éviter un double clic. En cas d’échec, le formulaire affiche le message du serveur. Dans compte.php, j'ai retiré les anciennes adresses d’envoi, les champs CSRF redondants et la liste des avis déjà présente dans Mon bac.

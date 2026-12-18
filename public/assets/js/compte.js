@@ -1,7 +1,33 @@
+import * as api from './api.js';
+
 const boutonCompte = document.querySelector('#bouton-compte');
 const fenetreCompte = document.querySelector('#fenetre-compte');
 let panneauCompte = document.querySelector('.compte');
 const pageCompte = panneauCompte?.parentElement;
+
+let utilisateur = null;
+let erreurSession = '';
+
+async function chargerSession() {
+    try {
+        const session = await api.moi();
+        utilisateur = session.utilisateur;
+        if (utilisateur) boutonCompte.textContent = utilisateur.pseudo;
+    } catch (erreur) {
+        erreurSession = erreur.message;
+    }
+}
+
+function afficherSession() {
+    panneauCompte.querySelector('#message-compte').textContent = erreurSession;
+    if (utilisateur) {
+        panneauCompte.querySelector('.choix-compte').hidden = true;
+        panneauCompte.querySelector('#form-connexion').hidden = true;
+        panneauCompte.querySelector('#form-inscription').hidden = true;
+        panneauCompte.querySelector('#espace-perso').hidden = false;
+        panneauCompte.querySelector('#pseudo-utilisateur').textContent = utilisateur.pseudo;
+    }
+}
 
 function preparerCompte() {
     const formulaireConnexion = panneauCompte.querySelector('#form-connexion');
@@ -14,6 +40,7 @@ function preparerCompte() {
 
     // Le navigateur retire aussi les champs masqués de la navigation au clavier.
     function afficherInscription(inscriptionVisible) {
+        panneauCompte.querySelector('#message-compte').textContent = '';
         formulaireInscription.hidden = !inscriptionVisible;
         formulaireConnexion.hidden = inscriptionVisible;
         boutonConnexion.setAttribute('aria-pressed', String(!inscriptionVisible));
@@ -37,10 +64,6 @@ function preparerCompte() {
     motDePasse.addEventListener('input', verifierConfirmation);
     confirmation.addEventListener('input', verifierConfirmation);
 
-    const choix = panneauCompte.querySelector('.choix-compte');
-    const espace = panneauCompte.querySelector('#espace-perso');
-    const pseudo = panneauCompte.querySelector('#pseudo-utilisateur');
-    const suppression = panneauCompte.querySelector('#confirmation-suppression');
     const statut = panneauCompte.querySelector('#message-compte');
 
     function viderFormulaires() {
@@ -49,33 +72,38 @@ function preparerCompte() {
         verifierConfirmation();
     }
 
-    // En attendant le branchement avec l'API
-    function connexionIndisponible(event) {
+    afficherSession();
+
+    // Après connexion, mon-bac.js fusionne le bac visiteur au rechargement.
+    async function envoyer(bouton, action, zoneErreur) {
+        if (bouton.disabled) return;
+        bouton.disabled = true;
+        zoneErreur.textContent = '';
+        try {
+            await action();
+            location.reload();
+        } catch (erreur) {
+            zoneErreur.textContent = erreur.message;
+            bouton.disabled = false;
+        }
+    }
+
+    formulaireConnexion.addEventListener('submit', event => {
         event.preventDefault();
-        statut.textContent = "La connexion n'est pas encore disponible";
-    }
-
-    function deconnecter() {
-        viderFormulaires();
-        espace.hidden = true;
-        choix.hidden = false;
-        pseudo.textContent = '';
-        boutonCompte.textContent = 'Se connecter';
-        afficherInscription(false);
-        statut.textContent = 'Déconnexion simulée.';
-        boutonConnexion.focus();
-    }
-
-    formulaireConnexion.addEventListener('submit', connexionIndisponible);
-    formulaireInscription.addEventListener('submit', connexionIndisponible);
-    panneauCompte.querySelector('#deconnexion').addEventListener('click', deconnecter);
-    panneauCompte.querySelector('#supprimer-compte').addEventListener('click', () => suppression.showModal());
-    panneauCompte.querySelector('#annuler-suppression').addEventListener('click', () => suppression.close());
-    panneauCompte.querySelector('#confirmer-suppression').addEventListener('click', () => {
-        suppression.close();
-        deconnecter();
-        statut.textContent = 'Suppression simulée.';
+        const champs = formulaireConnexion.elements;
+        envoyer(formulaireConnexion.querySelector('button[type="submit"]'),
+            () => api.connexion(champs.email.value.trim(), champs.mot_de_passe.value), statut);
     });
+
+    formulaireInscription.addEventListener('submit', event => {
+        event.preventDefault();
+        const champs = formulaireInscription.elements;
+        envoyer(formulaireInscription.querySelector('button[type="submit"]'),
+            () => api.inscription(champs.pseudo.value.trim(), champs.email.value.trim(), motDePasse.value), statut);
+    });
+
+    const deconnexion = panneauCompte.querySelector('#deconnexion');
+    deconnexion.addEventListener('click', () => envoyer(deconnexion, api.deconnexion, statut));
 
     const fermer = panneauCompte.querySelector('#fermer-compte');
     fermer.addEventListener('click', () => fenetreCompte.close());
@@ -90,7 +118,16 @@ function preparerCompte() {
 }
 
 // Sur /compte, réutiliser le panneau existant pour éviter les identifiants en double.
-if (panneauCompte) preparerCompte();
+if (boutonCompte && fenetreCompte) {
+    if (panneauCompte) preparerCompte();
+    const sessionPrete = chargerSession().then(() => {
+        if (panneauCompte) afficherSession();
+    });
+    boutonCompte.addEventListener('click', async () => {
+        await sessionPrete;
+        if (!fenetreCompte.open) ouvrirCompte();
+    });
+}
 
 async function ouvrirCompte() {
     if (!panneauCompte) {
@@ -116,5 +153,3 @@ async function ouvrirCompte() {
     fenetreCompte.showModal();
     panneauCompte.querySelector('h1').focus();
 }
-
-boutonCompte.addEventListener('click', ouvrirCompte);

@@ -1,7 +1,3 @@
-<?php // Vue : compte
-$csrf ??= '';
-?>
-
 <section class="compte">
     <button type="button" id="fermer-compte" hidden>Fermer</button>
     <p id="message-compte" role="status"></p>
@@ -15,9 +11,7 @@ $csrf ??= '';
     </div>
 
     <!-- Formulaire de connexion -->
-    <form id="form-connexion" method="post" action="/compte/connexion">
-        <?= $csrf ?>
-
+    <form id="form-connexion" method="post">
         <label for="email-connexion">E-mail</label>
         <input type="email" id="email-connexion" name="email" required>
         <label for="mdp-connexion">Mot de passe</label>
@@ -27,9 +21,7 @@ $csrf ??= '';
     </form>
 
     <!-- Formulaire d'inscription -->
-    <form id="form-inscription" method="post" action="/compte/inscription">
-        <?= $csrf ?>
-
+    <form id="form-inscription" method="post" hidden>
         <label for="pseudo">Pseudo</label>
         <input type="text" id="pseudo" name="pseudo"
             minlength="3" maxlength="20" required>
@@ -59,12 +51,8 @@ $csrf ??= '';
 
         <p>Bonjour <strong id="pseudo-utilisateur"></strong></p>
 
-        <h3>Mes avis et souvenirs</h3>
-
-        <ul id="mes-contributions"></ul>
-
         <button type="button" class="btn-secondaire" id="deconnexion">Se déconnecter</button>
-        <button type="button" id="supprimer-compte" aria-haspopup="dialog"
+        <button type="button" id="supprimer-compte" disabled aria-haspopup="dialog"
                 aria-controls="confirmation-suppression">Supprimer mon compte</button>
 
         <!-- La confirmation s'ouvre avant toute demande de suppression. -->
