@@ -155,6 +155,239 @@ En regardant la première version, j’ai trouvé que les points entre le nom de
 Au départ, la fiche regroupait « One More Time » et « Veridis Quo ». Après avoir relu la règle RG03, j'ai gardé uniquement « One More Time » puisque chaque 45 tours correspond à un seul morceau. j'ai retiré le bouton de lecture en double et conservé la zone `#lecteur` pour la branche `feature/lecteur`.
 Après les tests au clavier, j’ai également corrigé avec ChatGPT le comportement des boutons cœur en réutilisant le principe du popover pour les visiteurs non connectés.
 
+## Matéo Sabadel : Compte, connexion et inscription
+
+**Date** 16 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Passer d’un formulaire à l’autre et éviter qu’une erreur de confirmation du mot de passe bloque l’inscription sans explication.
+
+### Texte du prompt
+
+On continue sur la partie compte de Vinyland.
+
+J'ai déjà intégré mes formulaires de connexion et d'inscription
+dans compte.php en suivant les consignes du cahier des charges
+et les contraintes de validation HTML.
+
+J'aimerais maintenant que tu m'aides à rendre cette partie
+fonctionnelle en JavaScript.
+
+Je voudrais que, lorsqu'on arrive sur la page, seul le formulaire
+de connexion soit visible. Lorsqu'on clique sur « Créer un compte »,
+le formulaire d'inscription doit apparaître à sa place et inversement,
+sans avoir besoin de recharger la page.
+
+Pour l'inscription, j'aimerais également vérifier que les deux
+mots de passe renseignés correspondent. Dans le cas contraire,
+il faudrait afficher un message d'erreur sous le champ de
+confirmation et empêcher l'envoi du formulaire.
+
+Il faut que l'ensemble reste accessible au clavier et respecte
+les règles d'accessibilité vues en cours.
+
+Appuie-toi sur les méthodes de développement étudiées en BUT MMI
+et privilégie un code simple, lisible et adapté à mon niveau,
+pour que je puisse comprendre et reproduire ce que tu as fait.
+
+Analyse mon code existant avant de commencer et conserve
+la structure que j'ai déjà réalisée autant que possible.
+
+Travaille uniquement dans compte.php et compte.js, sans utiliser
+de bibliothèque externe. La mise en forme CSS et le branchement
+avec le serveur seront réalisés plus tard.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+ensuite ton raisonnement, les nouvelles notions utilisées et
+comment vérifier que tout fonctionne correctement.
+
+### Résultat obtenu
+
+ChatGPT a proposé deux fonctions. La première masque le formulaire inactif avec `hidden` et indique le bouton sélectionné avec `aria-pressed`. La seconde utilise `setCustomValidity` pour bloquer l’envoi en cas de différence. Une chaîne vide annule cette erreur une fois la saisie corrigée.
+
+### Ce qu'on a modifié
+
+J’ai corrigé la conexion pour relier chaque bouton à son formulaire avec `aria-controls` et la confirmation à son message avec `aria-describedby`. Le script vérifie que la section du compte existe, car le site charge `compte.js` sur toutes les pages.
+
+La syntaxe PHP et JavaScript a été vérifiée. La bascule et la correction des mots de passe ont été testées en simulation.
+
+## Matéo Sabadel : Ouverture du compte et espace personnel
+
+**Date** 16 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Tester le parcours du compte depuis le bandeau du site avant le branchement au serveur.
+
+### Texte du prompt
+
+On continue sur la partie compte de Vinyland.
+
+J'ai maintenant intégré la structure HTML de l'espace personnel
+avec le pseudo de l'utilisateur, ses avis et souvenirs, leurs
+différents statuts ainsi que les boutons de déconnexion et de
+suppression du compte.
+
+J'aimerais maintenant rendre cette partie interactive en
+JavaScript, en respectant les consignes présentes dans notre
+document de répartition du travail et les règles de gestion
+RG01, RG13 ainsi que la contrainte CF5.
+
+Happy a déjà prévu dans layout.php une fenêtre avec
+l'identifiant fenetre-compte et un bouton avec l'identifiant
+bouton-compte.
+
+Je voudrais que lorsqu'un utilisateur clique sur « Se connecter »
+dans le bandeau, la fenêtre du compte s'ouvre sans qu'il ait
+besoin de quitter la page sur laquelle il se trouve.
+
+Une fois connecté, son pseudo doit remplacer le bouton
+« Se connecter » et son espace personnel doit devenir accessible.
+
+Il doit également pouvoir se déconnecter et demander la
+suppression de son compte avec une fenêtre de confirmation
+pour éviter les suppressions accidentelles.
+
+Pour l'instant, utilise des données fictives afin de pouvoir
+tester les différentes interactions en attendant le branchement
+avec le serveur par Happy.
+
+Analyse les fichiers existants avant de commencer et conserve
+le fonctionnement des formulaires que nous avons déjà réalisé.
+
+Respecte les contraintes suivantes :
+
+- Travaille uniquement dans compte.php et compte.js.
+- Ne modifie pas layout.php ni api.js.
+- Utilise uniquement du JavaScript natif.
+- Respecte la navigation au clavier et la gestion du focus.
+- Permets de fermer les fenêtres avec la touche Échap.
+- Ne conserve aucun mot de passe dans le navigateur.
+- Ne réalise pas encore la mise en forme CSS.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, appuie-toi sur les méthodes étudiées
+en cours de BUT MMI et privilégie un code simple, organisé
+et facile à comprendre.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+les nouvelles notions utilisées ainsi que les tests à effectuer
+pour vérifier le fonctionnement de chaque interaction.
+
+### Résultat obtenu
+
+Au premier clic, le script récupère la page avec `fetch('/compte')` et extrait la section `.compte` avec `DOMParser`. Il l’affiche dans une fenêtre `dialog`. La connexion, l’inscription et la suppression sont simulées. Recharger la page réinitialise la démo.
+
+### Ce qu'on a modifié
+
+j'ai adapté le HTML pour réutiliser la même section dans la fenêtre et ajouté la gestion du focus dans compte.js. À la fermeture, le clavier revient au bouton du bandeau. Les formulaires sont vidés pour éviter de laisser les mots de passe dans les champs.
+
+Sur la démo, j'ai testé l’ouverture au clavier, l’inscription, l’affichage du pseudo et des statuts, l’annulation puis la confirmation de la suppression, la connexion et la déconnexion.
+
+## Matéo Sabadel : Mise en forme et responsive de l'espace compte
+
+**Date** 16 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Mettre en forme les fenêtres du compte avec la charte commune et vérifier leur utilisation sur différentes tailles d'écran.
+
+### Texte du prompt
+
+On continue sur la partie compte de Vinyland.
+
+J'ai maintenant terminé la structure HTML de mes formulaires de
+connexion et d'inscription ainsi que celle de l'espace personnel.
+Les différentes interactions en JavaScript sont également en place.
+
+J'aimerais maintenant travailler sur la mise en forme de cette
+partie pour qu'elle corresponde le plus fidèlement possible à
+notre maquette Figma et à la direction artistique du site.
+
+Happy a déjà mis en place une charte graphique commune dans
+charte.css avec les différentes variables de couleurs, les
+typographies, les espacements et certains composants réutilisables.
+
+Avant de commencer, analyse cette feuille de style, la maquette
+Figma ainsi que les fichiers compte.php, compte.js et layout.php
+pour comprendre comment mon interface est intégrée au reste du site.
+
+Je souhaite que la fenêtre du compte s'affiche au centre de
+l'écran, au-dessus de la page actuelle, en reprenant l'apparence
+prévue dans la maquette.
+
+Il faudra notamment travailler sur :
+
+- La fenêtre de connexion et d'inscription.
+- Le bouton de fermeture de la fenêtre.
+- Les boutons permettant de passer d'un formulaire à l'autre.
+- Les champs de saisie, leurs labels et les messages d'erreur.
+- Les boutons de validation et leurs différents états.
+- L'affichage du pseudo et de l'espace personnel.
+- La présentation des avis et souvenirs de l'utilisateur.
+- La distinction visuelle des trois statuts de contribution.
+- La fenêtre de confirmation de suppression du compte.
+
+Pour les éléments qui ne sont pas représentés dans Figma,
+appuie-toi sur les composants déjà présents dans le projet
+afin de conserver une cohérence graphique avec les autres pages.
+
+Je voudrais également que l'interface soit responsive et reste
+facile à utiliser sur ordinateur, tablette et mobile, notamment
+lorsque la hauteur de l'écran est insuffisante pour afficher
+l'intégralité du formulaire.
+
+Respecte les consignes présentes dans notre document de
+répartition du travail ainsi que les contraintes suivantes :
+
+- Travaille uniquement dans public/assets/css/compte.css.
+- Ne modifie pas charte.css, layout.php, compte.php ou compte.js.
+- Réutilise les variables CSS et les composants existants.
+- Respecte les conventions de nommage du projet.
+- Utilise uniquement du CSS natif.
+- Privilégie Flexbox, Grid et les media queries lorsque cela
+  est pertinent.
+- Respecte les règles d'accessibilité, notamment les contrastes,
+  la visibilité du focus et la navigation au clavier.
+- Ne différencie pas les statuts uniquement par leur couleur.
+- Conserve le fonctionnement de l'attribut hidden et des
+  fenêtres dialog déjà mises en place.
+- Limite les sélecteurs CSS à la partie compte pour éviter
+  de modifier les autres pages du site.
+- Évite les répétitions de code et les propriétés inutiles.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, appuie-toi sur les méthodes de développement
+étudiées en BUT MMI et sur les supports de cours fournis.
+
+Privilégie un code simple, organisé et facile à maintenir,
+avec quelques commentaires en français pour identifier les
+différentes parties de la feuille de style.
+
+Une fois la mise en forme terminée, compare le résultat obtenu
+avec la maquette Figma et indique-moi les éventuelles différences
+ainsi que les choix graphiques que tu as dû faire.
+
+Explique-moi les nouvelles propriétés CSS utilisées, leur
+utilité et leur correspondance avec les exercices réalisés
+en cours, sans inventer de références.
+
+Pour finir, vérifie le responsive, l'accessibilité et le bon
+fonctionnement des interactions existantes. Précise les tests
+que tu as réellement effectués et ceux que je dois encore
+réaliser moi-même.
+
+### Résultat obtenu
+
+ChatGPT a repris les styles de la charte pour les champs, les boutons et les fenêtres. La fenêtre s'élargit quand l'espace personnel est visible. Sur petit écran, le statut passe sous le texte et les boutons s'empilent. Si le formulaire est trop haut, on peut le faire défiler.
+
+### Ce qu'on a modifié
+
+j'ai gardé les deux formulaires existants et la règle du document de Happy pour le mot de passe (8 caractères minimum dont un chiffre). La croix est dessinée en CSS et le bouton garde son nom « Fermer ». Chaque statut reste écrit en toutes lettres. j'ai conservé la déconnexion et limité la mise en forme aux éléments déjà présents dans le HTML.
+
+Sur la démo, les fenêtres ont été vérifiées à 1280, 768 et 320 px de large. Les essais ont porté sur la saisie de mots de passe différents, l'inscription fictive, la déconnexion et le retour du focus après Échap. Les tailles mobiles ont été simulées dans le navigateur.
+
 ## Matéo Sabadel Chargement du lecteur Spotify au clic
 
 **Date** 17 décembre 2026
@@ -520,3 +753,138 @@ Sur la fiche de One More Time en mode visiteur, un clic sur le cœur ou la séle
 ### Ce qu'on a modifié
 
 Avec ChatGPT, on a utilisé l’identifiant du disque pour la note et celui de la piste pour les deux cœurs. La fiche récupère les valeurs enregistrées au chargement. Si l’envoi de la note échoue, le script rétablit la dernière note confirmée par le serveur.
+
+## Matéo Sabadel : Prompt n°7 "Connexion, inscription et déconnexion"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Relier les formulaires du compte à l’API et afficher le pseudo du membre connecté.
+
+### Texte du prompt
+
+On continue sur la partie compte de Vinyland.
+
+J'ai déjà réalisé les formulaires de connexion et
+d'inscription ainsi que l'espace personnel et sa mise
+en forme. Je voudrais maintenant les relier à l'API
+en suivant les dernières consignes de Happy sur ma PR #49.
+
+Au chargement du site, utilise api.moi() pour vérifier
+si un utilisateur est connecté. Si c'est le cas, affiche
+son pseudo dans le bandeau et son espace personnel
+à la place des formulaires.
+
+Pour l'inscription, utilise :
+await api.inscription(pseudo, email, motDePasse)
+
+Pour la connexion :
+await api.connexion(email, motDePasse)
+
+Pour la déconnexion :
+await api.deconnexion()
+
+Après chaque opération réussie, recharge la page avec
+location.reload() comme demandé par Happy.
+La fusion du bac est déjà gérée dans mon-bac.js.
+
+Affiche les messages d'erreur renvoyés par le serveur
+avec erreur.message.
+
+Supprime les simulations de connexion et de déconnexion,
+les anciennes adresses action des formulaires et les
+champs CSRF inutiles puisque api.js gère déjà la sécurité.
+
+Retire également le bloc Mes avis et souvenirs puisque
+Kenan l'affiche déjà dans Mon bac.
+
+Respecte les contraintes suivantes :
+
+- Modifie uniquement compte.php et compte.js.
+- Conserve ma mise en forme et mes validations existantes.
+- Respecte la navigation au clavier et la gestion du focus.
+- Ne stocke aucun mot de passe dans le navigateur.
+- Ne modifie pas les fichiers des autres membres.
+- La suppression du compte sera traitée à l'étape suivante.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, utilise les méthodes étudiées en BUT
+MMI et privilégie un code simple, lisible et maintenable.
+
+Explique-moi le fonctionnement des appels à l'API,
+de async/await et de la gestion des erreurs avec try/catch.
+
+Indique-moi également comment tester chaque fonctionnalité.
+
+### Résultat obtenu
+
+Les tests automatisés ont utilisé l’API PHP avec une base locale isolée et des éléments de formulaire simulés. L’inscription ouvre une session et le pseudo est récupéré au chargement. Après déconnexion, le serveur refuse un mot de passe incorrect puis accepte le bon. Le parcours dans le navigateur et la fusion du bac restent à vérifier.
+
+### Ce qu'on a modifié
+
+j'ai remplacé les simulations dans compte.js par les appels à l’API. Le bouton est désactivé pendant l’envoi pour éviter un double clic. En cas d’échec, le formulaire affiche le message du serveur. Dans compte.php, j'ai retiré les anciennes adresses d’envoi, les champs CSRF redondants et la liste des avis déjà présente dans Mon bac.
+
+## Matéo Sabadel : Prompt n°8 "Suppression du compte (CF5)"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Permettre à un membre de supprimer son compte après vérification de son mot de passe.
+
+### Texte du prompt
+
+On continue sur l'espace personnel de Vinyland.
+
+J'ai déjà relié la connexion, l'inscription et la
+déconnexion à l'API. Je voudrais maintenant terminer
+la suppression du compte en respectant la contrainte CF5
+et les dernières consignes de Happy sur ma PR #49.
+
+J'ai déjà réalisé une fenêtre de confirmation pour éviter
+les suppressions accidentelles.
+
+Ajoute dans cette fenêtre un champ obligatoire demandant
+le mot de passe de l'utilisateur.
+
+Pour supprimer le compte, utilise la fonction existante :
+await api.supprimerCompte(motDePasse)
+
+Si le mot de passe est incorrect, affiche le message
+renvoyé par le serveur avec erreur.message et conserve
+la fenêtre ouverte.
+
+Si la suppression réussit, recharge la page avec
+location.reload().
+
+L'utilisateur doit pouvoir annuler la suppression avec
+le bouton Annuler ou la touche Échap.
+
+Respecte les contraintes suivantes :
+
+- Modifie uniquement compte.php et compte.js.
+- Conserve la mise en forme existante.
+- Réutilise la fenêtre de confirmation déjà créée.
+- Respecte la navigation au clavier et la gestion du focus.
+- Vide le champ du mot de passe à la fermeture.
+- Ne conserve aucun mot de passe dans le navigateur.
+- Empêche les doubles envois.
+- Ne modifie pas l'API ni les fichiers du groupe.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, utilise les méthodes étudiées en BUT
+MMI et privilégie un code simple et compréhensible.
+
+Explique-moi les modifications réalisées et vérifie
+le fonctionnement avec un compte temporaire de test.
+
+### Résultat obtenu
+
+Dans le navigateur, après inscription sur une copie locale, le pseudo apparaît dans le bandeau. Annuler et Échap ferment la confirmation et ramènent le focus sur « Supprimer mon compte ». À la réouverture, le champ est vide.
+
+Les tests automatisés avec l’API PHP et une base isolée ont confirmé qu’un mauvais mot de passe laisse le compte actif. Avec le bon mot de passe, le compte est supprimé et une nouvelle connexion échoue.
+
+### Ce qu'on a modifié
+
+Dans compte.php, j'ai ajouté le champ obligatoire dans la fenêtre existante. Dans compte.js, j'ai remplacé la simulation par un appel à l’API. Pendant l’envoi, on bloque les doubles clics et l’annulation. En cas d’erreur, la fenêtre reste ouverte et affiche le message du serveur.
