@@ -551,3 +551,82 @@ En regardant la première version, j’ai trouvé que les points entre le nom de
 
 Au départ, la fiche regroupait « One More Time » et « Veridis Quo ». Après avoir relu la règle RG03, j'ai gardé uniquement « One More Time » puisque chaque 45 tours correspond à un seul morceau. j'ai retiré le bouton de lecture en double et conservé la zone `#lecteur` pour la branche `feature/lecteur`.
 Après les tests au clavier, j’ai également corrigé avec ChatGPT le comportement des boutons cœur en réutilisant le principe du popover pour les visiteurs non connectés.
+
+## Matéo Sabadel : Prompt n°4 "Branchement de la fiche disque au catalogue"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Afficher le disque choisi à partir des données du catalogue et vérifier le lecteur Spotify.
+
+### Texte du prompt
+
+On continue sur la fiche disque de Vinyland.
+
+J'ai déjà réalisé la structure HTML et la mise en forme CSS
+de la fiche disque. Maintenant que Happy a terminé l'API
+et que la base de données est installée en local, je voudrais
+remplacer les données écrites en dur par les véritables
+informations des disques.
+
+Suite à son retour sur ma pull request #44, Happy m'a demandé
+d'utiliser cette méthode au début de musique.php :
+
+$fiche = App\Api\CatalogueApi::album(['id' => $\_GET['album'] ?? 0]);
+
+Je voudrais que la fiche s'adapte automatiquement au disque
+sélectionné par l'utilisateur.
+
+Il faut récupérer et afficher :
+
+- Le titre du disque, son année et sa pochette
+- Le nom de l'artiste et son genre musical
+- L'histoire du disque et la biographie de l'artiste
+- Les pistes et leurs durées
+- La moyenne des notes et la note de l'utilisateur
+- Les avis et souvenirs validés
+
+Il faut également remplir les attributs data-album-id
+et data-spotify-id avec les bons identifiants.
+
+Pour Spotify, Happy a déjà créé un composant dans
+partials/bouton-spotify.php. Utilise-le en lui transmettant
+l'identifiant de la première piste si elle existe.
+
+Respecte les modes Écoute et Curieux. En mode Écoute,
+seules la biographie et l'histoire doivent être masquées.
+Vérifie le comportement JavaScript existant et tiens compte
+des données que l'API renvoie selon le mode.
+
+Si le disque n'existe pas, affiche une erreur 404 avec
+un lien permettant de retourner au hall.
+
+Analyse les fichiers existants avant de commencer.
+
+- Modifie uniquement templates/musique.php pour cette étape.
+- Conserve ma mise en page, mes classes et mes commentaires utiles.
+- Réutilise les méthodes PHP déjà présentes dans le projet.
+- Utilise des boucles foreach et des conditions simples.
+- Protège les données affichées avec htmlspecialchars.
+- Ne réalise aucune requête SQL directement dans la vue.
+- Ne modifie ni l'API ni les fichiers des autres membres.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, appuie-toi sur les méthodes étudiées
+en cours de BUT MMI et privilégie un code simple et lisible.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+notamment le fonctionnement de $\_GET, des tableaux associatifs,
+des boucles foreach et du bloc try/catch.
+
+Vérifie également que plusieurs disques différents peuvent
+être affichés et indique-moi les tests réellement effectués.
+
+### Résultat obtenu
+
+La même page affiche « Billie Jean » ou « One More Time » selon l’identifiant dans l’adresse. Les tests PHP sur une copie locale ont vérifié ces deux disques en modes Écoute et Curieux ainsi que l’erreur 404 pour un disque inexistant. L’enregistrement des notes reste à tester.
+
+### Ce qu'on a modifié
+
+En cliquant sur le lecteur de « One More Time », j’ai vu que Spotify affichait « Page not found ». j'ai donc retiré l’identifiant Spotify du bloc lecteur et je l'ai mis sur la piste. Le script construit alors une adresse avec `/embed/track/`. L’aperçu du morceau s’affiche bien dans le navigateur.
