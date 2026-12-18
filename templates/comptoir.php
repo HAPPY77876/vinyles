@@ -1,5 +1,10 @@
 <?php // Vue : comptoir ?>
 <div class="comptoir theme-sombre">
+
+    <img class="comptoir__fond" src="/assets/img/decors/comptoir-1920.webp"
+        srcset="/assets/img/decors/comptoir-960.webp 960w, /assets/img/decors/comptoir-1920.webp 1920w" sizes="100vw"
+        width="1920" height="1080" alt="">
+
     <h1 class="visuellement-cache">Le comptoir</h1>
 
     <div class="panneau comptoir-panneau">
