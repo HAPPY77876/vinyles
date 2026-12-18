@@ -1,1 +1,323 @@
-/* hall.css – styles de la page hall */
+/* ==========================================================================
+   hall.css – le hall et ses portes (F03, F04) – Joris Maurin
+   Mobile d'abord : 2 colonnes de portes, la Surprise en bas sur toute la largeur ;
+   à partir de 900 px, les 5 portes côte à côte.
+   Toutes les couleurs viennent de charte.css.
+   ========================================================================== */
+
+/* Le décor du hall : une image rendue avec Blender (hall-960.webp ou hall-1920.webp),
+   posée derrière le contenu. En attendant qu'elle charge, la couleur de la brique. */
+.hall {
+  --couleur-focus: var(--creme); /* sur la brique, l'anneau crème contraste à 5,5:1 (l'orange n'atteint que 2,5:1) */
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 64px);
+  padding: var(--espace-l) var(--espace-m) var(--espace-xl);
+  background: var(--terre-cuite);
+  color: var(--couleur-texte);
+  overflow: hidden;
+}
+
+.hall__fond {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* Sur grand écran, les portes restent sur le mur du fond, entre les bacs et le comptoir */
+@media (min-width: 1200px) {
+  .portes {
+    max-width: min(1100px, 74vw);
+  }
+}
+
+/* Sur mobile, la page est haute : l'image reste fixe derrière les portes qui défilent,
+   au lieu d'être étirée sur toute la hauteur (le clip-path la garde à l'intérieur du hall). */
+@media (max-width: 899px) {
+  .hall {
+    clip-path: inset(0);
+  }
+
+  .hall__fond {
+    position: fixed;
+    height: 100vh;
+    object-position: 50% 60%;
+  }
+}
+
+/* Un léger voile sombre en haut, pour que le titre et la bulle restent bien lisibles */
+.hall::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgb(0 0 0 / 0.35), rgb(0 0 0 / 0) 35%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.3));
+  pointer-events: none;
+}
+
+.hall__entete {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  max-width: 1200px;
+  margin: 0 auto var(--espace-l);
+}
+
+.hall__entete h1 {
+  margin: 0;
+  padding: var(--espace-xs) var(--espace-m);
+  border-radius: var(--arrondi-s);
+  background: var(--couleur-panneau);
+  color: var(--creme);
+}
+
+/* --------------------------------------------------------------------------
+   La rangée de portes
+   -------------------------------------------------------------------------- */
+.portes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l) var(--espace-m);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.porte-surprise {
+  grid-column: 1 / -1;           /* mobile : la Surprise prend toute la largeur */
+  justify-self: center;
+  width: min(100%, 220px);
+}
+
+@media (min-width: 900px) {
+  .porte__cadre {
+    aspect-ratio: 3 / 5;
+  }
+
+  /* Toutes les portes sur une ligne, quel que soit leur nombre (elles viennent de l'admin) */
+  .portes {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: end;
+  }
+
+  .porte-surprise {
+    grid-column: auto;
+    width: 100%;
+  }
+}
+
+/* Une porte = un lien qui contient le dessin de la porte et son nom en texte */
+.porte__lien {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-s);
+  height: 100%;
+  padding: var(--espace-s);
+  border-radius: var(--arrondi);
+  color: var(--couleur-texte);
+  text-align: center;
+  text-decoration: none;
+}
+
+.porte__lien:hover {
+  color: var(--couleur-texte);
+}
+
+/* Pastille de couleur au-dessus de la porte, comme dans les maquettes */
+.porte__pastille {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--or);
+  border-radius: 50%;
+  background: var(--couleur-salle);
+  box-shadow: 0 0 14px 3px var(--couleur-salle);
+}
+
+/* Le cadre en arche, la pièce qu'on aperçoit derrière, et le battant qui s'ouvre */
+.porte__cadre {
+  position: relative;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 3 / 4;
+  padding: 10px 10px 0;
+  border-radius: 999px 999px var(--arrondi-s) var(--arrondi-s);
+  background: var(--brun-nuit);
+  box-shadow: inset 0 0 0 4px #24160F, 0 10px 24px rgb(0 0 0 / 0.4);
+  perspective: 900px;
+}
+
+.porte__piece {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  border-radius: 999px 999px 0 0;
+  background:
+    radial-gradient(ellipse at 50% 70%, var(--couleur-salle) 0%, rgb(0 0 0 / 0) 70%),
+    #120A06;
+}
+
+.porte__battant {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  border-radius: 999px 999px 0 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 12%, transparent 88%, rgb(0 0 0 / 0.18)),
+    linear-gradient(#7A4A26, #7A4A26) 50% 22% / 58% 30% no-repeat,
+    linear-gradient(#4A2A12, #4A2A12) 50% 22% / 64% 33% no-repeat,
+    linear-gradient(#7A4A26, #7A4A26) 50% 82% / 58% 30% no-repeat,
+    linear-gradient(#4A2A12, #4A2A12) 50% 82% / 64% 33% no-repeat,
+    #6A3E1E;
+  box-shadow: inset 0 0 0 3px #4A2A12;
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+  backface-visibility: hidden;
+}
+
+.porte__poignee {
+  position: absolute;
+  right: 12%;
+  top: 56%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--or);
+}
+
+/* Ouverture au survol et au focus clavier */
+.porte__lien:hover .porte__battant,
+.porte__lien:focus-visible .porte__battant {
+  transform: rotateY(-72deg);
+}
+
+.porte__lien:focus-visible {
+  outline: 3px solid var(--couleur-focus);
+  outline-offset: 4px;
+}
+
+/* Le nom du genre, en texte, dans la couleur de la salle */
+.porte__texte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-s) var(--espace-m);
+  border-radius: var(--arrondi-s);
+  background: var(--couleur-panneau);
+}
+
+.porte__nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+  line-height: 1.1;
+  color: var(--couleur-salle-texte);
+}
+
+.porte__accroche {
+  font-size: var(--taille-s);
+  color: var(--couleur-texte-doux);
+}
+
+/* Le badge n'apparaît que sur la porte conseillée (classe posée selon l'humeur) */
+.porte__badge {
+  display: none;
+  white-space: normal;
+  margin-top: var(--espace-xs);
+}
+
+/* --------------------------------------------------------------------------
+   La porte conseillée : plus grande et éclairée, et repérable sans la couleur grâce au badge
+   -------------------------------------------------------------------------- */
+.porte--conseillee .porte__badge {
+  display: inline-flex;
+}
+
+.porte--conseillee .porte__cadre {
+  box-shadow:
+    inset 0 0 0 4px #24160F,
+    0 0 0 4px var(--orange-vinyle),
+    0 0 40px 8px var(--couleur-salle);
+}
+
+@media (min-width: 900px) {
+  .porte--conseillee .porte__lien {
+    transform: scale(1.08);
+    transform-origin: bottom center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   La porte Surprise : violette, avec un point d'interrogation
+   -------------------------------------------------------------------------- */
+.porte-surprise .porte__cadre {
+  background: #2A1A4A;
+  box-shadow: inset 0 0 0 4px #1A0F30, 0 10px 24px rgb(0 0 0 / 0.4);
+}
+
+.porte-surprise .porte__piece {
+  background:
+    radial-gradient(circle at 30% 30%, var(--porte-pop) 8%, transparent 9%),
+    radial-gradient(circle at 70% 45%, var(--porte-electro) 7%, transparent 8%),
+    radial-gradient(circle at 40% 72%, var(--porte-rap) 9%, transparent 10%),
+    radial-gradient(circle at 68% 80%, var(--porte-rock) 6%, transparent 7%),
+    #120A06;
+}
+
+.porte-surprise .porte__battant {
+  display: grid;
+  place-items: center;
+  background: var(--porte-surprise);
+  box-shadow: inset 0 0 0 3px #5A35B0;
+}
+
+.porte__point-interrogation {
+  font-family: var(--police-titre);
+  font-size: clamp(3rem, 10vw, 5rem);
+  line-height: 1;
+  color: var(--creme);
+}
+
+/* --------------------------------------------------------------------------
+   Mouvements réduits : la porte ne pivote pas, elle s'éclaire
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .porte__lien:hover .porte__battant,
+  .porte__lien:focus-visible .porte__battant {
+    transform: none;
+    filter: brightness(1.25);
+  }
+
+  .porte--conseillee .porte__lien {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Sortie vers la caisse
+   -------------------------------------------------------------------------- */
+.hall__sortie {
+  display: flex;
+  justify-content: center;
+  margin: var(--espace-xl) 0 0;
+}
+
+.hall__sortie .btn {
+  background: rgb(20 10 6 / 0.85);
+}

@@ -1,1 +1,0 @@
-<?php // Vue admin : catalogue

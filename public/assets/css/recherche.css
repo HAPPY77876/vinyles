@@ -1,0 +1,79 @@
+/* Liste des résultats de la recherche (maquette 18), le panneau lui-même est dans la charte */
+
+/* La boîte des résultats sous le champ */
+#resultats-recherche {
+    min-width: 300px;
+    color: var(--creme);
+}
+
+/* Chaque liste de résultats (sans puces) */
+#resultats-recherche ul {
+    margin: 0 0 var(--espace-s);
+    padding: 0;
+    list-style: none;
+}
+
+/* Titre de groupe : Genres, Artistes, Titres */
+.recherche-groupe {
+    margin: var(--espace-s) var(--espace-s) var(--espace-xs);
+    color: var(--orange-vinyle);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Un résultat : image à gauche, nom et détail à droite */
+.recherche-lien {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--espace-s);
+    align-items: center;
+    min-height: var(--hauteur-cible);
+    padding: var(--espace-xs) var(--espace-s);
+    border-radius: var(--arrondi-s);
+    color: var(--creme);
+    text-decoration: none;
+}
+
+/* Survol et focus clavier */
+.recherche-lien:hover,
+.recherche-lien:focus {
+    background: rgb(252 241 222 / 0.1);
+}
+
+/* Artiste : image ronde */
+.recherche-lien--artiste::before {
+    content: "";
+    grid-row: span 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--vert-sapin);
+}
+
+/* Album : petite pochette avec un vinyle */
+.recherche-lien--album::before {
+    content: "";
+    grid-row: span 2;
+    width: 36px;
+    height: 36px;
+    background: radial-gradient(circle at 65% 35%, var(--orange-vinyle) 0 3px, #161210 4px 11px, transparent 12px), var(--porte-electro, #21DBF4);
+}
+
+/* Genre : pas d'image, le nom prend toute la ligne */
+.recherche-lien--genre .recherche-nom {
+    grid-column: span 2;
+}
+
+/* Détail sous le nom (porte, artiste) */
+.recherche-detail {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+/* Message « Aucun résultat » */
+.recherche-vide {
+    margin: var(--espace-s);
+    font-size: var(--taille-s);
+}
