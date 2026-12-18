@@ -630,3 +630,73 @@ La même page affiche « Billie Jean » ou « One More Time » selon l’identif
 ### Ce qu'on a modifié
 
 En cliquant sur le lecteur de « One More Time », j’ai vu que Spotify affichait « Page not found ». j'ai donc retiré l’identifiant Spotify du bloc lecteur et je l'ai mis sur la piste. Le script construit alors une adresse avec `/embed/track/`. L’aperçu du morceau s’affiche bien dans le navigateur.
+
+## Matéo Sabadel : Prompt n°5 "Ajout d’un disque à Mon bac"
+
+**Date** 18 décembre 2026
+
+**Auteur** Matéo Sabadel
+
+**Objectif** Ajouter un disque depuis sa fiche avec ou sans compte en respectant la règle RG10.
+
+### Texte du prompt
+
+On continue sur la fiche disque de Vinyland.
+
+J'ai maintenant relié ma fiche disque à la base de données
+grâce à l'API du catalogue. Je voudrais rendre fonctionnel
+le bouton « Mon bac » que j'ai déjà intégré dans musique.php.
+
+Happy m'a donné les consignes suivantes :
+
+Si l'utilisateur est connecté, il faut utiliser
+await api.ajouterAuBac(albumId).
+
+Si l'utilisateur n'est pas connecté, il faut enregistrer
+l'identifiant du disque dans le localStorage sous la clé
+vinyles_bac, sous forme de tableau d'identifiants.
+
+Il faut respecter la règle de gestion RG10 qui interdit
+d'ajouter plusieurs fois le même disque dans son bac.
+
+Je voudrais que l'utilisateur ait un retour visuel lorsqu'il
+ajoute un disque ou lorsque celui-ci est déjà présent dans
+son bac.
+
+Prévois également la gestion des erreurs pour éviter
+d'afficher un message de réussite si l'ajout a échoué.
+
+Analyse les fichiers existants avant de commencer,
+notamment musique.php, api.js et mon-bac.js afin de
+comprendre le fonctionnement prévu par le groupe.
+
+Respecte les contraintes suivantes :
+
+- Travaille uniquement sur l'ajout depuis la fiche disque.
+- Récupère l'identifiant grâce à l'attribut data-album-id.
+- Réutilise les fonctions existantes de l'API.
+- Ne modifie pas api.js ni mon-bac.js qui appartiennent
+  aux autres membres du groupe.
+- Ne réalise pas encore la fusion du bac après connexion,
+  elle sera traitée dans compte.js.
+- Utilise uniquement du JavaScript natif.
+- Conserve la mise en forme et l'accessibilité existantes.
+- Ne réalise aucun commit ni push.
+
+Comme précédemment, utilise les méthodes étudiées en cours
+de BUT MMI et privilégie un code simple et facile à comprendre.
+
+Ajoute quelques commentaires utiles en français et explique-moi
+notamment le fonctionnement du localStorage, de JSON.parse(),
+de JSON.stringify(), de includes() et de async/await.
+
+Pour finir, indique-moi comment tester le fonctionnement
+avec et sans connexion ainsi que la gestion des doublons.
+
+### Résultat obtenu
+
+En mode visiteur, le premier clic sur « One More Time » ajoute le disque. Au deuxième clic, le message « Ce disque est déjà dans ton bac » apparaît et le compteur reste à 1. Le disque est toujours reconnu après rechargement, même si le compteur du bandeau revient à 0 avant le prochain clic. Pour les membres, les réponses de l’API ont été simulées. Il reste à tester avec un compte réel.
+
+### Ce qu'on a modifié
+
+Avec ChatGPT, on a ajouté une zone de message dans musique.php et chargé musique.js sur la fiche. Le script vérifie la connexion avec api.moi() et bloque le bouton pendant l’ajout pour éviter les doubles clics. La fusion du bac après connexion sera traitée dans compte.js.

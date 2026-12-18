@@ -8,6 +8,7 @@ try {
     return;
 }
 
+$scripts[] = 'musique.js';
 $album = $fiche['album'];
 $pistes = $album['pistes'];
 $premierePiste = $pistes[0] ?? null;
@@ -70,6 +71,7 @@ $modeCurieux = $fiche['mode'] === 'curieux';
                     ?>
                 <?php endif; ?>
             </div>
+            <div id="message-ajout-bac" role="status"></div>
         </div>
 
     </div>
